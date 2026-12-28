@@ -112,7 +112,7 @@ kind = "official"
 locked = false
 question = "How close should a fire engine be able to get to a dry main, and where should the inlet be?"
 answer = "Within 18m of each fire main inlet connection point, with inlets on the face of the building."
-evidence = [["B1 100", "B2 114", "B2 115"]]
+evidence = [["B1 100", "B2 113", "B2 114", "B2 115"]]
 keys = ["18m", "face of the building"]
 source = "FAQ B 22"
 
@@ -392,7 +392,7 @@ kind = "official"
 locked = false
 question = "What size should an oval handrail be in a building other than a dwelling?"
 answer = "50mm wide and 39mm deep with rounded edges."
-evidence = [["K 16"]]
+evidence = [["K 16", "M2 23"]]
 keys = ["39"]
 source = "FAQ M2 11"
 
@@ -552,7 +552,7 @@ kind = "official"
 locked = false
 question = "Which shared parts of a block of flats need treating to cut down echo?"
 answer = "Only corridors, stairwells, hallways and entrance halls that give access to the flat or room for residential purposes."
-evidence = [["E 8"]]
+evidence = [["E 8", "E 69"]]
 keys = ["give access"]
 source = "FAQ E 4"
 
@@ -684,7 +684,7 @@ kind = "drafted"
 locked = false
 question = "How big a gap should there be under internal doors for air to get through?"
 answer = "10mm above the fitted floor finish, or 20mm above the floor surface if the finish isn't fitted. That is the equivalent of a 10mm undercut in a 760mm wide door."
-evidence = [["F1 10", "F1 26"]]
+evidence = [["F1 10", "F1 26", "F1 45", "F1 48"]]
 keys = ["10mm", "20mm"]
 
 [[question]]

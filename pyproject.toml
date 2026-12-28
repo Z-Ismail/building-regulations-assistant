@@ -5,7 +5,8 @@ build-backend = "hatchling.build"
 [project]
 name = "building-regulations-assistant"
 version = "0.1.0"
-description = "Answers questions about England's building regulations from the official guidance, with the page each answer came from."
+description = "Finds the official page that answers a question about England's building regulations, and measures how often it does."
+readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
   "httpx>=0.28",

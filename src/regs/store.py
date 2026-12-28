@@ -83,6 +83,7 @@ def load(connection: psycopg.Connection, passages: list[Passage], embedder: Embe
                 for p, v in zip(passages, vectors, strict=True)
             ],
         )
+        cursor.executemany(COUNT_WORDS, [(names[d], d) for d in {p.document for p in passages}])
 
 
 class Search:
