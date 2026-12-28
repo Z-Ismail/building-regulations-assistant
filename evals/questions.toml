@@ -740,7 +740,7 @@ locked = true
 question = "Does the driveway of a new house have to have a car charger?"
 answer = "Yes, if the home has associated parking: the number of spaces with access to a charge point is the number of spaces or the number of dwellings, whichever is lower."
 evidence = [["S 3"]]
-keys = ["associated"]
+keys = ["charge point|charge points"]
 
 [[question]]
 id = "D16"
@@ -820,8 +820,8 @@ kind = "two-sources"
 locked = false
 question = "I'm converting a house with a drive into flats. How soundproof must the walls between them be, and do I need to put in car chargers?"
 answer = "At least 43dB airborne sound insulation for walls between flats formed by a change of use, and at least one associated parking space for each flat with access to a charge point."
-evidence = [["E 12"], ["S 9"]]
-keys = ["43", "associated"]
+evidence = [["E 12"], ["S 9", "S 13"]]
+keys = ["43", "charge point|charge points"]
 
 [[question]]
 id = "D23"

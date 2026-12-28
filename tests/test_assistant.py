@@ -110,9 +110,19 @@ def test_it_says_so_when_the_guides_have_no_answer():
     ],
 )
 def test_an_answer_that_fails_the_check_is_never_shown(bad):
-    script = Script(searches("guarding"), bad, searches("guarding"), bad)
+    script = Script(searches("guarding"), bad, bad)
     result = answer("How high should a railing be?", Tools(Pages(guarding=BALCONY), script))
     assert result["outcome"] == "withheld" and result["answer"] == []
+
+
+def test_a_failed_answer_is_written_again_knowing_what_was_wrong():
+    bad = draft(("It should be 1200mm high.", 1, "External balconies | 1100mm"))
+    pages = Pages(guarding=BALCONY)
+    script = Script(searches("guarding"), bad, GOOD)
+    result = answer("How high should a railing be?", Tools(pages, script))
+    assert result["outcome"] == "answered" and result["round"] == 2
+    assert "not in the passage it cited: 1200" in script.sent[2]
+    assert len(pages.asked) == 2  # the question and one search, and no second search
 
 
 def test_a_figure_from_the_question_may_be_repeated():

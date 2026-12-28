@@ -4,7 +4,7 @@ Ask a question about England's building regulations and get the official pages t
 
 The rules for building work in England are spread over 24 guides called Approved Documents: 1,625 pages of text, tables and drawings. People ask "how high should my balcony railing be?", while the guide says "guarding" and gives the height in a table. This project finds the right page anyway, and measures how often it does.
 
-**Status:** the search and the written answers both work, and both have been measured. The answers have had one full run so far. The fixes that came out of it haven't been measured yet.
+**Status:** the search and the written answers both work, and both have been measured. The answers have had two full runs. The latest changes haven't been measured yet.
 
 ## How well it finds the right page
 
@@ -41,30 +41,33 @@ A language model (the Claude API) writes the answer, but only from the passages 
 3. **Write.** The model answers in short sentences. For each one it names the passage and copies the words that support it. If the passages don't answer the question, it says so.
 4. **Check.** Ordinary code confirms that the copied words are in that passage, and that every figure in the sentence is there too.
 
-If step 3 or 4 fails, the question is reworded and searched once more. If that fails as well, the reply is "I can't answer that from the Approved Documents".
+If the passages don't cover the question, it is reworded and searched once more. If an answer fails the check, it is written once more, with a note of what was wrong. If the second try fails as well, the reply is "I can't answer that from the Approved Documents".
 
 The check catches invented quotes and figures. It can't catch a real figure used for the wrong case, such as the row above in a table, which is why the answers are also marked against the test questions.
 
 ## How often the answers are right
 
-The first full run asked the 80 open questions with the smallest Claude model, Haiku. It cost $0.105, about a tenth of a cent a question, and typically took 10.6 seconds.
+The 80 open questions have been asked twice, with the smallest Claude model, Haiku. Several changes were made between the two runs.
 
-| | Result |
-| --- | --- |
-| A page with the answer was found | 63 of 63 |
-| Right figures or key words, and the right pages cited | 59 of 63 |
-| Said "I can't answer that" when the guides have no answer | 17 of 17 |
+| | First run | Second run |
+| --- | --- | --- |
+| Right figures or key words, and the right pages cited | 59 of 63 | 58 of 63 |
+| Said "I can't answer that" when the guides have no answer | 17 of 17 | 17 of 17 |
+| **Right in all** | **76 of 80** | **75 of 80** |
+| Cost | $0.105 | $0.112 |
+| Typical time for an answer | 10.6 s | 8.5 s |
 
-That is 76 of 80. The run first scored 71. Reading the answers showed that five of the nine marked wrong were right: four marks demanded a detail the question hadn't asked for, and one couldn't read "500x700" as two measurements. Those marks were corrected, along with two others that had no effect on this score.
+So the changes didn't raise the score. All four questions the first run got wrong came out right in the second, but five others went wrong. A model words its answers differently each time, so one run of each version can't separate a real change from luck. The next measurement will repeat the same version several times.
 
-The other four were real mistakes. Each led to a change:
+What went wrong in the second run, and what has changed since (not measured yet):
 
-- **Half an answer.** Asked about the gap under a timber floor, it gave 150mm but not the 75mm that applies under the wall plates. It is now told to give every figure that applies.
-- **Too literal.** It wouldn't accept the guide's "non-circular" handrail as an answer about an "oval" one. It is now told to match the thing, not the word.
-- **A table cut in two.** It was shown the half without the row it needed. Long tables are now put back together before the model sees them.
-- **A correct quote, rejected.** The sentence wrapped inside one column of a diagram, so the check read the next column in the middle of it. The check now reads down columns too.
+- **Three answers were blocked by the check** for a figure that wasn't on the page they cited. The model was sent to search again without being told what was wrong. It now sees the fault and corrects its answer.
+- **One gave up too easily.** It had found the rule, but said the guides didn't cover the question because they gave no reason for it.
+- **One left out a limit:** the size of an escape window, but not its greatest height above the floor.
 
-The marking is done by code, so it can't judge whether a sentence is fair. Reading all 63 answers turned up no wrong figure, but a few left out a condition. One said that flats made from a house need a car charger, without saying that this depends on the electricity supply and on what work is being done.
+**What the score doesn't show.** Code does the marking. It checks figures, key words and pages, not whether a sentence is fair. Reading the second run's answers turned up one that was marked right but was misleading. It said you can build over a drain only if the drain is on the sewer map. The guide says its rules apply to those drains, which isn't the same thing.
+
+The marks themselves were corrected after reading the answers. As first marked, the runs scored 71 and 74. Four marks demanded a detail the question hadn't asked for, one couldn't read "500x700" as two measurements, and one refused a second page that gives the same rule. Both columns above use the corrected marks.
 
 ## The test questions
 

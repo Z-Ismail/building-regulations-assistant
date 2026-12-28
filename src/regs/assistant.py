@@ -1,7 +1,8 @@
 """Answers a question from the guides, or says that they don't cover it.
 
 The steps run as a graph: plan the searches, search, answer, check. If the passages don't answer
-the question, or an answer fails the check, the question is reworded and searched once more.
+the question, it is reworded and searched once more. If an answer fails the check, it is written
+once more, knowing what was wrong with it.
 """
 
 import datetime as dt
@@ -35,21 +36,27 @@ using only the numbered passages you are given from the Approved Documents.
 - Set covered to true only if the passages answer what was asked. A passage on a similar subject \
 isn't enough. If they don't, set covered to false, give no points, and say in missing what you \
 would need to find. Don't fill gaps from your own knowledge.
+- If the passages answer the question but leave a detail open, covered is still true: answer with \
+what they do say.
 - Many questions aren't about building regulations at all: planning permission, fees, neighbours, \
 other countries. The passages won't answer those, so covered is false.
 - Answer in as few points as you can, each one plain sentence that can be understood on its own. \
-Start with what was asked. If the question has several parts, answer every part. Leave out \
-related rules that weren't asked about.
+Start with what was asked. If the question has several parts, answer every part. Include \
+every limit that the thing asked about has to meet, and leave out rules about other things.
 - The question may use an everyday word where the guide uses another, or describes the thing by \
-its shape or purpose. If the passage is plainly about the same thing, answer from it, and say what \
-the guide calls it.
+its shape or purpose. If the passage is plainly about the same thing, answer from it. Name the \
+guide's own term only where the reader needs it to follow the answer.
 - If the passage gives more than one figure for what was asked, measured to different places or \
 for different cases, give each one and say which is which.
+- Keep apart what a rule applies to and what it allows. "This applies to drains on the map" \
+doesn't mean that you may only build over drains on the map.
 - If the rule has a condition or an exception that could change the answer, say so.
 - Check that the rule fits the building and situation in the question. In a table, read the row \
 and column headings before you take a figure, because the next row is often a different case. If \
 the figure depends on something the question doesn't say, give the main cases.
 - Give figures and units exactly as they are printed. Don't convert or calculate.
+- Every figure in a point must be in the passage that the point cites. Facts from two passages \
+need a point each.
 - For each point, give the number of the passage it comes from and copy the words that support it, \
 exactly as they are printed. Keep the quote short. Use ... for anything you leave out.
 
@@ -113,13 +120,13 @@ def plan(state: State, runtime: Runtime[Tools]) -> State:
         planned = runtime.context.language.ask(PLANNER, message, Searches).searches[:3]
     except NoAnswer:
         planned = []  # the question itself is still searched for
-    return {"searches": planned, "round": state.get("round", 0) + 1}
+    return {"searches": planned}
 
 
 def search(state: State, runtime: Runtime[Tools]) -> State:
     """Take turns between the searches, so that each part of the question gets its share."""
     queries = [*state["searches"]]
-    if state["round"] == 1 or not queries:
+    if not state.get("round") or not queries:
         queries.insert(0, state["question"])
     found = [runtime.context.search(q, limit=SHOWN, day=state["day"]) for q in queries]
     before = state.get("passages", [])
@@ -140,10 +147,17 @@ def write(state: State, runtime: Runtime[Tools]) -> State:
         for i, p in enumerate(state["passages"], 1)
     )
     message = f"{shown}\n\nQuestion: {state['question']}"
+    if state.get("outcome") == "withheld":
+        message += f"\n\nYour last answer was:\n{state['draft'].model_dump_json()}\n\n"
+        message += (
+            f"It can't be used, because {state['problem']}. Write it again and put that right."
+        )
+    turn = {"round": state.get("round", 0) + 1}
     try:
-        return {"draft": runtime.context.language.ask(WRITER, message, Draft), "problem": ""}
+        return turn | {"draft": runtime.context.language.ask(WRITER, message, Draft), "problem": ""}
     except NoAnswer as error:
-        return {"draft": Draft(covered=False, points=[], missing=""), "problem": str(error)}
+        nothing = Draft(covered=False, points=[], missing="")
+        return turn | {"draft": nothing, "problem": str(error)}
 
 
 def check(state: State) -> State:
@@ -174,12 +188,15 @@ def fault(point: Point, passages: list[Hit], question: str) -> str:
         return f'these words are not in the passage it cited: "{point.quote}"'
     invented = numbers(point.text) - numbers(text) - numbers(question)
     if invented:
-        return f"these figures are not in the passage it cited: {', '.join(sorted(invented))}"
+        found = ", ".join(sorted(invented))
+        return f'these figures are not in the passage it cited: {found}, in "{point.text}"'
     return ""
 
 
 def next_step(state: State) -> str:
-    return "plan" if state["outcome"] != "answered" and state["round"] < ROUNDS else END
+    if state["outcome"] == "answered" or state["round"] == ROUNDS:
+        return END
+    return "write" if state["outcome"] == "withheld" else "plan"
 
 
 GRAPH = (
@@ -192,7 +209,7 @@ GRAPH = (
     .add_edge("plan", "search")
     .add_edge("search", "write")
     .add_edge("write", "check")
-    .add_conditional_edges("check", next_step, ["plan", END])
+    .add_conditional_edges("check", next_step, ["plan", "write", END])
     .compile()
 )
 
