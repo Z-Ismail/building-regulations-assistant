@@ -14,6 +14,7 @@ from regs.sources import Document
 
 TARGET_WORDS = 180
 MAX_WORDS = 320
+REPEATED = 3  # lines of a long table, its caption and headings, that every part of it starts with
 PARAGRAPH = re.compile(r"^(\d{1,2}\.\d{1,3}[a-zA-Z]?|\d[A-Z]\d{1,2}|[A-Z]\d{0,2}\.?\d{1,2})\s+\S")
 CAPTION = re.compile(
     r"^(Table|Diagram|Figure)\s+"
@@ -199,7 +200,7 @@ def _split(unit: _Unit) -> list[_Unit]:
     """Cut an over-long unit between lines, repeating a table's caption and column headings."""
     if unit.words <= MAX_WORDS:
         return [unit]
-    top = unit.lines[:3] if unit.kind == "table" else []
+    top = unit.lines[:REPEATED] if unit.kind == "table" else []
     parts, lines, words = [], [], 0
     for line in unit.lines:
         count = len(line.split())

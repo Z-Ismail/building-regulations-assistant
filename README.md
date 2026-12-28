@@ -4,7 +4,7 @@ Ask a question about England's building regulations and get the official pages t
 
 The rules for building work in England are spread over 24 guides called Approved Documents: 1,625 pages of text, tables and drawings. People ask "how high should my balcony railing be?", while the guide says "guarding" and gives the height in a table. This project finds the right page anyway, and measures how often it does.
 
-**Status:** the search works and is tested. The step that writes answers is built and tested with made-up replies, but hasn't been measured with a real language model yet.
+**Status:** the search and the written answers both work, and both have been measured. The answers have had one full run so far. The fixes that came out of it haven't been measured yet.
 
 ## How well it finds the right page
 
@@ -44,6 +44,27 @@ A language model (the Claude API) writes the answer, but only from the passages 
 If step 3 or 4 fails, the question is reworded and searched once more. If that fails as well, the reply is "I can't answer that from the Approved Documents".
 
 The check catches invented quotes and figures. It can't catch a real figure used for the wrong case, such as the row above in a table, which is why the answers are also marked against the test questions.
+
+## How often the answers are right
+
+The first full run asked the 80 open questions with the smallest Claude model, Haiku. It cost $0.105, about a tenth of a cent a question, and typically took 10.6 seconds.
+
+| | Result |
+| --- | --- |
+| A page with the answer was found | 63 of 63 |
+| Right figures or key words, and the right pages cited | 59 of 63 |
+| Said "I can't answer that" when the guides have no answer | 17 of 17 |
+
+That is 76 of 80. The run first scored 71. Reading the answers showed that five of the nine marked wrong were right: four marks demanded a detail the question hadn't asked for, and one couldn't read "500x700" as two measurements. Those marks were corrected, along with two others that had no effect on this score.
+
+The other four were real mistakes. Each led to a change:
+
+- **Half an answer.** Asked about the gap under a timber floor, it gave 150mm but not the 75mm that applies under the wall plates. It is now told to give every figure that applies.
+- **Too literal.** It wouldn't accept the guide's "non-circular" handrail as an answer about an "oval" one. It is now told to match the thing, not the word.
+- **A table cut in two.** It was shown the half without the row it needed. Long tables are now put back together before the model sees them.
+- **A correct quote, rejected.** The sentence wrapped inside one column of a diagram, so the check read the next column in the middle of it. The check now reads down columns too.
+
+The marking is done by code, so it can't judge whether a sentence is fair. Reading all 63 answers turned up no wrong figure, but a few left out a condition. One said that flats made from a house need a car charger, without saying that this depends on the electricity supply and on what work is being done.
 
 ## The test questions
 

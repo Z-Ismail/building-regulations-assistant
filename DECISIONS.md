@@ -16,3 +16,5 @@
 - **One retry:** a failed question is reworded and searched once more, then refused, because no answer is better than a wrong one about safety.
 - **Language model:** kept in one small file behind a single method, so that another can be swapped in and marked on the same questions.
 - **Spending:** every run has a budget in dollars and stops when it is reached, because a loop with a mistake in it could otherwise keep paying.
+- **Long tables:** cut up for searching but shown to the model whole, because half a table hid the row that one answer needed.
+- **Marking:** a mark covers only what the question asks, because demanding extra details had failed four complete answers.

@@ -124,7 +124,7 @@ locked = false
 question = "Do ramps to a house need handrails?"
 answer = "Not if the ramp is 600mm or less in height. Above that, provide a handrail on one or both sides if the ramp is less than 1000mm wide and on both sides if it is 1000mm or wider. The top should be 900mm to 1000mm above the ramp."
 evidence = [["K 20"]]
-keys = ["600mm", "1000mm", "900mm"]
+keys = ["600mm", "1000mm"]
 source = "FAQ M1 1"
 
 [[question]]
@@ -154,7 +154,7 @@ locked = true
 question = "For a Category 2 home, how much space is needed beside the leading edge of the front door, and how far does it have to carry on?"
 answer = "A nib of at least 300mm to the leading edge, with the extra width kept for at least 1200mm beyond it."
 evidence = [["M1 16"]]
-keys = ["1200mm"]
+keys = ["300mm", "1200mm"]
 source = "FAQ M1 6"
 
 [[question]]
@@ -174,7 +174,7 @@ locked = false
 question = "How far from a projecting corner should a door entry control be on the way in to a Category 2 home?"
 answer = "At least 300mm, and mounted 900mm to 1000mm above finished ground level."
 evidence = [["M1 14"]]
-keys = ["300mm", "900", "1000mm"]
+keys = ["300mm"]
 source = "FAQ M1 8"
 
 [[question]]
@@ -404,7 +404,7 @@ locked = false
 question = "How high should the worktop be in a shared tea point at work?"
 answer = "850mm above the floor, with a clear space beneath at least 700mm above the floor."
 evidence = [["M2 40"]]
-keys = ["850mm", "700mm"]
+keys = ["850mm"]
 source = "FAQ M2 13"
 
 [[question]]
@@ -722,7 +722,7 @@ locked = false
 question = "How big should a cesspool be for two people?"
 answer = "At least 18,000 litres below the level of the inlet, plus 6,800 litres for each additional user."
 evidence = [["H 35"]]
-keys = ["18,000", "6800"]
+keys = ["18,000"]
 
 [[question]]
 id = "D14"
@@ -848,7 +848,7 @@ locked = false
 question = "How low should part of a reception desk be for someone in a wheelchair?"
 answer = "At least one section at least 1500mm wide with its surface no higher than 760mm, and a knee recess at least 700mm above floor level."
 evidence = [["M2 29"]]
-keys = ["760mm", "700mm"]
+keys = ["760mm"]
 
 [[question]]
 id = "D26"

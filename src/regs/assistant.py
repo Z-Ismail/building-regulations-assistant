@@ -38,7 +38,14 @@ would need to find. Don't fill gaps from your own knowledge.
 - Many questions aren't about building regulations at all: planning permission, fees, neighbours, \
 other countries. The passages won't answer those, so covered is false.
 - Answer in as few points as you can, each one plain sentence that can be understood on its own. \
-Start with what was asked. If the question has several parts, answer every part.
+Start with what was asked. If the question has several parts, answer every part. Leave out \
+related rules that weren't asked about.
+- The question may use an everyday word where the guide uses another, or describes the thing by \
+its shape or purpose. If the passage is plainly about the same thing, answer from it, and say what \
+the guide calls it.
+- If the passage gives more than one figure for what was asked, measured to different places or \
+for different cases, give each one and say which is which.
+- If the rule has a condition or an exception that could change the answer, say so.
 - Check that the rule fits the building and situation in the question. In a table, read the row \
 and column headings before you take a figure, because the next row is often a different case. If \
 the figure depends on something the question doesn't say, give the main cases.
@@ -120,6 +127,7 @@ def search(state: State, runtime: Runtime[Tools]) -> State:
     for hit in (hit for turn in zip_longest(*found) for hit in turn if hit):
         if len(chosen) == len(before) + SHOWN:
             break
+        hit = runtime.context.search.whole(hit)
         chosen.setdefault(hit.id, hit)
     return {"passages": list(chosen.values())}
 

@@ -2,7 +2,7 @@
 
 import datetime as dt
 import os
-from dataclasses import dataclass, fields
+from dataclasses import dataclass, fields, replace
 from importlib.resources import files
 
 import numpy as np
@@ -11,7 +11,7 @@ from pgvector.psycopg import register_vector
 from psycopg.rows import class_row
 
 from regs.models import Embedder, Reranker
-from regs.passages import Passage
+from regs.passages import REPEATED, Passage
 from regs.sources import documents
 
 CANDIDATES = 30  # how many passages each search passes on
@@ -111,6 +111,20 @@ class Search:
         for hit, mark in zip(hits, marks, strict=True):
             hit.score = float(mark)
         return sorted(hits, key=lambda h: -h.score)[:limit]
+
+    def whole(self, hit: Hit) -> Hit:
+        """A long table is cut into several passages. Put it back together, so no row is missing."""
+        if hit.kind != "table":
+            return hit
+        query = """SELECT id, text FROM passages
+                   WHERE document = %s AND pdf_page = %s AND kind = 'table'
+                   ORDER BY length(id), id"""
+        top = hit.text.split("\n")[:REPEATED]
+        found = self.connection.execute(query, [hit.document, hit.pdf_page])
+        parts = [(id, text.split("\n")) for id, text in found]
+        parts = [(id, lines) for id, lines in parts if lines[:REPEATED] == top]
+        rows = [line for _, lines in parts for line in lines[REPEATED:]]
+        return replace(hit, id=parts[0][0], text="\n".join(top + rows))
 
     def _any_word(self, question: str) -> list[str]:
         """People don't use the guide's exact words, so match any of theirs instead of all."""

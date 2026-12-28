@@ -35,6 +35,9 @@ class Pages:
         self.asked.append(question)
         return [page for word, page in self.pages.items() if word in question]
 
+    def whole(self, hit):
+        return hit
+
 
 class Script:
     """Gives the next made-up reply, and keeps what it was sent."""

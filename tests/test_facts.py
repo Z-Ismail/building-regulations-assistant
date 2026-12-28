@@ -28,6 +28,21 @@ def test_numbers_attached_to_letters_are_not_figures():
     assert numbers("At least 45dB, E30 rated, m2") >= {"45"}
 
 
+def test_each_half_of_a_size_can_be_found():
+    for size in ("500x700", "500mm x 700mm", "0.5m × 0.7m", "500 by 700mm"):
+        assert contains(f"The toilet is {size}.", "500") and contains(f"It is {size}.", "700")
+
+
+def test_a_quote_may_run_down_a_column_but_not_jump_between_them():
+    page = (
+        "Changes to | Sockets should not\nexisting circuits | be within 3m of a\nneed notice | bath"
+    )
+    assert quoted(page, "Sockets should not be within 3m of a bath")
+    assert quoted(page, "Changes to existing circuits need notice")
+    assert not quoted(page, "Sockets should not need notice")
+    assert not quoted(page, "existing circuits be within 3m of a bath")
+
+
 def test_a_quote_survives_table_bars_and_line_breaks():
     page = "External balconies | 1100mm\n(and roof edges)"
     assert quoted(page, "External balconies 1100mm (and roof edges)")
