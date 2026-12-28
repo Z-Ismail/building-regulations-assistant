@@ -12,3 +12,7 @@
 - **Contradictions:** official answers that no longer match the current guide were dropped, because the guide is the rule.
 - **Re-ranking model:** the smaller of two, because the larger found 55 of 63 answers against 54 and took nearly twice as long.
 - **Embedding model:** the smallest of its family, because the next size up found 55 answers against 53 before re-ranking, too close to call on 63 questions, and took several times longer to load.
+- **Checking answers:** code compares every quote and figure with the cited passage, because a model asked to check itself can make the same mistake twice.
+- **One retry:** a failed question is reworded and searched once more, then refused, because no answer is better than a wrong one about safety.
+- **Language model:** kept in one small file behind a single method, so that another can be swapped in and marked on the same questions.
+- **Spending:** every run has a budget in dollars and stops when it is reached, because a loop with a mistake in it could otherwise keep paying.

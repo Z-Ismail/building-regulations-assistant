@@ -11,3 +11,23 @@ name = "cross-encoder/ms-marco-MiniLM-L6-v2"
 revision = "233902d25c440f23af6f7d6e94d2946bac0bee0a"
 file = "onnx/model.onnx"
 max_tokens = 512
+
+# Language models that can write the answers. Prices are US dollars for a million tokens.
+
+[language.haiku]
+name = "claude-haiku-5-5"
+read = 0.10
+write = 0.50
+effort = "medium"
+
+[language.sonnet]
+name = "claude-sonnet-5-6"
+read = 2.00
+write = 10.00
+effort = "medium"
+
+[language.opus]
+name = "claude-opus-5-6"
+read = 4.00
+write = 20.00
+effort = "medium"

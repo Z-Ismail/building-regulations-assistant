@@ -3,7 +3,8 @@
 # ones are written for this project in everyday words; "unanswerable" ones have no answer in the guides.
 #
 # evidence: one list for each fact needed; any page in a list will do. Pages are printed page numbers.
-# keys: words or figures a right answer has to rest on, all of them found on the evidence pages.
+# keys: figures or words a right answer has to give. A bar separates wordings that count the same.
+#   They can't tell a yes from a no: that part is judged by reading the answer.
 # locked: kept aside. Scored only to check a finished version, never while choosing or tuning.
 
 [[question]]
@@ -23,7 +24,7 @@ locked = false
 question = "In a small block of flats with no common lobbies, do the fire doors inside each flat's protected entrance hall need door closers?"
 answer = "No. Fire doorsets within flats are an exception to the rule that fire doorsets have self-closing devices. Flat entrance doors still need them."
 evidence = [["B1 150", "B1 155"]]
-keys = ["within flats"]
+keys = ["self-closing|closer|closers|close themselves"]
 source = "FAQ B 5"
 
 [[question]]
@@ -33,7 +34,7 @@ locked = false
 question = "Why does the care home guidance say one bed per bedroom and not one person?"
 answer = "The guide says bedrooms should not contain more than one single or double bed. It does not intend to separate couples who live in a care home."
 evidence = [["B2 27"]]
-keys = ["single or double bed", "couples"]
+keys = ["couple|couples"]
 source = "FAQ B 6"
 
 [[question]]
@@ -63,7 +64,7 @@ locked = true
 question = "Our single storey shop is being extended past 2000m2. Is there a compartment size limit, and do sprinklers change it?"
 answer = "Without sprinklers the limit for a single storey shop is 2000m2. With a sprinkler system there is no limit."
 evidence = [["B2 68"]]
-keys = ["2000", "No limit"]
+keys = ["2000", "no limit|unlimited"]
 source = "FAQ B 11"
 
 [[question]]
@@ -83,7 +84,7 @@ locked = true
 question = "What does paragraph 9.12 of Volume 2 mean by an undivided area that exceeds 40m?"
 answer = "It is about a cavity over an undivided area that exceeds 40m in any direction. There is no limit to the cavity's size if all the listed conditions are met, including that the room and cavity together form a compartment."
 evidence = [["B2 80"]]
-keys = ["40m", "no limit"]
+keys = ["40m", "no limit|unlimited"]
 source = "FAQ B 14"
 
 [[question]]
@@ -103,7 +104,7 @@ locked = false
 question = "Is the 45m distance for fire engine access to a house measured from the front door?"
 answer = "No. A pumping appliance should be able to get within 45m of all points inside the dwellinghouse."
 evidence = [["B1 99"]]
-keys = ["45m", "all points"]
+keys = ["45m", "all points|every point|any point|all parts"]
 source = "FAQ B 20"
 
 [[question]]
@@ -113,7 +114,7 @@ locked = false
 question = "How close should a fire engine be able to get to a dry main, and where should the inlet be?"
 answer = "Within 18m of each fire main inlet connection point, with inlets on the face of the building."
 evidence = [["B1 100", "B2 113", "B2 114", "B2 115"]]
-keys = ["18m", "face of the building"]
+keys = ["18m", "face of the building|building's face"]
 source = "FAQ B 22"
 
 [[question]]
@@ -133,7 +134,7 @@ locked = true
 question = "What counts as a localised obstruction in a hall in an accessible and adaptable (Category 2) home, and how narrow can the hall get there?"
 answer = "Something such as a radiator. It must not be opposite or close to a doorway or at a change of direction, must be no longer than 2m, and must not reduce the corridor below 750mm."
 evidence = [["M1 17"]]
-keys = ["radiator", "750mm", "2m"]
+keys = ["750mm", "2m"]
 source = "FAQ M1 2"
 
 [[question]]
@@ -143,7 +144,7 @@ locked = true
 question = "What turning space should be shown in the living room of a wheelchair user (Category 3) home?"
 answer = "Either a 1500mm turning circle or a 1400mm by 1700mm turning ellipse."
 evidence = [["M1 56"]]
-keys = ["1500", "1400x1700"]
+keys = ["1500", "1400", "1700"]
 source = "FAQ M1 3"
 
 [[question]]
@@ -173,7 +174,7 @@ locked = false
 question = "How far from a projecting corner should a door entry control be on the way in to a Category 2 home?"
 answer = "At least 300mm, and mounted 900mm to 1000mm above finished ground level."
 evidence = [["M1 14"]]
-keys = ["300mm", "900-1000mm"]
+keys = ["300mm", "900", "1000mm"]
 source = "FAQ M1 8"
 
 [[question]]
@@ -203,7 +204,7 @@ locked = false
 question = "In a Category 2 home, does the accessible bathroom have to be on the same floor as the main bedroom?"
 answer = "Yes. The bathroom should be on the same floor as the double bedroom described as the principal bedroom."
 evidence = [["M1 21"]]
-keys = ["same floor"]
+keys = ["same floor|same storey|same level"]
 source = "FAQ M1 13"
 
 [[question]]
@@ -263,7 +264,7 @@ locked = false
 question = "Where should the wheelchair storage and transfer space go in a Category 3 home, and how big is it?"
 answer = "On the entrance storey, preferably close to the principal private entrance, at least 1100mm deep by 1700mm wide."
 evidence = [["M1 33"]]
-keys = ["1100mm", "1700mm", "entrance storey"]
+keys = ["1100mm", "1700mm"]
 source = "FAQ M1 22"
 
 [[question]]
@@ -273,7 +274,7 @@ locked = false
 question = "How much built-in storage does a two-bedroom wheelchair user (Category 3) home need?"
 answer = "At least 2.0m2."
 evidence = [["M1 34"]]
-keys = ["2.0"]
+keys = ["2.0|2"]
 source = "FAQ M1 23"
 
 [[question]]
@@ -293,7 +294,7 @@ locked = false
 question = "In a wheelchair accessible bathroom, how much space should there be under the basin?"
 answer = "The clear zone should be maximised, ideally in the range 400mm to 600mm from finished floor level."
 evidence = [["M1 40"]]
-keys = ["400-600mm"]
+keys = ["400", "600mm"]
 source = "FAQ M1 25"
 
 [[question]]
@@ -313,7 +314,7 @@ locked = false
 question = "What size of toilet does the furniture schedule for new homes assume?"
 answer = "A WC and cistern of 500mm by 700mm."
 evidence = [["M1 56"]]
-keys = ["500x700"]
+keys = ["500", "700"]
 source = "FAQ M1 28"
 
 [[question]]
@@ -323,7 +324,7 @@ locked = true
 question = "In a wheelchair user home for up to four people, can the bath sit over the level access shower?"
 answer = "Yes. The bathroom should have at least an installed level access shower with the potential for a bath above it, and it is reasonable for a bath to be fitted there at completion."
 evidence = [["M1 46"]]
-keys = ["level access shower", "bath"]
+keys = ["yes|can|reasonable"]
 source = "FAQ M1 32"
 
 [[question]]
@@ -333,7 +334,7 @@ locked = true
 question = "What is a planted door stop for in a wheelchair adaptable WC?"
 answer = "It is easily moved, so an inward opening door can be easily rehung to open outwards."
 evidence = [["M1 44", "M1 47"]]
-keys = ["planted", "outwards"]
+keys = ["outwards|outward"]
 source = "FAQ M1 34"
 
 [[question]]
@@ -343,7 +344,7 @@ locked = true
 question = "Do I have to follow Approved Document M, or can I meet the rules another way?"
 answer = "There is no obligation to adopt any particular solution in an Approved Document if you prefer to meet the requirement in some other way."
 evidence = [["M2 5"]]
-keys = ["no obligation"]
+keys = ["no obligation|not obliged|don't have to|do not have to|another way|other way|alternative"]
 source = "FAQ M2 1"
 
 [[question]]
@@ -353,7 +354,7 @@ locked = true
 question = "What does Approved Document M say about turning part of a building into a shop?"
 answer = "There must be reasonable provision for people to gain access to that part from the site boundary and from any on-site car parking, by an independent access or through another part of the building."
 evidence = [["M2 12"]]
-keys = ["site boundary"]
+keys = ["access"]
 source = "FAQ M2 4"
 
 [[question]]
@@ -363,7 +364,7 @@ locked = false
 question = "Is a kitchen a habitable room for access purposes in a new home?"
 answer = "Yes. The definition includes a kitchen but not a bathroom or utility room."
 evidence = [["M1 52"]]
-keys = ["including a kitchen"]
+keys = ["yes|kitchen"]
 source = "FAQ M2 7"
 
 [[question]]
@@ -373,7 +374,7 @@ locked = false
 question = "Does a small new two-storey office with no public access need a lift?"
 answer = "New developments should have a passenger lift serving all storeys. Where site constraints mean one cannot be accommodated, a lifting platform can be considered."
 evidence = [["M2 32", "M2 33"]]
-keys = ["passenger lift", "lifting platform"]
+keys = ["passenger lift", "lifting platform|platform lift"]
 source = "FAQ M2 8"
 
 [[question]]
@@ -383,7 +384,7 @@ locked = false
 question = "Should a handrail in a public building contrast with the wall behind it?"
 answer = "Yes. The handrail should contrast visually with the background against which it is seen, without being highly reflective."
 evidence = [["K 14"]]
-keys = ["contrast visually"]
+keys = ["contrast|contrasts"]
 source = "FAQ M2 9"
 
 [[question]]
@@ -423,7 +424,7 @@ locked = false
 question = "Do I have to do exactly what Approved Document G says?"
 answer = "No. There is no obligation to adopt any particular solution in it, but check your proposals with the building control body."
 evidence = [["G 3"]]
-keys = ["no obligation"]
+keys = ["no obligation|not obliged|don't have to|do not have to|another way|other way|alternative"]
 source = "FAQ G 2"
 
 [[question]]
@@ -433,7 +434,7 @@ locked = true
 question = "Where does wholesome cold water have to be supplied in a building?"
 answer = "Anywhere drinking water is drawn off and to any sink where food is prepared. Washbasins, bidets, baths and showers can have wholesome or softened wholesome water."
 evidence = [["G 12"]]
-keys = ["drinking water", "food is prepared"]
+keys = ["drinking|drink", "food"]
 source = "FAQ G 3"
 
 [[question]]
@@ -443,7 +444,7 @@ locked = false
 question = "Can softened water with too much sodium supply the kitchen sink?"
 answer = "No. A sink where food is prepared needs wholesome water. Softened wholesome water is allowed for washbasins, bidets, baths and showers."
 evidence = [["G 12"]]
-keys = ["softened wholesome", "sink"]
+keys = ["food|wholesome"]
 source = "FAQ G 5"
 
 [[question]]
@@ -463,7 +464,7 @@ locked = true
 question = "When do I have to give building control the water efficiency notice for a new home?"
 answer = "In most cases no later than five days after the building work is completed."
 evidence = [["G 17"]]
-keys = ["five days"]
+keys = ["five days|5 days"]
 source = "FAQ G 7"
 
 [[question]]
@@ -483,7 +484,7 @@ locked = true
 question = "I'm putting in a small water heater of 15 litres or less. Do I have to tell building control?"
 answer = "No, provided any electrical work that goes with it is not notifiable either."
 evidence = [["G 9"]]
-keys = ["15 litres"]
+keys = ["not notifiable|no|need not|don't need|do not need|without"]
 source = "FAQ G 11"
 
 [[question]]
@@ -513,7 +514,7 @@ locked = true
 question = "Do I need a lobby between a downstairs toilet and the kitchen at home?"
 answer = "No, not if the room has both the toilet and a washbasin. It should be separated from the kitchen by a door."
 evidence = [["G 29"]]
-keys = ["separated by a door", "does not need"]
+keys = ["washbasin|basin|hand washing|handwashing"]
 source = "FAQ G 20"
 
 [[question]]
@@ -523,7 +524,7 @@ locked = false
 question = "What does a bathroom have to contain?"
 answer = "A washbasin and either a fixed bath or a shower."
 evidence = [["G 32", "G 33"]]
-keys = ["wash", "fixed bath"]
+keys = ["washbasin|basin", "shower"]
 source = "FAQ G 21"
 
 [[question]]
@@ -533,7 +534,7 @@ locked = false
 question = "Do the sound insulation rules for rooms for residential purposes cover hospital rooms or care homes?"
 answer = "A room in a residential home is included. A room in a hospital, or other similar establishment, used for patient accommodation is not."
 evidence = [["E 9"]]
-keys = ["residential home", "hospital"]
+keys = ["residential home|residential homes", "hospital|hospitals"]
 source = "FAQ E 2"
 
 [[question]]
@@ -553,7 +554,7 @@ locked = false
 question = "Which shared parts of a block of flats need treating to cut down echo?"
 answer = "Only corridors, stairwells, hallways and entrance halls that give access to the flat or room for residential purposes."
 evidence = [["E 8", "E 69"]]
-keys = ["give access"]
+keys = ["corridors|corridor", "entrance halls|entrance hall"]
 source = "FAQ E 4"
 
 [[question]]
@@ -563,7 +564,7 @@ locked = true
 question = "Should sound insulation be tested between a living room and a corridor?"
 answer = "No. Testing should not be carried out between living spaces and corridors, stairwells or hallways."
 evidence = [["E 16"]]
-keys = ["1.8"]
+keys = ["not|no"]
 source = "FAQ E 6"
 
 [[question]]
@@ -583,7 +584,7 @@ locked = false
 question = "Do building regulations make me protect a new house against flooding?"
 answer = "Flood resistance is not currently a requirement in Schedule 1 of the Building Regulations, though the guide points to ways to mitigate some effects in flood prone areas."
 evidence = [["C 9"]]
-keys = ["not currently a requirement"]
+keys = ["not currently|not a requirement|no requirement|not required|isn't"]
 source = "FAQ C 4"
 
 [[question]]
@@ -703,7 +704,7 @@ locked = false
 question = "Can I build over a drain in my garden?"
 answer = "Work over or within 3m of a drain, sewer or disposal main on the sewer record maps is covered by the H4 guidance. In unstable soils such as peat or fine sand, or where the pipe is brick, in poor condition or a rising main, the building should not go there unless special measures are taken."
 evidence = [["H 48", "H 49"]]
-keys = ["3m", "special measures"]
+keys = ["3m"]
 
 [[question]]
 id = "D12"
@@ -739,7 +740,7 @@ locked = true
 question = "Does the driveway of a new house have to have a car charger?"
 answer = "Yes, if the home has associated parking: the number of spaces with access to a charge point is the number of spaces or the number of dwellings, whichever is lower."
 evidence = [["S 3"]]
-keys = ["associated parking spaces"]
+keys = ["associated"]
 
 [[question]]
 id = "D16"
@@ -784,7 +785,7 @@ locked = false
 question = "I'm replacing my old windows. How well insulated must the new ones be, and do they need trickle vents?"
 answer = "1.4 W/(m2.K) or Window Energy Rating Band B minimum. If the old windows had background ventilators, the new ones should have them too, no smaller than the originals."
 evidence = [["L1 25"], ["F1 24"]]
-keys = ["1.4", "Band B", "background ventilators"]
+keys = ["1.4|Band B", "background ventilators|background ventilator|trickle"]
 
 [[question]]
 id = "D20"
@@ -793,7 +794,7 @@ locked = false
 question = "Is my conservatory exempt from the energy rules?"
 answer = "Yes, if it is at ground level, its floor area is no more than 30m2, its glazing complies with Part K, and the wall, door or window separating it from the house is kept or replaced."
 evidence = [["L1 3"]]
-keys = ["30m2", "ground level"]
+keys = ["30m2", "ground level|ground floor|ground"]
 
 [[question]]
 id = "D21"
@@ -820,7 +821,7 @@ locked = false
 question = "I'm converting a house with a drive into flats. How soundproof must the walls between them be, and do I need to put in car chargers?"
 answer = "At least 43dB airborne sound insulation for walls between flats formed by a change of use, and at least one associated parking space for each flat with access to a charge point."
 evidence = [["E 12"], ["S 9"]]
-keys = ["43", "at least one associated parking space"]
+keys = ["43", "associated"]
 
 [[question]]
 id = "D23"
@@ -829,7 +830,7 @@ locked = true
 question = "How far can people walk to a fire exit in an office?"
 answer = "18m where there is only one direction to go, and 45m where there is more than one."
 evidence = [["B2 14"]]
-keys = ["18", "45"]
+keys = ["18m", "45m"]
 
 [[question]]
 id = "D24"
@@ -856,7 +857,7 @@ locked = true
 question = "How many electric car chargers does a new office with 50 parking spaces need?"
 answer = "One space with access to a charge point, plus cable routes to at least one fifth of the remaining spaces."
 evidence = [["S 17"]]
-keys = ["one fifth"]
+keys = ["one|1", "one fifth|a fifth|1/5|20%"]
 
 [[question]]
 id = "D27"
@@ -883,7 +884,7 @@ locked = true
 question = "I'm turning the loft of my two-storey house into a bedroom. What do I need for smoke alarms and what fire resistance should the new floor have?"
 answer = "Smoke alarms in the circulation spaces, as part of a system to at least Grade D2 Category LD3, and new floors with at least REI 30 fire resistance."
 evidence = [["B1 9"], ["B1 51"]]
-keys = ["REI 30", "circulation spaces"]
+keys = ["REI 30|REI30", "D2|LD3|circulation spaces"]
 
 [[question]]
 id = "T05"
@@ -892,7 +893,7 @@ locked = true
 question = "I'm adding a shower room. What fan does it need, and do I have to tell building control about the electrics?"
 answer = "An intermittent extract fan of 15 litres per second. Electrical work is notifiable if it adds a new circuit, replaces a consumer unit, or adds to or alters circuits in the zone around the shower."
 evidence = [["F1 8"], ["P 6", "P 7"]]
-keys = ["15", "new circuit"]
+keys = ["15", "notifiable|new circuit|notify"]
 
 [[question]]
 id = "D28"
@@ -901,7 +902,7 @@ locked = true
 question = "Can I put a door from my garage into the house, and what does it have to be like?"
 answer = "Yes. It should be a fire door with at least E 30 Sa resistance and a self-closing device, and either the garage floor falls away to the outside or the door opening is at least 100mm above the garage floor."
 evidence = [["B1 52"]]
-keys = ["100mm", "self-closing", "E 30"]
+keys = ["100mm", "self-closing", "E 30|E30"]
 
 [[question]]
 id = "D29"

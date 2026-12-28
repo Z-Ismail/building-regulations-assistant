@@ -21,6 +21,10 @@ def main() -> None:
     search.add_argument("question")
     search.add_argument("--mode", default="reranked", choices=store.MODES)
     search.add_argument("--day", type=dt.date.fromisoformat, help="rules in force on this date")
+    ask = commands.add_parser("ask", help="answer a question from the guides (calls a paid API)")
+    ask.add_argument("question")
+    ask.add_argument("--model", default="haiku", choices=("haiku", "sonnet", "opus"))
+    ask.add_argument("--day", type=dt.date.fromisoformat, help="rules in force on this date")
     args = parser.parse_args()
     if args.command == "fetch":
         sources.fetch(DATA / "pdf")
@@ -38,6 +42,19 @@ def main() -> None:
         for hit in found:
             where = f"Approved Document {hit.document}, page {hit.page}"
             print(f"\n{where} ({', '.join(hit.refs)})\n{hit.text[:300]}")
+    elif args.command == "ask":
+        # Imported here so that the free commands don't need an API account.
+        from regs.assistant import Tools, answer
+        from regs.language import Claude
+
+        language = Claude(args.model)
+        tools = Tools(store.Search(store.connect()), language)
+        result = answer(args.question, tools, args.day)
+        for source in result["answer"]:
+            print(f"{source.text}\n  Approved Document {source.document}, page {source.page}\n")
+        if not result["answer"]:
+            print("I can't answer that from the Approved Documents.")
+        print(f"${language.usage.dollars:.4f}")
 
 
 def _docs(passages) -> int:

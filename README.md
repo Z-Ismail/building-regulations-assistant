@@ -4,7 +4,7 @@ Ask a question about England's building regulations and get the official pages t
 
 The rules for building work in England are spread over 24 guides called Approved Documents: 1,625 pages of text, tables and drawings. People ask "how high should my balcony railing be?", while the guide says "guarding" and gives the height in a table. This project finds the right page anyway, and measures how often it does.
 
-**Status:** the search works and is tested. Written answers with citations come next.
+**Status:** the search works and is tested. The step that writes answers is built and tested with made-up replies, but hasn't been measured with a real language model yet.
 
 ## How well it finds the right page
 
@@ -31,6 +31,19 @@ The nine misses follow a pattern. Four questions need two pages and only one com
 Everything runs in one Postgres database and on an ordinary CPU. Both models are open and pinned to a fixed version.
 
 Some fire safety pages change on 2 September 2029, and the guides print both versions. A search only sees the rules in force on the day you ask about, which is today unless you say otherwise.
+
+## From pages to an answer
+
+A language model (the Claude API) writes the answer, but only from the passages it is shown. The steps run in order with LangGraph:
+
+1. **Plan.** The model turns the question into one to three searches in the guide's own wording, so "railing" becomes "guarding". A question about two things gets a search for each.
+2. **Search,** as above.
+3. **Write.** The model answers in short sentences. For each one it names the passage and copies the words that support it. If the passages don't answer the question, it says so.
+4. **Check.** Ordinary code confirms that the copied words are in that passage, and that every figure in the sentence is there too.
+
+If step 3 or 4 fails, the question is reworded and searched once more. If that fails as well, the reply is "I can't answer that from the Approved Documents".
+
+The check catches invented quotes and figures. It can't catch a real figure used for the wrong case, such as the row above in a table, which is why the answers are also marked against the test questions.
 
 ## The test questions
 
@@ -66,6 +79,7 @@ regs load        # put them in Postgres, about four minutes
 regs search "How high should the railing on my balcony be?"
 
 python evals/search.py    # compare the four searches
+python evals/answers.py --save answers.jsonl    # mark the written answers; paid, stops at $1
 pytest
 ```
 
