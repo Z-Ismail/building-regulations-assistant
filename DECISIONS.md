@@ -11,3 +11,4 @@
 - **Test questions:** 40 of the 120 are locked and only used to check a finished version, because tuning on every question would flatter the result.
 - **Contradictions:** official answers that no longer match the current guide were dropped, because the guide is the rule.
 - **Re-ranking model:** the smaller of two, because the larger found 55 of 63 answers against 54 and took nearly twice as long.
+- **Embedding model:** the smallest of its family, because the next size up found 55 answers against 53 before re-ranking, too close to call on 63 questions, and took several times longer to load.
