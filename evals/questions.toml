@@ -1,0 +1,1097 @@
+# The test questions. "official" ones come from the government's own published questions about these
+# guides, reworded to stand alone and answered from the current edition; "drafted" and "two-sources"
+# ones are written for this project in everyday words; "unanswerable" ones have no answer in the guides.
+#
+# evidence: one list for each fact needed; any page in a list will do. Pages are printed page numbers.
+# keys: words or figures a right answer has to rest on, all of them found on the evidence pages.
+# locked: kept aside. Scored only to check a finished version, never while choosing or tuning.
+
+[[question]]
+id = "O01"
+kind = "official"
+locked = false
+question = "Is a Grade D2 Category LD3 smoke alarm system enough for a new house, or does it have to be D1 LD2?"
+answer = "Yes. The guide's minimum is Grade D2 Category LD3, to BS 5839-6. A higher standard should be considered where occupants would be at special risk from fire."
+evidence = [["B1 9"]]
+keys = ["D2", "LD3"]
+source = "FAQ B 1"
+
+[[question]]
+id = "O02"
+kind = "official"
+locked = false
+question = "In a small block of flats with no common lobbies, do the fire doors inside each flat's protected entrance hall need door closers?"
+answer = "No. Fire doorsets within flats are an exception to the rule that fire doorsets have self-closing devices. Flat entrance doors still need them."
+evidence = [["B1 150", "B1 155"]]
+keys = ["within flats"]
+source = "FAQ B 5"
+
+[[question]]
+id = "O03"
+kind = "official"
+locked = false
+question = "Why does the care home guidance say one bed per bedroom and not one person?"
+answer = "The guide says bedrooms should not contain more than one single or double bed. It does not intend to separate couples who live in a care home."
+evidence = [["B2 27"]]
+keys = ["single or double bed", "couples"]
+source = "FAQ B 6"
+
+[[question]]
+id = "O04"
+kind = "official"
+locked = false
+question = "What reaction to fire class do plastic rooflights need in a building other than a dwelling?"
+answer = "A minimum of class D-s3, d2, provided the limitations in Table 6.2 and Table 14.2 are observed."
+evidence = [["B2 56"]]
+keys = ["D-s3, d2"]
+source = "FAQ B 7"
+
+[[question]]
+id = "O05"
+kind = "official"
+locked = true
+question = "Where double-skinned insulated roof sheeting with a thermoplastic core passes over a compartment wall in a block of flats, what is needed at the wall?"
+answer = "A band of material of class A2-s3, d2 at least 300mm wide, centred over the wall."
+evidence = [["B1 54"]]
+keys = ["300mm", "A2-s3, d2"]
+source = "FAQ B 9"
+
+[[question]]
+id = "O06"
+kind = "official"
+locked = true
+question = "Our single storey shop is being extended past 2000m2. Is there a compartment size limit, and do sprinklers change it?"
+answer = "Without sprinklers the limit for a single storey shop is 2000m2. With a sprinkler system there is no limit."
+evidence = [["B2 68"]]
+keys = ["2000", "No limit"]
+source = "FAQ B 11"
+
+[[question]]
+id = "O07"
+kind = "official"
+locked = false
+question = "When do blocks of flats need sprinklers?"
+answer = "When the top storey is more than 11m above ground level. The system goes throughout the building, though sprinklers are needed in the flats and not in fire sterile common areas."
+evidence = [["B1 60", "B1 133", "B1 146"]]
+keys = ["11m"]
+source = "FAQ B 13"
+
+[[question]]
+id = "O08"
+kind = "official"
+locked = true
+question = "What does paragraph 9.12 of Volume 2 mean by an undivided area that exceeds 40m?"
+answer = "It is about a cavity over an undivided area that exceeds 40m in any direction. There is no limit to the cavity's size if all the listed conditions are met, including that the room and cavity together form a compartment."
+evidence = [["B2 80"]]
+keys = ["40m", "no limit"]
+source = "FAQ B 14"
+
+[[question]]
+id = "O09"
+kind = "official"
+locked = false
+question = "Can timber cladding be used on the outside of a building 1000mm or more from the boundary?"
+answer = "Table 10.1 accepts timber cladding at least 9mm thick in the places where its note 3 applies."
+evidence = [["B1 81"]]
+keys = ["9mm"]
+source = "FAQ B 17"
+
+[[question]]
+id = "O10"
+kind = "official"
+locked = false
+question = "Is the 45m distance for fire engine access to a house measured from the front door?"
+answer = "No. A pumping appliance should be able to get within 45m of all points inside the dwellinghouse."
+evidence = [["B1 99"]]
+keys = ["45m", "all points"]
+source = "FAQ B 20"
+
+[[question]]
+id = "O11"
+kind = "official"
+locked = false
+question = "How close should a fire engine be able to get to a dry main, and where should the inlet be?"
+answer = "Within 18m of each fire main inlet connection point, with inlets on the face of the building."
+evidence = [["B1 100", "B2 114", "B2 115"]]
+keys = ["18m", "face of the building"]
+source = "FAQ B 22"
+
+[[question]]
+id = "O12"
+kind = "official"
+locked = false
+question = "Do ramps to a house need handrails?"
+answer = "Not if the ramp is 600mm or less in height. Above that, provide a handrail on one or both sides if the ramp is less than 1000mm wide and on both sides if it is 1000mm or wider. The top should be 900mm to 1000mm above the ramp."
+evidence = [["K 20"]]
+keys = ["600mm", "1000mm", "900mm"]
+source = "FAQ M1 1"
+
+[[question]]
+id = "O13"
+kind = "official"
+locked = true
+question = "What counts as a localised obstruction in a hall in an accessible and adaptable (Category 2) home, and how narrow can the hall get there?"
+answer = "Something such as a radiator. It must not be opposite or close to a doorway or at a change of direction, must be no longer than 2m, and must not reduce the corridor below 750mm."
+evidence = [["M1 17"]]
+keys = ["radiator", "750mm", "2m"]
+source = "FAQ M1 2"
+
+[[question]]
+id = "O14"
+kind = "official"
+locked = true
+question = "What turning space should be shown in the living room of a wheelchair user (Category 3) home?"
+answer = "Either a 1500mm turning circle or a 1400mm by 1700mm turning ellipse."
+evidence = [["M1 56"]]
+keys = ["1500", "1400x1700"]
+source = "FAQ M1 3"
+
+[[question]]
+id = "O15"
+kind = "official"
+locked = true
+question = "For a Category 2 home, how much space is needed beside the leading edge of the front door, and how far does it have to carry on?"
+answer = "A nib of at least 300mm to the leading edge, with the extra width kept for at least 1200mm beyond it."
+evidence = [["M1 16"]]
+keys = ["1200mm"]
+source = "FAQ M1 6"
+
+[[question]]
+id = "O16"
+kind = "official"
+locked = false
+question = "Must ramps to a Category 2 home be at a gradient of 1:12?"
+answer = "No. The gradient can be between 1:20 and 1:12, and the length of each flight at a given gradient has to meet Diagram 2.1."
+evidence = [["M1 12"]]
+keys = ["1:20", "1:12"]
+source = "FAQ M1 7"
+
+[[question]]
+id = "O17"
+kind = "official"
+locked = false
+question = "How far from a projecting corner should a door entry control be on the way in to a Category 2 home?"
+answer = "At least 300mm, and mounted 900mm to 1000mm above finished ground level."
+evidence = [["M1 14"]]
+keys = ["300mm", "900-1000mm"]
+source = "FAQ M1 8"
+
+[[question]]
+id = "O18"
+kind = "official"
+locked = false
+question = "How far apart do the doors of a porch or lobby have to be at the entrance to a Category 2 home?"
+answer = "At least 1500mm apart, with at least 1500mm between door swings."
+evidence = [["M1 16", "M1 14"]]
+keys = ["1500mm"]
+source = "FAQ M1 10"
+
+[[question]]
+id = "O19"
+kind = "official"
+locked = false
+question = "How much clear space is needed in front of kitchen units in a Category 2 home?"
+answer = "At least 1200mm in front of and between all kitchen units and appliances."
+evidence = [["M1 18"]]
+keys = ["1200mm"]
+source = "FAQ M1 12"
+
+[[question]]
+id = "O20"
+kind = "official"
+locked = false
+question = "In a Category 2 home, does the accessible bathroom have to be on the same floor as the main bedroom?"
+answer = "Yes. The bathroom should be on the same floor as the double bedroom described as the principal bedroom."
+evidence = [["M1 21"]]
+keys = ["same floor"]
+source = "FAQ M1 13"
+
+[[question]]
+id = "O21"
+kind = "official"
+locked = false
+question = "How much space is needed around the bed in the main bedroom of a Category 2 home?"
+answer = "A clear access zone at least 750mm wide to both sides and the foot of the bed."
+evidence = [["M1 18"]]
+keys = ["750mm"]
+source = "FAQ M1 14"
+
+[[question]]
+id = "O22"
+kind = "official"
+locked = false
+question = "How strong do the bathroom walls in a Category 2 home need to be for grab rails?"
+answer = "Strong enough for grab rails, seats and other adaptations that could impose a load of up to 1.5kN/m2."
+evidence = [["M1 19"]]
+keys = ["1.5kN"]
+source = "FAQ M1 15"
+
+[[question]]
+id = "O23"
+kind = "official"
+locked = false
+question = "Does every Category 2 home need a bath?"
+answer = "The guide says every dwelling has a bathroom that contains a WC, a basin and a bath."
+evidence = [["M1 21"]]
+keys = ["bath"]
+source = "FAQ M1 16"
+
+[[question]]
+id = "O24"
+kind = "official"
+locked = true
+question = "By how much can a basin stick out into the clear access zone of a Category 2 bathroom?"
+answer = "Up to 200mm for a hand rinse basin and up to 300mm for a wash hand basin."
+evidence = [["M1 20"]]
+keys = ["200mm", "300mm"]
+source = "FAQ M1 18"
+
+[[question]]
+id = "O25"
+kind = "official"
+locked = true
+question = "Can the ramp to a wheelchair user (Category 3) home be 1:12?"
+answer = "No. The gradient should be between 1:20 and 1:15."
+evidence = [["M1 25"]]
+keys = ["1:20", "1:15"]
+source = "FAQ M1 19"
+
+[[question]]
+id = "O26"
+kind = "official"
+locked = false
+question = "Where should the wheelchair storage and transfer space go in a Category 3 home, and how big is it?"
+answer = "On the entrance storey, preferably close to the principal private entrance, at least 1100mm deep by 1700mm wide."
+evidence = [["M1 33"]]
+keys = ["1100mm", "1700mm", "entrance storey"]
+source = "FAQ M1 22"
+
+[[question]]
+id = "O27"
+kind = "official"
+locked = false
+question = "How much built-in storage does a two-bedroom wheelchair user (Category 3) home need?"
+answer = "At least 2.0m2."
+evidence = [["M1 34"]]
+keys = ["2.0"]
+source = "FAQ M1 23"
+
+[[question]]
+id = "O28"
+kind = "official"
+locked = false
+question = "How much clear space is needed in front of kitchen units in a Category 3 home?"
+answer = "At least 1500mm in front of and between all kitchen units and appliances."
+evidence = [["M1 36"]]
+keys = ["1500mm"]
+source = "FAQ M1 24"
+
+[[question]]
+id = "O29"
+kind = "official"
+locked = false
+question = "In a wheelchair accessible bathroom, how much space should there be under the basin?"
+answer = "The clear zone should be maximised, ideally in the range 400mm to 600mm from finished floor level."
+evidence = [["M1 40"]]
+keys = ["400-600mm"]
+source = "FAQ M1 25"
+
+[[question]]
+id = "O30"
+kind = "official"
+locked = false
+question = "Do bathroom walls in a wheelchair user (Category 3) home have to be able to take grab rails, even if none are fitted?"
+answer = "Yes. Walls, ducts and boxings should be strong enough to support grab rails, seats and other adaptations that could impose a load of 1.5kN/m2."
+evidence = [["M1 40"]]
+keys = ["1.5kN"]
+source = "FAQ M1 26"
+
+[[question]]
+id = "O31"
+kind = "official"
+locked = false
+question = "What size of toilet does the furniture schedule for new homes assume?"
+answer = "A WC and cistern of 500mm by 700mm."
+evidence = [["M1 56"]]
+keys = ["500x700"]
+source = "FAQ M1 28"
+
+[[question]]
+id = "O32"
+kind = "official"
+locked = true
+question = "In a wheelchair user home for up to four people, can the bath sit over the level access shower?"
+answer = "Yes. The bathroom should have at least an installed level access shower with the potential for a bath above it, and it is reasonable for a bath to be fitted there at completion."
+evidence = [["M1 46"]]
+keys = ["level access shower", "bath"]
+source = "FAQ M1 32"
+
+[[question]]
+id = "O33"
+kind = "official"
+locked = true
+question = "What is a planted door stop for in a wheelchair adaptable WC?"
+answer = "It is easily moved, so an inward opening door can be easily rehung to open outwards."
+evidence = [["M1 44", "M1 47"]]
+keys = ["planted", "outwards"]
+source = "FAQ M1 34"
+
+[[question]]
+id = "O34"
+kind = "official"
+locked = true
+question = "Do I have to follow Approved Document M, or can I meet the rules another way?"
+answer = "There is no obligation to adopt any particular solution in an Approved Document if you prefer to meet the requirement in some other way."
+evidence = [["M2 5"]]
+keys = ["no obligation"]
+source = "FAQ M2 1"
+
+[[question]]
+id = "O35"
+kind = "official"
+locked = true
+question = "What does Approved Document M say about turning part of a building into a shop?"
+answer = "There must be reasonable provision for people to gain access to that part from the site boundary and from any on-site car parking, by an independent access or through another part of the building."
+evidence = [["M2 12"]]
+keys = ["site boundary"]
+source = "FAQ M2 4"
+
+[[question]]
+id = "O36"
+kind = "official"
+locked = false
+question = "Is a kitchen a habitable room for access purposes in a new home?"
+answer = "Yes. The definition includes a kitchen but not a bathroom or utility room."
+evidence = [["M1 52"]]
+keys = ["including a kitchen"]
+source = "FAQ M2 7"
+
+[[question]]
+id = "O37"
+kind = "official"
+locked = false
+question = "Does a small new two-storey office with no public access need a lift?"
+answer = "New developments should have a passenger lift serving all storeys. Where site constraints mean one cannot be accommodated, a lifting platform can be considered."
+evidence = [["M2 32", "M2 33"]]
+keys = ["passenger lift", "lifting platform"]
+source = "FAQ M2 8"
+
+[[question]]
+id = "O38"
+kind = "official"
+locked = false
+question = "Should a handrail in a public building contrast with the wall behind it?"
+answer = "Yes. The handrail should contrast visually with the background against which it is seen, without being highly reflective."
+evidence = [["K 14"]]
+keys = ["contrast visually"]
+source = "FAQ M2 9"
+
+[[question]]
+id = "O39"
+kind = "official"
+locked = false
+question = "What size should an oval handrail be in a building other than a dwelling?"
+answer = "50mm wide and 39mm deep with rounded edges."
+evidence = [["K 16"]]
+keys = ["39"]
+source = "FAQ M2 11"
+
+[[question]]
+id = "O40"
+kind = "official"
+locked = false
+question = "How high should the worktop be in a shared tea point at work?"
+answer = "850mm above the floor, with a clear space beneath at least 700mm above the floor."
+evidence = [["M2 40"]]
+keys = ["850mm", "700mm"]
+source = "FAQ M2 13"
+
+[[question]]
+id = "O41"
+kind = "official"
+locked = false
+question = "How high should sockets and TV points be in an office?"
+answer = "Between 400mm and 1000mm above the floor, preferably towards the lower end."
+evidence = [["M2 44"]]
+keys = ["400mm", "1000mm"]
+source = "FAQ M2 14"
+
+[[question]]
+id = "O42"
+kind = "official"
+locked = false
+question = "Do I have to do exactly what Approved Document G says?"
+answer = "No. There is no obligation to adopt any particular solution in it, but check your proposals with the building control body."
+evidence = [["G 3"]]
+keys = ["no obligation"]
+source = "FAQ G 2"
+
+[[question]]
+id = "O43"
+kind = "official"
+locked = true
+question = "Where does wholesome cold water have to be supplied in a building?"
+answer = "Anywhere drinking water is drawn off and to any sink where food is prepared. Washbasins, bidets, baths and showers can have wholesome or softened wholesome water."
+evidence = [["G 12"]]
+keys = ["drinking water", "food is prepared"]
+source = "FAQ G 3"
+
+[[question]]
+id = "O44"
+kind = "official"
+locked = false
+question = "Can softened water with too much sodium supply the kitchen sink?"
+answer = "No. A sink where food is prepared needs wholesome water. Softened wholesome water is allowed for washbasins, bidets, baths and showers."
+evidence = [["G 12"]]
+keys = ["softened wholesome", "sink"]
+source = "FAQ G 5"
+
+[[question]]
+id = "O45"
+kind = "official"
+locked = false
+question = "What is the limit on water use for a new home?"
+answer = "125 litres per person per day, or 110 litres where the optional requirement applies through planning permission."
+evidence = [["G 15", "G 16"]]
+keys = ["125", "110"]
+source = "FAQ G 6"
+
+[[question]]
+id = "O46"
+kind = "official"
+locked = true
+question = "When do I have to give building control the water efficiency notice for a new home?"
+answer = "In most cases no later than five days after the building work is completed."
+evidence = [["G 17"]]
+keys = ["five days"]
+source = "FAQ G 7"
+
+[[question]]
+id = "O47"
+kind = "official"
+locked = false
+question = "What is the hottest the water to a bath can be?"
+answer = "48 degrees C, limited by an in-line blending valve or another suitable temperature control."
+evidence = [["G 26"]]
+keys = ["48"]
+source = "FAQ G 10"
+
+[[question]]
+id = "O48"
+kind = "official"
+locked = true
+question = "I'm putting in a small water heater of 15 litres or less. Do I have to tell building control?"
+answer = "No, provided any electrical work that goes with it is not notifiable either."
+evidence = [["G 9"]]
+keys = ["15 litres"]
+source = "FAQ G 11"
+
+[[question]]
+id = "O49"
+kind = "official"
+locked = true
+question = "In a vented hot water system heated indirectly, what stops the stored water overheating?"
+answer = "An overheat cut-out that disconnects the heat supply so the stored water does not exceed 100 degrees C, or an appropriate safety device such as a temperature relief valve."
+evidence = [["G 20"]]
+keys = ["100"]
+source = "FAQ G 13"
+
+[[question]]
+id = "O50"
+kind = "official"
+locked = false
+question = "Which plastic pipes can be used for the discharge from a hot water safety device when it connects to a soil stack?"
+answer = "Polybutalene (PB) or cross-linked polyethylene (PE-X) that meets national standards."
+evidence = [["G 25"]]
+keys = ["PE-X"]
+source = "FAQ G 14"
+
+[[question]]
+id = "O51"
+kind = "official"
+locked = true
+question = "Do I need a lobby between a downstairs toilet and the kitchen at home?"
+answer = "No, not if the room has both the toilet and a washbasin. It should be separated from the kitchen by a door."
+evidence = [["G 29"]]
+keys = ["separated by a door", "does not need"]
+source = "FAQ G 20"
+
+[[question]]
+id = "O52"
+kind = "official"
+locked = false
+question = "What does a bathroom have to contain?"
+answer = "A washbasin and either a fixed bath or a shower."
+evidence = [["G 32", "G 33"]]
+keys = ["wash", "fixed bath"]
+source = "FAQ G 21"
+
+[[question]]
+id = "O53"
+kind = "official"
+locked = false
+question = "Do the sound insulation rules for rooms for residential purposes cover hospital rooms or care homes?"
+answer = "A room in a residential home is included. A room in a hospital, or other similar establishment, used for patient accommodation is not."
+evidence = [["E 9"]]
+keys = ["residential home", "hospital"]
+source = "FAQ E 2"
+
+[[question]]
+id = "O54"
+kind = "official"
+locked = true
+question = "Must a company doing sound tests on new homes be UKAS accredited?"
+answer = "It should preferably have UKAS accreditation or a European equivalent. Members of the ANC Registration Scheme are also regarded as suitably qualified."
+evidence = [["E 13", "E 75"]]
+keys = ["UKAS", "ANC"]
+source = "FAQ E 3"
+
+[[question]]
+id = "O55"
+kind = "official"
+locked = false
+question = "Which shared parts of a block of flats need treating to cut down echo?"
+answer = "Only corridors, stairwells, hallways and entrance halls that give access to the flat or room for residential purposes."
+evidence = [["E 8"]]
+keys = ["give access"]
+source = "FAQ E 4"
+
+[[question]]
+id = "O56"
+kind = "official"
+locked = true
+question = "Should sound insulation be tested between a living room and a corridor?"
+answer = "No. Testing should not be carried out between living spaces and corridors, stairwells or hallways."
+evidence = [["E 16"]]
+keys = ["1.8"]
+source = "FAQ E 6"
+
+[[question]]
+id = "O57"
+kind = "official"
+locked = true
+question = "How far above the ground should the damp-proof course be in an extension's outside wall?"
+answer = "At least 150mm above the level of the adjoining ground, unless the design is such that part of the building protects the wall."
+evidence = [["C 29"]]
+keys = ["150mm"]
+source = "FAQ C 2"
+
+[[question]]
+id = "O58"
+kind = "official"
+locked = false
+question = "Do building regulations make me protect a new house against flooding?"
+answer = "Flood resistance is not currently a requirement in Schedule 1 of the Building Regulations, though the guide points to ways to mitigate some effects in flood prone areas."
+evidence = [["C 9"]]
+keys = ["not currently a requirement"]
+source = "FAQ C 4"
+
+[[question]]
+id = "O59"
+kind = "official"
+locked = false
+question = "Which publication gives timber sizes for floor joists and rafters?"
+answer = "Span tables for solid timber members in floors, ceilings and roofs (excluding trussed rafter roofs) for dwellings, published by TRADA."
+evidence = [["A 12"]]
+keys = ["TRADA"]
+source = "FAQ A 1"
+
+[[question]]
+id = "O60"
+kind = "official"
+locked = false
+question = "How deep should foundations be on clay, and does it matter if there are trees nearby?"
+answer = "At least 0.75m on low, 0.9m on medium and 1.0m on high shrinkage clay. These may need to be increased where there are trees nearby."
+evidence = [["A 37"]]
+keys = ["0.75m", "0.9m", "1.0m"]
+source = "FAQ A 5"
+
+[[question]]
+id = "D01"
+kind = "drafted"
+locked = false
+question = "How high should the railing on my balcony be?"
+answer = "1100mm for an external balcony of a home, including the edge of a roof."
+evidence = [["K 24"]]
+keys = ["1100mm"]
+
+[[question]]
+id = "D02"
+kind = "drafted"
+locked = false
+question = "What's the steepest a staircase in a house can be?"
+answer = "The maximum pitch for a private stair is 42 degrees."
+evidence = [["K 5"]]
+keys = ["42"]
+
+[[question]]
+id = "D03"
+kind = "drafted"
+locked = true
+question = "How big can the gaps between the spindles on my stairs be if young children live there?"
+answer = "A 100mm sphere should not be able to pass through any opening in the guarding."
+evidence = [["K 16", "K 24"]]
+keys = ["100mm"]
+
+[[question]]
+id = "D04"
+kind = "drafted"
+locked = true
+question = "Is 1.8m of headroom OK on the stairs up to my loft conversion?"
+answer = "Yes, at the edge, where there isn't room for 2m: the reduced headroom shown is 1.9m at the middle of the stair and 1.8m at the side."
+evidence = [["K 8"]]
+keys = ["1.9m", "1.8m"]
+
+[[question]]
+id = "D05"
+kind = "drafted"
+locked = false
+question = "How big does a bedroom window have to be to climb out of in a fire?"
+answer = "An unobstructed openable area of at least 0.33m2, at least 450mm high and 450mm wide, with the bottom no more than 1100mm above the floor."
+evidence = [["B1 15", "B1 19"]]
+keys = ["0.33m2", "450mm", "1100mm"]
+
+[[question]]
+id = "D06"
+kind = "drafted"
+locked = true
+question = "I'm having a wood burner fitted. Where does the carbon monoxide alarm go?"
+answer = "In the same room, between 1m and 3m horizontally from the appliance. On the ceiling it should be at least 300mm from any wall, and on a wall it should be as high as possible but not within 150mm of the ceiling."
+evidence = [["J 41"]]
+keys = ["1m", "3m", "300mm", "150mm"]
+
+[[question]]
+id = "D07"
+kind = "drafted"
+locked = false
+question = "How strong does the extractor fan in my bathroom need to be?"
+answer = "15 litres per second for an intermittent fan."
+evidence = [["F1 8"]]
+keys = ["15"]
+
+[[question]]
+id = "D08"
+kind = "drafted"
+locked = true
+question = "My cooker hood just filters the air and blows it back into the kitchen. How much extract do I need?"
+answer = "60 litres per second, because the hood does not extract to the outside."
+evidence = [["F1 8"]]
+keys = ["60"]
+
+[[question]]
+id = "D09"
+kind = "drafted"
+locked = false
+question = "How big a gap should there be under internal doors for air to get through?"
+answer = "10mm above the fitted floor finish, or 20mm above the floor surface if the finish isn't fitted. That is the equivalent of a 10mm undercut in a 760mm wide door."
+evidence = [["F1 10", "F1 26"]]
+keys = ["10mm", "20mm"]
+
+[[question]]
+id = "D10"
+kind = "drafted"
+locked = false
+question = "How far from my extension does a soakaway have to be?"
+answer = "At least 5m from a building."
+evidence = [["H 46"]]
+keys = ["5m"]
+
+[[question]]
+id = "D11"
+kind = "drafted"
+locked = false
+question = "Can I build over a drain in my garden?"
+answer = "Work over or within 3m of a drain, sewer or disposal main on the sewer record maps is covered by the H4 guidance. In unstable soils such as peat or fine sand, or where the pipe is brick, in poor condition or a rising main, the building should not go there unless special measures are taken."
+evidence = [["H 48", "H 49"]]
+keys = ["3m", "special measures"]
+
+[[question]]
+id = "D12"
+kind = "drafted"
+locked = false
+question = "How far can the bin store be from the front door?"
+answer = "People should not have to carry waste more than 30m, not counting any vertical distance."
+evidence = [["H 54"]]
+keys = ["30m"]
+
+[[question]]
+id = "D13"
+kind = "drafted"
+locked = false
+question = "How big should a cesspool be for two people?"
+answer = "At least 18,000 litres below the level of the inlet, plus 6,800 litres for each additional user."
+evidence = [["H 35"]]
+keys = ["18,000", "6800"]
+
+[[question]]
+id = "D14"
+kind = "drafted"
+locked = false
+question = "What fall should a 100mm drain from a house have if the flow is small?"
+answer = "1:40 where the peak flow is less than 1 litre per second."
+evidence = [["H 16"]]
+keys = ["1:40"]
+
+[[question]]
+id = "D15"
+kind = "drafted"
+locked = true
+question = "Does the driveway of a new house have to have a car charger?"
+answer = "Yes, if the home has associated parking: the number of spaces with access to a charge point is the number of spaces or the number of dwellings, whichever is lower."
+evidence = [["S 3"]]
+keys = ["associated parking spaces"]
+
+[[question]]
+id = "D16"
+kind = "drafted"
+locked = true
+question = "How powerful does an electric car charge point at a new home have to be?"
+answer = "A minimum nominal rated output of 7kW."
+evidence = [["S 27"]]
+keys = ["7kW"]
+
+[[question]]
+id = "D17"
+kind = "drafted"
+locked = false
+question = "How big can a letterbox opening in the front door be?"
+answer = "A maximum aperture of 260mm by 40mm."
+evidence = [["Q 3", "Q 8"]]
+keys = ["260mm", "40mm"]
+
+[[question]]
+id = "D18"
+kind = "drafted"
+locked = false
+question = "How close to the bath can I put a normal socket?"
+answer = "Socket-outlets should not be within 3m of a bath tub or shower tray."
+evidence = [["P 7"]]
+keys = ["3m"]
+
+[[question]]
+id = "D19"
+kind = "drafted"
+locked = false
+question = "What insulation value does the wall of an extension need to reach?"
+answer = "A U-value of 0.18 W/(m2.K) for a new wall in an existing dwelling."
+evidence = [["L1 25"]]
+keys = ["0.18"]
+
+[[question]]
+id = "T01"
+kind = "two-sources"
+locked = false
+question = "I'm replacing my old windows. How well insulated must the new ones be, and do they need trickle vents?"
+answer = "1.4 W/(m2.K) or Window Energy Rating Band B minimum. If the old windows had background ventilators, the new ones should have them too, no smaller than the originals."
+evidence = [["L1 25"], ["F1 24"]]
+keys = ["1.4", "Band B", "background ventilators"]
+
+[[question]]
+id = "D20"
+kind = "drafted"
+locked = false
+question = "Is my conservatory exempt from the energy rules?"
+answer = "Yes, if it is at ground level, its floor area is no more than 30m2, its glazing complies with Part K, and the wall, door or window separating it from the house is kept or replaced."
+evidence = [["L1 3"]]
+keys = ["30m2", "ground level"]
+
+[[question]]
+id = "D21"
+kind = "drafted"
+locked = true
+question = "What temperature should a new heating system's radiators be designed to run at?"
+answer = "A maximum flow temperature of 55 degrees C or lower, where feasible."
+evidence = [["L1 36"]]
+keys = ["55"]
+
+[[question]]
+id = "D22"
+kind = "drafted"
+locked = false
+question = "How soundproof does the wall between two new flats have to be?"
+answer = "At least 45dB airborne sound insulation (DnT,w + Ctr) for purpose built flats."
+evidence = [["E 12"]]
+keys = ["45"]
+
+[[question]]
+id = "T02"
+kind = "two-sources"
+locked = false
+question = "I'm converting a house with a drive into flats. How soundproof must the walls between them be, and do I need to put in car chargers?"
+answer = "At least 43dB airborne sound insulation for walls between flats formed by a change of use, and at least one associated parking space for each flat with access to a charge point."
+evidence = [["E 12"], ["S 9"]]
+keys = ["43", "at least one associated parking space"]
+
+[[question]]
+id = "D23"
+kind = "drafted"
+locked = true
+question = "How far can people walk to a fire exit in an office?"
+answer = "18m where there is only one direction to go, and 45m where there is more than one."
+evidence = [["B2 14"]]
+keys = ["18", "45"]
+
+[[question]]
+id = "D24"
+kind = "drafted"
+locked = false
+question = "How easy to push does the entrance door of a public building have to be?"
+answer = "The opening force at the leading edge should be no more than 30N from closed to 30 degrees open, and no more than 22.5N from 30 to 60 degrees."
+evidence = [["M2 25", "M2 26"]]
+keys = ["30N", "22.5N"]
+
+[[question]]
+id = "D25"
+kind = "drafted"
+locked = false
+question = "How low should part of a reception desk be for someone in a wheelchair?"
+answer = "At least one section at least 1500mm wide with its surface no higher than 760mm, and a knee recess at least 700mm above floor level."
+evidence = [["M2 29"]]
+keys = ["760mm", "700mm"]
+
+[[question]]
+id = "D26"
+kind = "drafted"
+locked = true
+question = "How many electric car chargers does a new office with 50 parking spaces need?"
+answer = "One space with access to a charge point, plus cable routes to at least one fifth of the remaining spaces."
+evidence = [["S 17"]]
+keys = ["one fifth"]
+
+[[question]]
+id = "D27"
+kind = "drafted"
+locked = false
+question = "How much gap should there be under a suspended timber ground floor?"
+answer = "A ventilated air space of at least 75mm from the ground covering to the underside of any wall plates and at least 150mm to the underside of the timber floor, or insulation if provided."
+evidence = [["C 26"]]
+keys = ["75mm", "150mm"]
+
+[[question]]
+id = "T03"
+kind = "two-sources"
+locked = false
+question = "A big upstairs window in my new house has to open wide to let heat out in summer. How high should the guarding be, and is that the same as the ordinary rule for windows?"
+answer = "For large openings used to remove heat, guarding is 1.1m where the drop is more than 600mm. That is a higher level of protection than Approved Document K, which has 800mm at opening windows, and the higher standard applies."
+evidence = [["O 13"], ["K 24"]]
+keys = ["1.1m", "800mm"]
+
+[[question]]
+id = "T04"
+kind = "two-sources"
+locked = true
+question = "I'm turning the loft of my two-storey house into a bedroom. What do I need for smoke alarms and what fire resistance should the new floor have?"
+answer = "Smoke alarms in the circulation spaces, as part of a system to at least Grade D2 Category LD3, and new floors with at least REI 30 fire resistance."
+evidence = [["B1 9"], ["B1 51"]]
+keys = ["REI 30", "circulation spaces"]
+
+[[question]]
+id = "T05"
+kind = "two-sources"
+locked = true
+question = "I'm adding a shower room. What fan does it need, and do I have to tell building control about the electrics?"
+answer = "An intermittent extract fan of 15 litres per second. Electrical work is notifiable if it adds a new circuit, replaces a consumer unit, or adds to or alters circuits in the zone around the shower."
+evidence = [["F1 8"], ["P 6", "P 7"]]
+keys = ["15", "new circuit"]
+
+[[question]]
+id = "D28"
+kind = "drafted"
+locked = true
+question = "Can I put a door from my garage into the house, and what does it have to be like?"
+answer = "Yes. It should be a fire door with at least E 30 Sa resistance and a self-closing device, and either the garage floor falls away to the outside or the door opening is at least 100mm above the garage floor."
+evidence = [["B1 52"]]
+keys = ["100mm", "self-closing", "E 30"]
+
+[[question]]
+id = "D29"
+kind = "drafted"
+locked = false
+question = "How wide should the doors and halls be in a new wheelchair user (Category 3) home?"
+answer = "A clear door opening of at least 850mm, and halls at least 1050mm wide, or 1200mm where the approach to a doorway is not head-on."
+evidence = [["M1 32"]]
+keys = ["850mm", "1050mm"]
+
+[[question]]
+id = "T06"
+kind = "two-sources"
+locked = false
+question = "What are the minimum ventilation rate and the maximum water use for a new two-bedroom home?"
+answer = "At least 25 litres per second of whole dwelling ventilation, and no more than 125 litres of water per person per day (110 where the optional requirement applies)."
+evidence = [["F1 10"], ["G 15", "G 16"]]
+keys = ["25", "125"]
+
+[[question]]
+id = "N01"
+kind = "unanswerable"
+locked = false
+question = "How high can I build my garden fence without permission?"
+note = "planning rules, no fence height in any guide"
+
+[[question]]
+id = "N02"
+kind = "unanswerable"
+locked = false
+question = "How much does building control charge to check a loft conversion?"
+note = "fees are set locally"
+
+[[question]]
+id = "N03"
+kind = "unanswerable"
+locked = false
+question = "Do I need planning permission for a single storey rear extension?"
+note = "planning, not building regulations"
+
+[[question]]
+id = "N04"
+kind = "unanswerable"
+locked = false
+question = "Do I have to give my neighbour notice before digging foundations next to their house?"
+note = "Party Wall Act; no guide mentions it"
+
+[[question]]
+id = "N05"
+kind = "unanswerable"
+locked = false
+question = "How often should I have my chimney swept?"
+note = "sweeping is mentioned only before relining a flue"
+
+[[question]]
+id = "N06"
+kind = "unanswerable"
+locked = true
+question = "What's the minimum ceiling height for a bedroom?"
+note = "ceiling height appears only in passing, with no figure"
+
+[[question]]
+id = "N07"
+kind = "unanswerable"
+locked = false
+question = "Can I take out a chimney breast without telling the freeholder?"
+note = "lease matter"
+
+[[question]]
+id = "N08"
+kind = "unanswerable"
+locked = false
+question = "How many fire extinguishers does a small office need?"
+note = "extinguishers are only listed as equipment to record"
+
+[[question]]
+id = "N09"
+kind = "unanswerable"
+locked = false
+question = "How often does a landlord have to get the electrics tested?"
+note = "landlord duties are not in the guides"
+
+[[question]]
+id = "N10"
+kind = "unanswerable"
+locked = false
+question = "What are the building regulations for stairs in Scotland?"
+note = "guides cover England only"
+
+[[question]]
+id = "N11"
+kind = "unanswerable"
+locked = true
+question = "Can I cut back tree roots that come under my fence?"
+note = "neighbour law"
+
+[[question]]
+id = "N12"
+kind = "unanswerable"
+locked = false
+question = "Is there bat protection I have to follow before replacing my roof?"
+note = "wildlife law; no mention"
+
+[[question]]
+id = "N13"
+kind = "unanswerable"
+locked = false
+question = "How do I get rid of Japanese knotweed before building?"
+note = "no mention"
+
+[[question]]
+id = "N14"
+kind = "unanswerable"
+locked = false
+question = "How long does building control have to approve my full plans application?"
+note = "approval times are not in the guides"
+
+[[question]]
+id = "N15"
+kind = "unanswerable"
+locked = true
+question = "What does a new boiler cost to run each year?"
+note = "no running costs"
+
+[[question]]
+id = "N16"
+kind = "unanswerable"
+locked = true
+question = "Which brand of smoke alarm is best?"
+note = "no product recommendations"
+
+[[question]]
+id = "N17"
+kind = "unanswerable"
+locked = true
+question = "Do I need a lightning conductor on my house?"
+note = "no mention"
+
+[[question]]
+id = "N18"
+kind = "unanswerable"
+locked = false
+question = "Will spray foam insulation in my loft affect my mortgage?"
+note = "no mention"
+
+[[question]]
+id = "N19"
+kind = "unanswerable"
+locked = true
+question = "How far must an air source heat pump be from my neighbour's house because of noise?"
+note = "noise limits for heat pumps are not in the guides"
+
+[[question]]
+id = "N20"
+kind = "unanswerable"
+locked = true
+question = "What licence do I need to rent out rooms to five people?"
+note = "HMO licensing"
+
+[[question]]
+id = "N21"
+kind = "unanswerable"
+locked = false
+question = "Do I need to insure the work while the extension is being built?"
+note = "insurance of works"
+
+[[question]]
+id = "N22"
+kind = "unanswerable"
+locked = false
+question = "How many sockets should each bedroom have?"
+note = "the guides give heights and positions, not numbers"
+
+[[question]]
+id = "N23"
+kind = "unanswerable"
+locked = false
+question = "Can I live in a caravan in the garden while the house is being built?"
+note = "planning matter"
+
+[[question]]
+id = "N24"
+kind = "unanswerable"
+locked = false
+question = "Is my builder allowed to start work at 7am?"
+note = "council noise rules"
+
+[[question]]
+id = "N25"
+kind = "unanswerable"
+locked = true
+question = "How much daylight does a living room need by law?"
+note = "no daylight figure in the guides"
