@@ -1,0 +1,37 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "building-regulations-assistant"
+version = "0.1.0"
+description = "Answers questions about England's building regulations from the official guidance, with the page each answer came from."
+requires-python = ">=3.12"
+dependencies = [
+  "httpx>=0.28",
+  "numpy>=2.0",
+  "onnxruntime>=1.20",
+  "pdfplumber>=0.11",
+  "pgvector>=0.4",
+  "psycopg[binary]>=3.2",
+  "tokenizers>=1.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff"]
+
+[project.scripts]
+regs = "regs.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/regs"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
