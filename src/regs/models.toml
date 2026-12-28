@@ -1,0 +1,13 @@
+# Open models, pinned to one version so that results can be repeated. They run on an ordinary CPU.
+
+[embedder]
+name = "BAAI/bge-small-en-v1.5"
+revision = "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+file = "onnx/model.onnx"
+max_tokens = 512
+
+[reranker]
+name = "cross-encoder/ms-marco-MiniLM-L6-v2"
+revision = "233902d25c440f23af6f7d6e94d2946bac0bee0a"
+file = "onnx/model.onnx"
+max_tokens = 512
