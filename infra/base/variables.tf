@@ -10,7 +10,7 @@ variable "location" {
 
 variable "repository" {
   type        = string
-  description = "The GitHub repository that may release the app, as owner/name."
+  description = "The GitHub repository that may release the app, with GitHub's ids, as owner@1/name@2. A new repository that takes over the name doesn't get in."
 }
 
 variable "state_account" {

@@ -1,4 +1,4 @@
-# None of these are secret. Set them as variables of the GitHub "production" environment.
+# None of these are secret. Set them as variables of the GitHub repository.
 output "github" {
   value = {
     AZURE_CLIENT_ID       = azurerm_user_assigned_identity.github.client_id

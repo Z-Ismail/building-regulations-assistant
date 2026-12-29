@@ -25,18 +25,24 @@ You need the [Azure command line](https://learn.microsoft.com/cli/azure/install-
 
 ```sh
 az login
+az provider register --namespace Microsoft.Insights --wait   # Terraform did not switch this one on by itself
 cd infra/base
 terraform init
-terraform plan     # read this first; it switches on three Azure services but creates nothing
+terraform plan     # read this first; it switches on the other Azure services but creates nothing
 terraform apply
 ```
 
+Terraform asks for a few values. `repository` includes GitHub's ids, because GitHub puts them in the pass for any repository made after 15 July 2026: `gh api repos/OWNER/NAME --jq '"\(.owner.login)@\(.owner.id)/\(.name)@\(.id)"'` prints it.
+
+Keep the `terraform.tfstate` file that this leaves in the folder. It is Terraform's only record of what it made here.
+
 Then, in the GitHub repository's settings:
 
-1. Create an environment called `production`, and allow only the `main` branch to use it.
-2. Add the four values that `terraform output github` prints as variables of that environment.
-3. Add a secret there called `READ_IMAGES`: a GitHub token that can read packages and nothing else. Azure needs it each time it wakes the page, because the images are private.
-4. Set a repository variable `AZURE_READY` to `true`. The next change to `main` is released.
+1. Add the four values that `terraform output github` prints as repository variables.
+2. Add a repository secret called `READ_IMAGES`: a GitHub token that can read packages and nothing else. Azure needs it each time it wakes the page, because the images are private.
+3. Set a repository variable `AZURE_READY` to `true`. The next change to `main` is released.
+
+Azure accepts a sign-in from GitHub only when the job runs on `main`. A GitHub environment could add a person's approval before each release, but GitHub's free plan has those only for public repositories.
 
 ## A release
 

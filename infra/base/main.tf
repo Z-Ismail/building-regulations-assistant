@@ -91,8 +91,8 @@ resource "azurerm_storage_container" "state" {
   container_access_type = "private"
 }
 
-# GitHub signs in as this identity with a pass that lasts minutes. Only a job that runs in the
-# repository's "production" environment gets one.
+# GitHub signs in as this identity with a pass that lasts minutes. Only a job that runs on the
+# repository's main branch can use it.
 resource "azurerm_user_assigned_identity" "github" {
   name                = "building-regs-github"
   location            = azurerm_resource_group.regs.location
@@ -103,7 +103,7 @@ resource "azurerm_federated_identity_credential" "github" {
   name                      = "github-production"
   user_assigned_identity_id = azurerm_user_assigned_identity.github.id
   issuer                    = "https://token.actions.githubusercontent.com"
-  subject                   = "repo:${var.repository}:environment:production"
+  subject                   = "repo:${var.repository}:ref:refs/heads/main"
   audience                  = ["api://AzureADTokenExchange"]
 }
 
