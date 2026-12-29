@@ -15,7 +15,7 @@ The page is designed to cost nothing. It sleeps when nobody is using it, and is 
 | 5 GB of logs | A daily cap of 0.15 GB |
 | 10 measurements watched for alerts | Four are used |
 
-The gap between 36 and 50 hours covers what could run between two checks, even while a new release is being tried beside the old one. A budget of $1 sends an email as a last warning. The file where Terraform keeps its records is the one thing with no free allowance. It is a few kilobytes, so it should cost less than a penny a month.
+The gap between 36 and 50 hours covers what could run between two checks, even while a new release is being tried beside the old one. A budget of 1 a month, in the account's own currency, sends an email as a last warning. The file where Terraform keeps its records is the one thing with no free allowance. It is a few kilobytes, so it should cost less than a penny a month.
 
 The allowance belongs to the whole subscription. Anything else in it that uses Container Apps would share the same 50 hours.
 
