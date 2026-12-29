@@ -6,6 +6,8 @@ The rules for building work in England are spread over 24 guides called Approved
 
 **Status:** the search and the written answers both work, and both have been measured. The answers have been measured over nine full runs. The latest changes haven't been measured with the language model yet.
 
+![A question about guarding at an upstairs window, answered in three sentences. Beside it is the page of the guide, with the quoted row of the table marked in yellow.](docs/page.png)
+
 ## How well it finds the right page
 
 Each question was searched four ways. "Found" means every page the answer needs is among the first eight results. Eight is roughly what a model can be given to write an answer from.
@@ -114,10 +116,14 @@ regs passages    # cut them into passages
 regs load        # put them in Postgres, about four minutes
 regs search "How high should the railing on my balcony be?"
 
+regs serve       # the web page, at http://localhost:8000
+
 python evals/search.py    # compare the four searches
 python evals/answers.py --save answers.jsonl    # mark the written answers; paid, stops at $1
 pytest
 ```
+
+`regs serve` is free. It answers a few example questions from saved replies, and shows the pages the search finds for any other. The search, the check and the marked pages are real. To have new answers written, sign in to the Claude API and run `regs serve --model haiku --budget 1`. It stops when it has spent that many dollars.
 
 The reasons behind the main choices are in [DECISIONS.md](DECISIONS.md).
 

@@ -1,0 +1,63 @@
+# Saved replies for trying the page without a language model. The guides' wording is Crown
+# copyright, used under the Open Government Licence v3.0.
+
+[[reply]]
+question = "How high should the railing on my balcony be?"
+searches = ["guarding height external balcony dwelling"]
+
+[[reply.points]]
+page = "K 24"
+text = "The railing on an external balcony of a home, including a Juliette balcony, should be 1100mm high."
+quote = "External balconies, including Juliette | 1100mm"
+
+[[reply]]
+question = "How big does a bedroom window have to be to climb out of in a fire?"
+searches = ["escape window minimum opening dimensions bedroom", "emergency egress window size habitable room fire"]
+
+[[reply.points]]
+page = "B1 15"
+text = "The part that opens must give a clear area of at least 0.33m2."
+quote = "A minimum area of 0.33m2 ."
+
+[[reply.points]]
+page = "B1 15"
+text = "It must also be at least 450mm high and at least 450mm wide, though you may climb out at an angle."
+quote = "A minimum height of 450mm and a minimum width of 450mm (the route through the window may be at an angle rather than straight through)."
+
+[[reply.points]]
+page = "B1 15"
+text = "The bottom of the opening must be no more than 1100mm above the floor."
+quote = "The bottom of the openable area is a maximum of 1100mm above the floor."
+
+[[reply]]
+question = "A big upstairs window in my new house has to open wide to let heat out in summer. How high should the guarding be, and is that the same as the ordinary rule for windows?"
+searches = ["overheating openings guarding heights change in floor level", "guarding design height glazing at opening windows"]
+
+[[reply.points]]
+page = "O 13"
+text = "No, it isn't the same: a window opened to let heat out needs guarding 1.1m high where the drop outside is more than 600mm."
+quote = "More than 600mm | 1.1m"
+
+[[reply.points]]
+page = "K 24"
+text = "The ordinary rule for guarding at an opening window is 800mm."
+quote = "At opening windows except roof | 800mm"
+
+[[reply.points]]
+page = "O 13"
+text = "Where both rules apply, follow the higher one."
+quote = "Where applicable, the higher standard applies."
+
+[[reply]]
+question = "How close to the bath can I put a normal socket?"
+searches = ["socket-outlets location relative to bath or shower dwelling"]
+
+[[reply.points]]
+page = "P 7"
+text = "A normal socket should be at least 3m from a bath or shower tray."
+quote = "Socket-outlets should not be located within 3m of a bath tub or shower tray"
+
+[[reply]]
+question = "How high can I build my garden fence without permission?"
+searches = ["garden fence height boundary dwelling"]
+missing = "the passages don't give a height limit for garden fences, which is a planning matter"

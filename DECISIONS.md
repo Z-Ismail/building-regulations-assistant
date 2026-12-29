@@ -22,3 +22,7 @@
 - **Repeat runs:** a version is measured three times, because the same version gives different answers each time and one run can't show a small gain.
 - **Section titles:** each passage is searched and shown with the title of its section, because the rules for different kinds of home are worded almost the same. The right page came first for 43 questions, against 38.
 - **Which model:** the smallest, because the next one up cost 16 times as much and scored within the same range.
+- **Web page:** each step is shown as it finishes, because an answer takes about nine seconds and an unexplained wait looks broken.
+- **Showing the source:** the page of the guide is drawn with the quoted words marked, because a page number alone leaves the reader to find the sentence.
+- **Trying it for free:** the page starts with saved replies unless a model is named, because nobody should spend money by opening it.
+- **Who can open it:** only the computer it runs on, because anyone who can ask a question can spend the budget.

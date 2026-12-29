@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Building Regulations Assistant</title>
+<style>
+:root {
+  --ink: #14231b; --soft: #55645b; --line: #d5ddd8; --ground: #f1f5f2; --sheet: #fff;
+  --green: #00673a; --marker: #ffe45c; --bad: #9b2c1f;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0; background: var(--ground); color: var(--ink);
+  font: 17px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+main { max-width: 1240px; margin: 0 auto; padding: 40px 24px 64px; }
+h1 { margin: 0; font-size: 1.9rem; line-height: 1.15; letter-spacing: -.02em; text-wrap: balance; }
+header p { margin: 8px 0 0; color: var(--soft); max-width: 60ch; }
+a { color: var(--green); }
+button, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
+
+form { display: flex; gap: 10px; margin-top: 28px; max-width: 820px; align-items: stretch; }
+textarea {
+  flex: 1; min-width: 0; min-height: 54px; padding: 13px 16px; resize: none; background: var(--sheet);
+  border: 1px solid #8a998f; border-radius: 6px; field-sizing: content;
+}
+form button {
+  padding: 0 26px; border: 0; border-radius: 6px; background: var(--green); color: #fff;
+  font-weight: 600; cursor: pointer;
+}
+form button:hover { background: #00522e; }
+form button:disabled { background: #7d9588; cursor: default; }
+
+#examples { margin-top: 28px; max-width: 820px; }
+#examples p { margin: 0 0 4px; color: var(--soft); }
+#examples button {
+  display: block; width: 100%; padding: 10px 0; border: 0; border-bottom: 1px solid var(--line);
+  background: none; text-align: left; color: var(--green); cursor: pointer;
+}
+#examples button:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+#result { margin-top: 28px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; }
+#steps { list-style: none; margin: 0; padding: 0; color: var(--soft); font-size: .93rem; }
+#steps li { padding: 3px 0 3px 26px; position: relative; overflow-wrap: anywhere; }
+#steps li::before { content: "✓"; position: absolute; left: 2px; color: var(--green); font-weight: 700; }
+#steps li.now::before {
+  content: ""; top: 9px; width: 12px; height: 12px; border-radius: 50%;
+  border: 2px solid var(--line); border-top-color: var(--green); animation: turn .8s linear infinite;
+}
+#steps li.stop::before { content: "✕"; color: var(--bad); }
+@keyframes turn { to { transform: rotate(1turn); } }
+@media (prefers-reduced-motion: reduce) { #steps li.now::before { animation-duration: 4s; } }
+
+#points { list-style: none; margin: 0 0 18px; padding: 0; background: var(--sheet); border-radius: 6px; border: 1px solid var(--line); }
+#points li + li { border-top: 1px solid var(--line); }
+#points button {
+  display: block; width: 100%; padding: 16px 18px; border: 0; background: none; text-align: left; cursor: pointer;
+}
+#points button:hover { background: #f7faf8; }
+#points button[aria-pressed="true"] { background: #e9f1ec; }
+#points .where { display: block; margin-top: 6px; font-size: .9rem; color: var(--green); }
+#points q {
+  display: none; margin-top: 10px; font-size: .93rem; line-height: 1.65; quotes: none;
+}
+#points q span { background: var(--marker); padding: 2px 0; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+#points button[aria-pressed="true"] q { display: block; }
+#note { margin: 0 0 18px; }
+#note strong { display: block; font-size: 1.1rem; }
+
+figure { margin: 0; }
+#frame { background: var(--sheet); border: 1px solid var(--line); aspect-ratio: 595 / 842; position: relative; overflow: hidden; }
+#frame img { display: block; width: 100%; height: 100%; object-fit: contain; }
+#frame img.old { opacity: .35; }
+figcaption { margin-top: 10px; font-size: .9rem; color: var(--soft); }
+footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line); font-size: .87rem; color: var(--soft); max-width: 80ch; }
+
+@media (min-width: 900px) {
+  #result.paged { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: start; }
+  figure { position: sticky; top: 20px; }
+}
+@media (max-width: 560px) {
+  main { padding: 26px 16px 48px; }
+  form { flex-direction: column; }
+  form button { min-height: 50px; }
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Building Regulations Assistant</h1>
+    <p>Ask about England's building regulations. Every answer shows the page of the official guide it came from, with the words marked.</p>
+  </header>
+
+  <form id="form">
+    <textarea id="question" rows="1" maxlength="400" required aria-label="Your question" placeholder="How high should the railing on my balcony be?"></textarea>
+    <button id="go">Ask</button>
+  </form>
+
+  <section id="result" hidden>
+    <div>
+      <div aria-live="polite">
+        <div id="note" hidden><strong></strong><span></span></div>
+        <ol id="points" hidden></ol>
+      </div>
+      <ol id="steps"></ol>
+    </div>
+    <figure id="guide" hidden>
+      <div id="frame"><img alt=""></div>
+      <figcaption></figcaption>
+    </figure>
+  </section>
+
+  <section id="examples" hidden><p id="lead"></p></section>
+
+  <footer>This isn't legal or building advice. Check the guide, and ask your building control body. The guides are Crown copyright, used under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>.</footer>
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const image = $("frame").firstElementChild;
+let guides = {};
+let saved = false;
+
+// The guides' text comes out of the PDF without raised figures.
+const tidy = (text) => text.replaceAll(" | ", " ").replace(/m([23])\b/g, (_, n) => (n === "2" ? "m²" : "m³")).replace(/ ([.,;])/g, "$1");
+
+function make(tag, text, parent, className) {
+  const made = document.createElement(tag);
+  if (text) made.textContent = text;
+  if (className) made.className = className;
+  parent?.append(made);
+  return made;
+}
+
+async function begin() {
+  const start = await (await fetch("/start")).json();
+  ({ guides, saved } = start);
+  $("lead").textContent = saved
+    ? "These examples use saved answers, so they're free. For any other question, you'll get the pages to read."
+    : "For example:";
+  for (const question of start.examples) {
+    make("button", question, $("examples")).addEventListener("click", () => {
+      $("question").value = question;
+      ask(question);
+    });
+  }
+  $("examples").hidden = false;
+}
+
+// The step that is running stays at the end of the list until its result replaces it.
+function now(text) { make("li", text, $("steps"), "now"); }
+function finished(text, className = "") {
+  const item = $("steps").querySelector(".now") ?? make("li", "", $("steps"));
+  item.textContent = text;
+  item.className = className;
+}
+
+async function ask(question) {
+  $("go").disabled = true;
+  for (const button of $("examples").querySelectorAll("button")) button.disabled = true;
+  $("examples").hidden = true;
+  $("result").hidden = false;
+  $("result").className = "";
+  $("steps").replaceChildren();
+  $("points").replaceChildren();
+  for (const id of ["points", "note", "guide"]) $(id).hidden = true;
+  image.removeAttribute("src");
+  now(saved && !isExample(question) ? "Searching the guides" : "Choosing what to search for");
+  try {
+    const reply = await fetch("/ask", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ question }),
+    });
+    if (!reply.ok) throw new Error();
+    const reader = reply.body.pipeThrough(new TextDecoderStream()).getReader();
+    let rest = "";
+    for (;;) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      const lines = (rest + value).split("\n");
+      rest = lines.pop();
+      for (const line of lines) show(JSON.parse(line));
+    }
+    if ($("steps").querySelector(".now")) throw new Error();
+  } catch {
+    finished("Stopped", "stop");
+    note("Something went wrong", "Check that the server is still running, then ask again.");
+  }
+  $("go").disabled = false;
+  for (const button of $("examples").querySelectorAll("button")) button.disabled = false;
+  $("examples").hidden = false;
+}
+
+const isExample = (question) =>
+  [...$("examples").querySelectorAll("button")].some((b) => b.textContent === question);
+
+const SHOW = {
+  plan({ searches }) {
+    finished(searches.length ? `Searched for “${searches.join("”, “")}”` : "Searched for your question");
+    now("Reading the best matches");
+  },
+  search({ passages }) {
+    finished(`Found ${passages} passages`);
+    now("Reading them and drafting an answer");
+  },
+  write({ round }) {
+    finished(round > 1 ? "Read them and drafted again" : "Read them and drafted a reply");
+    now("Checking it against the pages");
+  },
+  check({ outcome }) {
+    if (outcome === "answered") return finished("Every quote and figure is in the pages it cites");
+    finished(outcome === "withheld" ? "The check failed" : "The passages don't answer it", "stop");
+    now("Trying once more");
+  },
+  done(result) {
+    const waiting = $("steps").querySelector(".now");
+    waiting?.remove();
+    const cost = saved ? "saved answer, no cost" : `$${result.dollars.toFixed(4)}`;
+    finished(`${result.seconds} seconds, ${cost}`);
+    if (result.outcome !== "answered") {
+      return note("I can't answer that from the Approved Documents.",
+        "They may not cover it. Your local council's building control or planning team can tell you more.");
+    }
+    if (result.missing) note("Part of this isn't answered", result.missing);
+    list(result.points);
+  },
+  found({ pages }) {
+    finished(`Found ${pages.length} pages`);
+    note("There's no saved answer to that", "These are the pages the search found, best first.");
+    list(pages);
+  },
+  error({ why }) {
+    finished("Stopped", "stop");
+    note("I couldn't finish", why);
+  },
+};
+const show = (event) => SHOW[event.step](event);
+
+function note(title, text) {
+  const [strong, span] = $("note").children;
+  strong.textContent = title;
+  span.textContent = text;
+  $("note").hidden = false;
+}
+
+function list(points) {
+  for (const point of points) {
+    const button = make("button", "", make("li", "", $("points")));
+    const title = guides[point.document].title;
+    button.type = "button";
+    make("span", point.text ? tidy(point.text) : (point.heading.split(" > ").pop() || title), button);
+    make("span", `Approved Document ${point.document}, page ${point.page}`, button, "where");
+    if (point.quote) make("span", tidy(point.quote), make("q", "", button));
+    button.addEventListener("click", () => {
+      open(point, button);
+      if (matchMedia("(max-width: 899px)").matches) $("guide").scrollIntoView({ block: "start" });
+    });
+  }
+  $("points").hidden = false;
+  $("result").className = "paged";
+  open(points[0], $("points").querySelector("button"));
+}
+
+function open(point, button) {
+  for (const other of $("points").querySelectorAll("button")) {
+    other.setAttribute("aria-pressed", other === button);
+  }
+  const { title, url } = guides[point.document];
+  const query = new URLSearchParams({ quote: point.quote ?? "" });
+  image.className = "old";
+  image.onload = () => { image.className = ""; };
+  image.src = `/guide/${point.document}/${point.pdf_page}?${query}`;
+  image.alt = `Page ${point.page} of Approved Document ${point.document}`;
+  const caption = $("guide").querySelector("figcaption");
+  caption.textContent = `Page ${point.page} of Approved Document ${point.document}: ${title}. `;
+  const link = make("a", "Open the guide on GOV.UK", caption);
+  link.href = `${url}#page=${point.pdf_page}`;
+  link.target = "_blank";
+  link.rel = "noopener";
+  $("guide").hidden = false;
+}
+
+$("form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const question = $("question").value.trim();
+  if (question && !$("go").disabled) ask(question);
+});
+$("question").addEventListener("keydown", (event) => {
+  if (event.key === "Enter" && !event.shiftKey && !event.isComposing) {
+    event.preventDefault();
+    $("form").requestSubmit();
+  }
+});
+begin();
+</script>
+</body>
+</html>

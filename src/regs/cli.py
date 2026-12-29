@@ -25,6 +25,14 @@ def main() -> None:
     ask.add_argument("question")
     ask.add_argument("--model", default="haiku", choices=("haiku", "sonnet", "opus"))
     ask.add_argument("--day", type=dt.date.fromisoformat, help="rules in force on this date")
+    serve = commands.add_parser("serve", help="open the web page on this computer")
+    serve.add_argument("--port", type=int, default=8000)
+    serve.add_argument(
+        "--model",
+        choices=("haiku", "sonnet", "opus"),
+        help="write new answers with this model (calls a paid API); saved examples if left out",
+    )
+    serve.add_argument("--budget", type=float, default=1.0, help="dollars; stops when reached")
     args = parser.parse_args()
     if args.command == "fetch":
         sources.fetch(DATA / "pdf")
@@ -57,6 +65,17 @@ def main() -> None:
         elif result["missing"]:
             print(f"Not answered: {result['missing']}")
         print(f"${language.usage.dollars:.4f}")
+    elif args.command == "serve":
+        import uvicorn
+
+        from regs import web
+        from regs.assistant import Tools
+        from regs.language import Claude
+
+        language = Claude(args.model, budget=args.budget) if args.model else web.Saved()
+        app = web.create(Tools(store.Search(store.connect()), language), DATA / "pdf")
+        print(f"Open http://localhost:{args.port}")
+        uvicorn.run(app, host="127.0.0.1", port=args.port, log_level="warning")
 
 
 def _docs(passages) -> int:

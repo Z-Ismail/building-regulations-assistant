@@ -7,6 +7,7 @@ once more, knowing what was wrong with it.
 
 import datetime as dt
 import re
+from collections.abc import Iterator
 from dataclasses import dataclass
 from itertools import zip_longest
 from typing import Literal, TypedDict
@@ -237,5 +238,15 @@ GRAPH = (
 )
 
 
+def steps(question: str, tools: Tools, day: dt.date | None = None) -> Iterator[tuple[str, State]]:
+    """Each step's name and everything known after it, as soon as it finishes."""
+    state: State = {"question": question, "day": day or dt.date.today()}
+    for update in GRAPH.stream(state, context=tools, stream_mode="updates"):
+        for step, change in update.items():
+            state = state | change
+            yield step, state
+
+
 def answer(question: str, tools: Tools, day: dt.date | None = None) -> State:
-    return GRAPH.invoke({"question": question, "day": day or dt.date.today()}, context=tools)
+    *_, (_, state) = steps(question, tools, day)
+    return state
