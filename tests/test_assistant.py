@@ -129,8 +129,19 @@ def test_a_failed_answer_is_written_again_knowing_what_was_wrong():
     script = Script(searches("guarding"), bad, GOOD)
     result = answer("How high should a railing be?", Tools(pages, script))
     assert result["outcome"] == "answered" and result["round"] == 2
-    assert "not in the passage it cited: 1200" in script.sent[2]
+    assert "not in any passage it cited: 1200" in script.sent[2]
     assert len(pages.asked) == 2  # the question and one search, and no second search
+
+
+def test_a_point_may_compare_figures_from_two_cited_pages():
+    both = ("Railings need 1100mm, but windows 1.4 W/(m2.K).", 1, "External balconies | 1100mm")
+    window = ("Windows need 1.4 W/(m2.K).", 2, "1.4 W/(m2.K)")
+    tools = lambda *points: Tools(  # noqa: E731
+        Pages(guarding=BALCONY, window=WINDOW),
+        Script(searches("guarding", "window"), draft(*points), draft(*points)),
+    )
+    assert answer("Compare them", tools(both, window))["outcome"] == "answered"
+    assert answer("Compare them", tools(both))["outcome"] == "withheld"
 
 
 def test_a_figure_from_the_question_may_be_repeated():

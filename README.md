@@ -4,7 +4,7 @@ Ask a question about England's building regulations and get the official pages t
 
 The rules for building work in England are spread over 24 guides called Approved Documents: 1,625 pages of text, tables and drawings. People ask "how high should my balcony railing be?", while the guide says "guarding" and gives the height in a table. This project finds the right page anyway, and measures how often it does.
 
-**Status:** the search and the written answers both work, and both have been measured. The answers have been measured over five full runs. The latest changes haven't been measured yet.
+**Status:** the search and the written answers both work, and both have been measured. The answers have been measured over nine full runs. The latest changes haven't been measured with the language model yet.
 
 ## How well it finds the right page
 
@@ -12,12 +12,14 @@ Each question was searched four ways. "Found" means every page the answer needs 
 
 | Search | Found, of 63 | At the very top | Typical time |
 | --- | --- | --- | --- |
-| By words | 44 | 26 | 0.05 s |
-| By meaning | 51 | 27 | 0.02 s |
-| Both together | 53 | 31 | 0.07 s |
-| Both, then re-ordered by a second model | **54** | **36** | 1.1 s |
+| By words | 47 | 30 | 0.07 s |
+| By meaning | 51 | 31 | 0.02 s |
+| Both together | 52 | 36 | 0.1 s |
+| Both, then re-ordered by a second model | **54** | **43** | 1.3 s |
 
-So 54 of 63 (86%) come back with everything the answer needs. Matching on meaning makes the biggest difference. The last step adds only one more, but puts the right one first more often, and takes most of the time.
+So 54 of 63 (86%) come back with everything the answer needs. The last step adds only two more, but puts the right one first more often, and takes most of the time.
+
+Each passage is searched together with the title of the section it comes from, such as "Category 3: Wheelchair user dwellings". Adding that put the right page at the very top for 43 questions instead of 38, because the same guide often has a similar rule for each kind of home.
 
 The nine misses follow a pattern. Four questions need two pages and only one comes back. Most of the others use everyday words for something the guide names differently, such as "echo" for "reverberation", or have their answer in a table.
 
@@ -39,7 +41,7 @@ A language model (the Claude API) writes the answer, but only from the passages 
 1. **Plan.** The model turns the question into one to three searches in the guide's own wording, so "railing" becomes "guarding". A question about two things gets a search for each.
 2. **Search,** as above.
 3. **Write.** The model answers in short sentences. For each one it names the passage and copies the words that support it. If the passages don't answer the question, it says so.
-4. **Check.** Ordinary code confirms that the copied words are in that passage, and that every figure in the sentence is there too.
+4. **Check.** Ordinary code confirms that the copied words are in that passage, and that every figure is in a passage the answer cites.
 
 If the passages don't cover the question, it is reworded and searched once more. If an answer fails the check, it is written once more, with a note of what was wrong. If the second try fails as well, the reply is "I can't answer that from the Approved Documents".
 
@@ -47,27 +49,37 @@ The check catches invented quotes and figures. It can't catch a real figure used
 
 ## How often the answers are right
 
-The 80 open questions have been asked five times, with the smallest Claude model, Haiku. The version was changed after the first run and again after the second. The third version was run three times, to see how much the score moves by itself.
+The 80 open questions have been asked nine times. Most runs used the smallest Claude model, Haiku. The last used a larger one, Sonnet, on the same version.
 
-| | First version | Second | Third, run three times |
-| --- | --- | --- | --- |
-| Right figures or key words, and the right pages cited | 59 of 63 | 58 of 63 | 58, 58 and 59 of 63 |
-| Said "I can't answer that" when the guides have no answer | 17 of 17 | 17 of 17 | 17 of 17 each time |
-| **Right in all** | **76 of 80** | **75 of 80** | **75, 75 and 76 of 80** |
+| Version | Model | Runs | Right, of 80 | Right as first marked |
+| --- | --- | --- | --- | --- |
+| First | Haiku | 1 | 76 | 71 |
+| Second | Haiku | 1 | 75 | 74 |
+| Third | Haiku | 3 | 75, 75, 76 | 74, 73, 75 |
+| **Fourth** | **Haiku** | **3** | **80, 78, 76** | **79, 75, 76** |
+| Fourth | Sonnet | 1 | 79 | 76 |
 
-An answer costs about a seventh of a cent and typically takes 8 to 11 seconds.
+**Read the last column too.** The marks were corrected after reading the answers that lost them. That is fair to each answer, but it can only find marks that were too harsh, so the corrected scores lean high. For example, a mark had wanted "0.33m2" and refused "0.33 square metres". The true figure for this version is probably between the two columns: 77 to 78 out of 80 on average. New questions will be harder.
 
-So about 94% are right, and none of the changes has moved that. Fixing one mistake has tended to let in another. What went wrong with the third version:
+| | Haiku | Sonnet |
+| --- | --- | --- |
+| Cost of an answer | $0.0014 | $0.0227 |
+| Typical time | 8.4 to 9.0 s | 8.6 s |
+| Said "I can't answer that" when the guides have no answer | 17 of 17, every run | 16 of 17 |
 
-- **The wrong kind of building.** Asked about "the wall of an extension", it gave the figure for offices and shops instead of homes, all three times. Asked about "my old windows", it did the same twice. The answers did say which buildings they were for.
-- **Half an answer.** Once it answered only one part of a two-part question, without saying so. Twice it gave the figure for a fan that runs all the time, but not for an ordinary one.
-- **No answer.** Twice it said the guides didn't cover something that was in front of it, and three times the check blocked its answer.
+**Haiku is the default.** Sonnet costs 16 times as much for a score within Haiku's range. Its answers do read better: they are clearer about conditions, and say more often what the guides leave open. With only one run, a small advantage can't be ruled out.
 
-The current version assumes a home unless told otherwise, and says when part of a question has no answer. It hasn't been measured yet.
+**What made the difference.** The same version can score four apart by luck alone, so one run says little. The clearest gain came from the fourth version assuming that a question is about a home. Before that, it answered "how well insulated must the wall of an extension be?" with the figure for offices and shops, three times out of three.
 
-**What the score doesn't show.** Code does the marking. It checks figures, key words and pages, not whether a sentence is fair. Reading the answers turned up one in the second run that was marked right but was misleading. It said you can build over a drain only if the drain is on the sewer map. The guide says its rules apply to those drains, which isn't the same thing. The third version didn't repeat that, but took nine or ten sentences to answer.
+**What still goes wrong:**
 
-**The marks were corrected after reading the answers.** As first marked, the runs scored 71, 74, 74, 73 and 75. Most of the corrections removed a detail that the question hadn't asked for, or accepted a second page that prints the same rule. One made a mark stricter, because it had accepted a figure for the wrong kind of building. The table uses the corrected marks for every run.
+- **The right rule for the wrong kind of home.** It once gave the bedroom space for a wheelchair user's home when asked about an ordinary accessible one.
+- **A correct answer blocked by the check,** three times in the last three Haiku runs, because a sentence compared figures from two pages but cited one.
+- **A half-related answer.** Asked how to get rid of Japanese knotweed, which the guides don't cover, Sonnet gave the general rule about plant roots.
+
+The first two have since been changed: passages now carry their section's title, and a sentence may use figures from any page the answer cites. That is tested, but not yet measured with the language model.
+
+**What the score doesn't show.** Code does the marking. It checks figures, key words and pages, not whether a sentence is fair. Reading the answers turned up one, from the second version, that was marked right but was misleading. It said you can build over a drain only if the drain is on the sewer map. The guide says its rules apply to those drains, which isn't the same thing.
 
 ## The test questions
 

@@ -26,6 +26,8 @@ SKIPPED = re.compile(
 )
 # Leftovers from inside diagrams: stray footnote marks and single letters of rotated labels.
 STRAY = re.compile(r"^(\(\d+\)\s*)+$|^[a-z]{1,2}$|^h1 h2$")
+PART = re.compile(r"^Section \d+:")
+PART_ENDS = re.compile(r"^(Section \d+:|(Appendix|Requirements?|Optional requirement)\b)", re.I)
 SUBHEAD = "\x00"
 
 
@@ -52,6 +54,7 @@ class _Unit:
     ref: str | None
     heading: str
     lines: list[str]
+    part: str = ""  # the numbered section of the guide, such as "Section 3: Category 3 ..."
 
     @property
     def words(self) -> int:
@@ -60,7 +63,7 @@ class _Unit:
 
 def build(doc: Document, pages: list[Page], repair=lambda text: text) -> list[Passage]:
     body = _body_size(pages)
-    heading, last_ref, skipping = "", None, False
+    heading, part, last_ref, skipping = "", "", None, False
     passages: list[Passage] = []
     for page in pages:
         lines = [x for x in page.lines if not STRAY.match(x.text)]
@@ -73,7 +76,7 @@ def build(doc: Document, pages: list[Page], repair=lambda text: text) -> list[Pa
             skipping = bool(SKIPPED.match(first.text))
         if skipping or SKIPPED.match(page.section) or _is_contents(lines):
             continue
-        units, heading, last_ref = _units(lines, body, heading, last_ref)
+        units, heading, part, last_ref = _units(lines, body, heading, part, last_ref)
         for index, unit in enumerate(_join(units), 1):
             passages.append(_passage(doc, page, index, unit, repair))
     return [p for p in passages if len(p.text.split()) >= 8]
@@ -109,17 +112,18 @@ def _is_contents(lines: list[Line]) -> bool:
     )
 
 
-def _units(lines, body, heading, last_ref):
+def _units(lines, body, heading, part, last_ref):
     units: list[_Unit] = []
-    current = _Unit("text", f"{last_ref} continued" if last_ref else None, heading, [])
+    current = _Unit("text", f"{last_ref} continued" if last_ref else None, heading, [], part)
     heading_open = False
+    part_size = 0.0  # set while the title of a section may still run onto another line
     caption_line: Line | None = None
 
     def start(kind, ref):
         nonlocal current
         if current.lines:
             units.append(current)
-        current = _Unit(kind, ref, heading, [])
+        current = _Unit(kind, ref, heading, [], part)
 
     for line in lines:
         caption = CAPTION.match(line.text) if line.size >= body - 0.1 else None
@@ -132,13 +136,20 @@ def _units(lines, body, heading, last_ref):
         if is_heading:
             # A heading printed over two lines counts as one.
             heading = f"{heading} {line.text}" if heading_open else line.text
+            if PART_ENDS.match(line.text):
+                part = line.text if PART.match(line.text) else "" if line.size > body + 3 else part
+                part_size = line.size if PART.match(line.text) else 0.0
+            elif part_size == line.size:
+                part = f"{part} {line.text}"
+            else:
+                part_size = 0.0
             if not heading_open:
                 start("text", None)
-            current.heading = heading
+            current.heading, current.part = heading, part
             heading_open = True
             last_ref = None
             continue
-        heading_open = False
+        heading_open, part_size = False, 0.0
         if caption:
             ref = f"{caption[1]} {caption[2]}"
             if caption[1] == "Diagram" and _caption_below(current, line, body):
@@ -167,7 +178,7 @@ def _units(lines, body, heading, last_ref):
         current.lines.append(line.text)
     if current.lines:
         units.append(current)
-    return units, heading, last_ref
+    return units, heading, part, last_ref
 
 
 def _looks_like_subhead(text: str) -> bool:
@@ -205,11 +216,11 @@ def _split(unit: _Unit) -> list[_Unit]:
     for line in unit.lines:
         count = len(line.split())
         if words + count > MAX_WORDS - 40 and lines:
-            parts.append(_Unit(unit.kind, unit.ref, unit.heading, lines))
+            parts.append(_Unit(unit.kind, unit.ref, unit.heading, lines, unit.part))
             lines, words = list(top), sum(len(x.split()) for x in top)
         lines.append(line)
         words += count
-    parts.append(_Unit(unit.kind, unit.ref, unit.heading, lines))
+    parts.append(_Unit(unit.kind, unit.ref, unit.heading, lines, unit.part))
     return parts
 
 
@@ -218,7 +229,11 @@ def _passage(doc: Document, page: Page, index: int, unit: _Unit, repair) -> Pass
         text = "\n".join(unit.lines).replace(SUBHEAD, "")
     else:
         text = _flow(unit.lines)
-    heading = " > ".join(dict.fromkeys(x for x in (page.section.capitalize(), unit.heading) if x))
+    running = page.section.capitalize()
+    title = unit.part.partition(": ")[2]
+    part = "" if unit.part in unit.heading or title.lower() == running.lower() else unit.part
+    above = (running, part, unit.heading)
+    heading = " > ".join(dict.fromkeys(x for x in above if x))
     return Passage(
         id=f"{doc.code}-p{page.label or f'pdf{page.number}'}-{index}",
         document=doc.code,

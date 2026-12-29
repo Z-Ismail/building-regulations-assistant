@@ -43,6 +43,24 @@ def test_long_text_is_split():
     assert len(parts) > 1 and max(len(p.text.split()) for p in parts) <= MAX_WORDS
 
 
+def test_a_passage_keeps_the_section_it_is_in():
+    pages = [
+        page(
+            ("Section 2: Category 2", 24, True),
+            ("homes", 24, True),
+            ("Section 2A: Approach", 18, True),
+            body("2.1 First"),
+            number=1,
+        ),
+        page(("Bathrooms", 14, True), body("2.2 Second"), number=2),
+        page(("Appendix A: Terms", 24, True), body("Words used here"), number=3),
+    ]
+    first, second, third = build(DOC, pages)
+    assert first.heading == "Section 2: Category 2 homes Section 2A: Approach"
+    assert second.heading == "Section 2: Category 2 homes > Bathrooms"
+    assert third.heading == "Appendix A: Terms"
+
+
 def test_dates_on_the_page_reach_the_passage():
     made = page(body("5.1 Old rule"), effective_until="1 September 2029")
     [passage] = build(DOC, [made])

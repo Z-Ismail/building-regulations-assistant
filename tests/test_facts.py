@@ -8,6 +8,7 @@ def test_the_same_length_written_two_ways_is_the_same():
 
 def test_areas_and_rates_are_left_alone():
     assert "0.33 m2" in plain("at least 0.33 m2")
+    assert contains("at least 0.33 square metres", "0.33m2")
     assert "8 m/s" in plain("8 m/s")
 
 

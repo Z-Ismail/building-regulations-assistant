@@ -15,6 +15,7 @@ def plain(text: str) -> str:
     The two halves of a size such as 500x700 are set apart, so that each can be found.
     """
     text = re.sub(r"\s+", " ", text.translate(SAME)).strip().lower()
+    text = re.sub(r" ?\bsquare met(?:re|er)s?\b", "m2", text)
     text = re.sub(r"(?<=\d),(?=\d{3}(?!\d))", "", text)
     text = re.sub(r"(?<=\d)( ?mm| ?m)? ?[x×] ?(?=\d)", r"\1 x ", text)
     return LENGTH.sub(lambda m: f"{float(m[1]) * UNIT[m[2]]:g}mm", text)

@@ -183,8 +183,10 @@ def check(state: State) -> State:
         problem = state["problem"] or draft.missing or "the passages don't answer the question"
         return {"outcome": "not covered", "problem": problem, "answer": []}
     answer = []
+    cited = " ".join(passages[p.passage - 1].text for p in draft.points if _exists(p, passages))
+    allowed = numbers(cited) | numbers(state["question"])
     for point in draft.points:
-        problem = fault(point, passages, state["question"])
+        problem = fault(point, passages, allowed)
         if problem:
             return {"outcome": "withheld", "problem": problem, "answer": []}
         source = passages[point.passage - 1]
@@ -196,17 +198,22 @@ def check(state: State) -> State:
     return {"outcome": "answered", "problem": "", "answer": answer, "missing": draft.missing}
 
 
-def fault(point: Point, passages: list[Hit], question: str) -> str:
-    if not 1 <= point.passage <= len(passages):
+def fault(point: Point, passages: list[Hit], allowed: set[str]) -> str:
+    """`allowed` holds the figures in the question and in any passage that the answer cites."""
+    if not _exists(point, passages):
         return f"it cited passage {point.passage}, which doesn't exist"
     text = passages[point.passage - 1].text
     if not quoted(text, point.quote):
         return f'these words are not in the passage it cited: "{point.quote}"'
-    invented = numbers(NAME.sub("", point.text)) - numbers(text) - numbers(question)
+    invented = numbers(NAME.sub("", point.text)) - allowed
     if invented:
         found = ", ".join(sorted(invented))
-        return f'these figures are not in the passage it cited: {found}, in "{point.text}"'
+        return f'these figures are not in any passage it cited: {found}, in "{point.text}"'
     return ""
+
+
+def _exists(point: Point, passages: list[Hit]) -> bool:
+    return 1 <= point.passage <= len(passages)
 
 
 def next_step(state: State) -> str:

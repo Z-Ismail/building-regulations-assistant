@@ -5,7 +5,7 @@
 - **Passages:** one passage never crosses a page, because every citation should open at one page a reader can check. A rule that runs over a page is cut in two.
 - **Page numbers:** the number printed on the page is kept beside the PDF's own count, because the two can differ by ten or more.
 - **Dates:** a search only sees rules in force on the day asked about, because the fire safety guides print pages for two different periods.
-- **Word search:** BM25 written in SQL, because Postgres's own ranking ignores how rare a word is. It found 44 of 63 answers, against 23.
+- **Word search:** BM25 written in SQL, because Postgres's own ranking ignores how rare a word is. When they were compared, it found 44 of 63 answers, against 23.
 - **Vector index:** none, because comparing a question with all 4,122 passages takes about 20 ms and an index could miss some.
 - **Models:** small open ones that run on an ordinary CPU, because searches then cost nothing and give the same result each time.
 - **Test questions:** 40 of the 120 are locked and only used to check a finished version, because tuning on every question would flatter the result.
@@ -20,3 +20,5 @@
 - **Marking:** a mark covers only what the question asks, because demanding extra details had failed four complete answers.
 - **Kind of building:** a question that doesn't say is taken to be about a home, because homes and other buildings have different figures and most people ask about their own.
 - **Repeat runs:** a version is measured three times, because the same version gives different answers each time and one run can't show a small gain.
+- **Section titles:** each passage is searched and shown with the title of its section, because the rules for different kinds of home are worded almost the same. The right page came first for 43 questions, against 38.
+- **Which model:** the smallest, because the next one up cost 16 times as much and scored within the same range.

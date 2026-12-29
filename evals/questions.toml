@@ -94,7 +94,7 @@ locked = false
 question = "Can timber cladding be used on the outside of a building 1000mm or more from the boundary?"
 answer = "Table 10.1 accepts timber cladding at least 9mm thick in the places where its note 3 applies."
 evidence = [["B1 81", "B2 95"]]
-keys = ["9mm"]
+keys = ["9mm|no provisions"]
 source = "FAQ B 17"
 
 [[question]]
@@ -443,7 +443,7 @@ kind = "official"
 locked = false
 question = "Can softened water with too much sodium supply the kitchen sink?"
 answer = "No. A sink where food is prepared needs wholesome water. Softened wholesome water is allowed for washbasins, bidets, baths and showers."
-evidence = [["G 12"]]
+evidence = [["G 12", "G 14"]]
 keys = ["food|wholesome"]
 source = "FAQ G 5"
 
@@ -534,7 +534,7 @@ locked = false
 question = "Do the sound insulation rules for rooms for residential purposes cover hospital rooms or care homes?"
 answer = "A room in a residential home is included. A room in a hospital, or other similar establishment, used for patient accommodation is not."
 evidence = [["E 9"]]
-keys = ["residential home|residential homes", "hospital|hospitals"]
+keys = ["residential home|residential homes|care home|care homes", "hospital|hospitals"]
 source = "FAQ E 2"
 
 [[question]]
@@ -740,7 +740,7 @@ locked = true
 question = "Does the driveway of a new house have to have a car charger?"
 answer = "Yes, if the home has associated parking: the number of spaces with access to a charge point is the number of spaces or the number of dwellings, whichever is lower."
 evidence = [["S 3"]]
-keys = ["charge point|charge points"]
+keys = ["charge point|charge points|charger|chargers"]
 
 [[question]]
 id = "D16"
@@ -821,7 +821,7 @@ locked = false
 question = "I'm converting a house with a drive into flats. How soundproof must the walls between them be, and do I need to put in car chargers?"
 answer = "At least 43dB airborne sound insulation for walls between flats formed by a change of use, and at least one associated parking space for each flat with access to a charge point."
 evidence = [["E 12"], ["S 9", "S 13"]]
-keys = ["43", "charge point|charge points"]
+keys = ["43", "charge point|charge points|charger|chargers"]
 
 [[question]]
 id = "D23"
