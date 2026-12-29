@@ -94,7 +94,7 @@ The page is ready to run on Azure at no cost, but isn't online yet.
 - **One release.** The app, its search models and a read-only database with the index inside are built and tested together, so undoing a release undoes all of them.
 - **A worse search is refused.** Each release has to match the last one on the 63 open questions before it can go out.
 - **It keeps working when part of it fails.** If the re-ranking model breaks or is too busy, people get the simpler search in the table above.
-- **It can't run up a bill.** The page sleeps when nobody is using it, and is paused before the month's free hours run out.
+- **It is built not to run up a bill.** The page sleeps when nobody is using it, and is paused before the month's free hours run out.
 
 One copy was tested with one processor and 2 GB of memory, the size that is free, on the open questions:
 
