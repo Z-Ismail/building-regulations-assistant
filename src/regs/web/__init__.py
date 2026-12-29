@@ -13,6 +13,7 @@ import anthropic
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.trustedhost import TrustedHostMiddleware
 from fastapi.responses import HTMLResponse, Response, StreamingResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from regs.assistant import Tools, steps
@@ -38,6 +39,8 @@ def create(tools: Tools, pdfs: Path) -> FastAPI:
     def picture(document: str, number: int, quote: str) -> bytes:
         return draw(guides[document].path(pdfs), number, quote)
 
+    app.mount("/files", StaticFiles(directory=str(files("regs.web").joinpath("files"))))
+
     @app.get("/", response_class=HTMLResponse)
     def home() -> str:
         return files("regs.web").joinpath("page.html").read_text(encoding="utf-8")
@@ -45,9 +48,8 @@ def create(tools: Tools, pdfs: Path) -> FastAPI:
     @app.get("/start")
     def start() -> dict:
         """What the page needs before a question is asked."""
-        examples = saved.questions if saved else EXAMPLES
         names = {code: {"title": d.title, "url": d.url} for code, d in guides.items()}
-        return {"saved": bool(saved), "examples": examples, "guides": names}
+        return {"saved": bool(saved), "guides": names}
 
     @app.get("/guide/{document}/{number}")
     def guide(document: str, number: int, quote: str = "") -> Response:
@@ -69,14 +71,6 @@ def create(tools: Tools, pdfs: Path) -> FastAPI:
         return StreamingResponse(lines(), media_type="application/x-ndjson")
 
     return app
-
-
-EXAMPLES = [
-    "How high should the railing on my balcony be?",
-    "How big does a bedroom window have to be to climb out of in a fire?",
-    "How close to the bath can I put a normal socket?",
-    "How high can I build my garden fence without permission?",
-]
 
 
 def events(question: str, tools: Tools) -> Iterator[dict]:

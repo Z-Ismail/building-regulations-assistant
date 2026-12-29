@@ -26,3 +26,5 @@
 - **Showing the source:** the page of the guide is drawn with the quoted words marked, because a page number alone leaves the reader to find the sentence.
 - **Trying it for free:** the page starts with saved replies unless a model is named, because nobody should spend money by opening it.
 - **Who can open it:** only the computer it runs on, because anyone who can ask a question can spend the budget.
+- **The house:** the page opens on a house drawn to scale, because people know which part they mean but not which of 24 guides covers it.
+- **Measurements on the drawing:** drawn only when the answer states that figure, so the picture can't say something the answer doesn't.

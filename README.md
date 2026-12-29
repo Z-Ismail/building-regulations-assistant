@@ -6,7 +6,11 @@ The rules for building work in England are spread over 24 guides called Approved
 
 **Status:** the search and the written answers both work, and both have been measured. The answers have been measured over nine full runs. The latest changes haven't been measured with the language model yet.
 
-![A question about guarding at an upstairs window, answered in three sentences. Beside it is the page of the guide, with the quoted row of the table marked in yellow.](docs/page.png)
+![A house cut through to show its rooms, foundations and drains, with nine parts labelled.](docs/house.png)
+
+Pick a part of the house, or type a question. The drawing is to scale: it moves to that part and marks the measurement, beside the answer and the page of the guide it came from.
+
+![A question about how close a socket can be to a bath. The drawing shows 3m or more between them, and the page of the guide has the same words marked in yellow.](docs/page.png)
 
 ## How well it finds the right page
 
@@ -123,7 +127,7 @@ python evals/answers.py --save answers.jsonl    # mark the written answers; paid
 pytest
 ```
 
-`regs serve` is free. It answers a few example questions from saved replies, and shows the pages the search finds for any other. The search, the check and the marked pages are real. To have new answers written, sign in to the Claude API and run `regs serve --model haiku --budget 1`. It stops when it has spent that many dollars.
+`regs serve` is free. It answers the nine questions labelled on the house from saved replies, and shows the pages the search finds for any other. The search, the check and the marked pages are real. To have new answers written, sign in to the Claude API and run `regs serve --model haiku --budget 1`. It stops when it has spent that many dollars.
 
 The reasons behind the main choices are in [DECISIONS.md](DECISIONS.md).
 

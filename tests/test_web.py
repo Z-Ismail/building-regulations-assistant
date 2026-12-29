@@ -1,6 +1,7 @@
 """The page's server, with a made-up search and saved replies."""
 
 import json
+import re
 
 import pytest
 from fastapi.testclient import TestClient
@@ -61,6 +62,12 @@ def test_only_this_computer_and_known_pages_are_served(client):
     assert page.get("/guide/..%2Fsecret/1").status_code == 404
     form = {"Content-Type": "text/plain"}  # what another website could send without asking
     assert page.post("/ask", content='{"question": "hello"}', headers=form).status_code == 422
+
+
+def test_the_house_asks_exactly_the_questions_with_saved_replies(client):
+    house = client(Saved()).get("/files/house.js").text
+    asked = re.findall(r'^    ask: "(.+)",$', house, re.MULTILINE)
+    assert sorted(asked) == sorted(Saved().questions)
 
 
 def test_every_saved_reply_cites_a_real_guide():

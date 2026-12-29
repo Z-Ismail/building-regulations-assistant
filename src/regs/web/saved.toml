@@ -61,3 +61,49 @@ quote = "Socket-outlets should not be located within 3m of a bath tub or shower 
 question = "How high can I build my garden fence without permission?"
 searches = ["garden fence height boundary dwelling"]
 missing = "the passages don't give a height limit for garden fences, which is a planning matter"
+
+[[reply]]
+question = "How steep can the stairs in my house be?"
+searches = ["maximum pitch private stair", "rise and going private stair"]
+
+[[reply.points]]
+page = "K 5"
+text = "Stairs inside a home should be no steeper than 42°."
+quote = "The maximum pitch for a private stair is 42°."
+
+[[reply.points]]
+page = "K 5"
+text = "Each step should rise 150mm to 220mm, and be 220mm to 300mm from front to back."
+quote = "Private stair1,2 | 150 | 220 | 220 | 300"
+
+[[reply]]
+question = "How strong should the extractor fan in my bathroom be?"
+searches = ["minimum extract ventilation rates bathroom intermittent"]
+
+[[reply.points]]
+page = "F1 8"
+text = "A bathroom fan that comes on when it's needed should move at least 15 litres of air a second."
+quote = "Bathroom | 15"
+
+[[reply]]
+question = "How deep should the foundations be on clay soil?"
+searches = ["strip foundations minimum depth clay soils shrinkage"]
+
+[[reply.points]]
+page = "A 37"
+text = "The underside should be at least 0.75m deep on clay that shrinks a little, 0.9m on medium and 1.0m on clay that shrinks a lot."
+quote = "0.75m on low shrinkage clay soils, 0.9m on medium shrinkage clay soils and 1.0m on high shrinkage clay soils"
+
+[[reply.points]]
+page = "A 37"
+text = "They may need to go deeper than that, for example where there are trees nearby."
+quote = "these depths may need to be increased in order to transfer the loading onto satisfactory ground, or where there are trees nearby."
+
+[[reply]]
+question = "How far from the house should a soakaway be?"
+searches = ["soakaway distance from building infiltration drainage"]
+
+[[reply.points]]
+page = "H 46"
+text = "At least 5m from any building or road."
+quote = "within 5m of a building or road"
