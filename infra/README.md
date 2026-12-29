@@ -27,7 +27,7 @@ You need the [Azure command line](https://learn.microsoft.com/cli/azure/install-
 az login
 cd infra/base
 terraform init
-terraform plan     # read this first; nothing is created yet
+terraform plan     # read this first; it switches on three Azure services but creates nothing
 terraform apply
 ```
 
