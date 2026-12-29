@@ -93,7 +93,7 @@ kind = "official"
 locked = false
 question = "Can timber cladding be used on the outside of a building 1000mm or more from the boundary?"
 answer = "Table 10.1 accepts timber cladding at least 9mm thick in the places where its note 3 applies."
-evidence = [["B1 81"]]
+evidence = [["B1 81", "B2 95"]]
 keys = ["9mm"]
 source = "FAQ B 17"
 
@@ -304,7 +304,7 @@ locked = false
 question = "Do bathroom walls in a wheelchair user (Category 3) home have to be able to take grab rails, even if none are fitted?"
 answer = "Yes. Walls, ducts and boxings should be strong enough to support grab rails, seats and other adaptations that could impose a load of 1.5kN/m2."
 evidence = [["M1 40"]]
-keys = ["1.5kN"]
+keys = ["strong|1.5kN"]
 source = "FAQ M1 26"
 
 [[question]]
@@ -785,7 +785,7 @@ locked = false
 question = "I'm replacing my old windows. How well insulated must the new ones be, and do they need trickle vents?"
 answer = "1.4 W/(m2.K) or Window Energy Rating Band B minimum. If the old windows had background ventilators, the new ones should have them too, no smaller than the originals."
 evidence = [["L1 25"], ["F1 24"]]
-keys = ["1.4|Band B", "background ventilators|background ventilator|trickle"]
+keys = ["1.4", "background ventilators|background ventilator|trickle"]
 
 [[question]]
 id = "D20"

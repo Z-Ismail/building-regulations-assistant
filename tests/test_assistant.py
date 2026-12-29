@@ -95,6 +95,14 @@ def test_it_rewords_and_searches_once_more_before_giving_up():
     assert "railing" in script.sent[2] and "no such rule" in script.sent[2]
 
 
+def test_a_part_without_an_answer_is_named():
+    half = GOOD.model_copy(update={"missing": "how thick the glass must be"})
+    script = Script(searches("guarding"), nothing("the glass"), searches("glass"), half)
+    result = answer("How high is a railing, and how thick?", Tools(Pages(guarding=BALCONY), script))
+    assert result["outcome"] == "answered" and result["missing"] == "how thick the glass must be"
+    assert "last try" in script.sent[3] and "last try" not in script.sent[1]
+
+
 def test_it_says_so_when_the_guides_have_no_answer():
     script = Script(searches("fence"), nothing(), searches("boundary"), nothing())
     result = answer("How high can my fence be?", Tools(Pages(), script))
@@ -130,6 +138,14 @@ def test_a_figure_from_the_question_may_be_repeated():
     script = Script(searches("guarding"), reply)
     result = answer("Is 950mm enough for a railing?", Tools(Pages(guarding=BALCONY), script))
     assert result["outcome"] == "answered"
+
+
+def test_the_name_of_a_guide_is_not_a_figure():
+    for name, outcome in (("Approved Document L2", "answered"), ("a 2 m wall", "withheld")):
+        reply = draft((f"It should be 1100mm high, not as in {name}.", 1, "1100mm"))
+        script = Script(searches("guarding"), reply, reply)
+        result = answer("How high should a railing be?", Tools(Pages(guarding=BALCONY), script))
+        assert result["outcome"] == outcome
 
 
 def test_a_failed_plan_still_searches_for_the_question():

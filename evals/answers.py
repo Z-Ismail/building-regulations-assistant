@@ -62,6 +62,7 @@ def ask(q: Question, tools: Tools, language: Language) -> dict:
         "outcome": result["outcome"],
         "answer": points,
         "problem": result["problem"],
+        "missing": result.get("missing", ""),
         "rounds": result["round"],
         "searches": result["searches"],
         "shown": found,

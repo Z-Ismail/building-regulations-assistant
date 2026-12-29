@@ -54,6 +54,8 @@ def main() -> None:
             print(f"{source.text}\n  Approved Document {source.document}, page {source.page}\n")
         if not result["answer"]:
             print("I can't answer that from the Approved Documents.")
+        elif result["missing"]:
+            print(f"Not answered: {result['missing']}")
         print(f"${language.usage.dollars:.4f}")
 
 

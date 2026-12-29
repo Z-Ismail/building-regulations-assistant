@@ -18,3 +18,5 @@
 - **Spending:** every run has a budget in dollars and stops when it is reached, because a loop with a mistake in it could otherwise keep paying.
 - **Long tables:** cut up for searching but shown to the model whole, because half a table hid the row that one answer needed.
 - **Marking:** a mark covers only what the question asks, because demanding extra details had failed four complete answers.
+- **Kind of building:** a question that doesn't say is taken to be about a home, because homes and other buildings have different figures and most people ask about their own.
+- **Repeat runs:** a version is measured three times, because the same version gives different answers each time and one run can't show a small gain.

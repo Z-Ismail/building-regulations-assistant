@@ -4,7 +4,7 @@ Ask a question about England's building regulations and get the official pages t
 
 The rules for building work in England are spread over 24 guides called Approved Documents: 1,625 pages of text, tables and drawings. People ask "how high should my balcony railing be?", while the guide says "guarding" and gives the height in a table. This project finds the right page anyway, and measures how often it does.
 
-**Status:** the search and the written answers both work, and both have been measured. The answers have had two full runs. The latest changes haven't been measured yet.
+**Status:** the search and the written answers both work, and both have been measured. The answers have been measured over five full runs. The latest changes haven't been measured yet.
 
 ## How well it finds the right page
 
@@ -47,27 +47,27 @@ The check catches invented quotes and figures. It can't catch a real figure used
 
 ## How often the answers are right
 
-The 80 open questions have been asked twice, with the smallest Claude model, Haiku. Several changes were made between the two runs.
+The 80 open questions have been asked five times, with the smallest Claude model, Haiku. The version was changed after the first run and again after the second. The third version was run three times, to see how much the score moves by itself.
 
-| | First run | Second run |
-| --- | --- | --- |
-| Right figures or key words, and the right pages cited | 59 of 63 | 58 of 63 |
-| Said "I can't answer that" when the guides have no answer | 17 of 17 | 17 of 17 |
-| **Right in all** | **76 of 80** | **75 of 80** |
-| Cost | $0.105 | $0.112 |
-| Typical time for an answer | 10.6 s | 8.5 s |
+| | First version | Second | Third, run three times |
+| --- | --- | --- | --- |
+| Right figures or key words, and the right pages cited | 59 of 63 | 58 of 63 | 58, 58 and 59 of 63 |
+| Said "I can't answer that" when the guides have no answer | 17 of 17 | 17 of 17 | 17 of 17 each time |
+| **Right in all** | **76 of 80** | **75 of 80** | **75, 75 and 76 of 80** |
 
-So the changes didn't raise the score. All four questions the first run got wrong came out right in the second, but five others went wrong. A model words its answers differently each time, so one run of each version can't separate a real change from luck. The next measurement will repeat the same version several times.
+An answer costs about a seventh of a cent and typically takes 8 to 11 seconds.
 
-What went wrong in the second run, and what has changed since (not measured yet):
+So about 94% are right, and none of the changes has moved that. Fixing one mistake has tended to let in another. What went wrong with the third version:
 
-- **Three answers were blocked by the check** for a figure that wasn't on the page they cited. The model was sent to search again without being told what was wrong. It now sees the fault and corrects its answer.
-- **One gave up too easily.** It had found the rule, but said the guides didn't cover the question because they gave no reason for it.
-- **One left out a limit:** the size of an escape window, but not its greatest height above the floor.
+- **The wrong kind of building.** Asked about "the wall of an extension", it gave the figure for offices and shops instead of homes, all three times. Asked about "my old windows", it did the same twice. The answers did say which buildings they were for.
+- **Half an answer.** Once it answered only one part of a two-part question, without saying so. Twice it gave the figure for a fan that runs all the time, but not for an ordinary one.
+- **No answer.** Twice it said the guides didn't cover something that was in front of it, and three times the check blocked its answer.
 
-**What the score doesn't show.** Code does the marking. It checks figures, key words and pages, not whether a sentence is fair. Reading the second run's answers turned up one that was marked right but was misleading. It said you can build over a drain only if the drain is on the sewer map. The guide says its rules apply to those drains, which isn't the same thing.
+The current version assumes a home unless told otherwise, and says when part of a question has no answer. It hasn't been measured yet.
 
-The marks themselves were corrected after reading the answers. As first marked, the runs scored 71 and 74. Four marks demanded a detail the question hadn't asked for, one couldn't read "500x700" as two measurements, and one refused a second page that gives the same rule. Both columns above use the corrected marks.
+**What the score doesn't show.** Code does the marking. It checks figures, key words and pages, not whether a sentence is fair. Reading the answers turned up one in the second run that was marked right but was misleading. It said you can build over a drain only if the drain is on the sewer map. The guide says its rules apply to those drains, which isn't the same thing. The third version didn't repeat that, but took nine or ten sentences to answer.
+
+**The marks were corrected after reading the answers.** As first marked, the runs scored 71, 74, 74, 73 and 75. Most of the corrections removed a detail that the question hadn't asked for, or accepted a second page that prints the same rule. One made a mark stricter, because it had accepted a figure for the wrong kind of building. The table uses the corrected marks for every run.
 
 ## The test questions
 
