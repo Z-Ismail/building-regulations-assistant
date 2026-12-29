@@ -6,11 +6,11 @@ The rules for building work in England are spread over 24 guides called Approved
 
 **Status:** the search and the written answers both work, and both have been measured. The answers have been measured over nine full runs. The latest changes haven't been measured with the language model yet.
 
-![A house cut through to show its rooms, foundations and drains, with nine parts labelled.](docs/house.png)
+![A 3D house, cut open to show its rooms, foundations and drains, with nine parts labelled.](docs/house.png)
 
-Pick a part of the house, or type a question. The drawing is to scale: it moves to that part and marks the measurement, beside the answer and the page of the guide it came from.
+Pick a part of the house, or type a question. The house is a 3D model, built to scale. The view flies to that part and marks the measurement, beside the answer and the page of the guide it came from.
 
-![A question about how close a socket can be to a bath. The drawing shows 3m or more between them, and the page of the guide has the same words marked in yellow.](docs/page.png)
+![A question about how close a socket can be to a bath. The model shows 3m or more between them, and the page of the guide has the same words marked in yellow.](docs/page.png)
 
 ## How well it finds the right page
 

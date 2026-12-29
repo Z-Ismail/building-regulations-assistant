@@ -21,17 +21,26 @@ button, textarea { font: inherit; color: inherit; }
 
 #desk { display: grid; grid-template-columns: minmax(0, 1fr); }
 #house { position: relative; overflow: hidden; background: var(--sky); }
-#house svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-#house text { font-weight: 700; fill: currentColor; stroke: #fff; paint-order: stroke; stroke-linejoin: round; }
-#dims { color: var(--blue); }
-#dims .run { stroke-dasharray: 1; animation: draw .7s ease-out; }
+#house canvas { display: block; cursor: grab; touch-action: pan-y; }
+#house canvas:active { cursor: grabbing; }
+#hint { position: absolute; right: 24px; bottom: 14px; margin: 0; pointer-events: none; }
+.asked #hint { display: none; }
+@media (max-width: 1199px) { #hint { display: none; } }
+#marks { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#marks text { font-weight: 700; font-size: 21px; fill: var(--blue); stroke: #fff; stroke-width: 6px; paint-order: stroke; stroke-linejoin: round; }
+#marks path { fill: none; stroke: var(--blue); stroke-width: 3px; stroke-linecap: round; }
+#marks .lead { stroke: var(--ink); stroke-width: 2px; }
+#marks circle { fill: var(--ink); }
+#marks .run { stroke-dasharray: 1; animation: draw .7s ease-out; }
 @keyframes draw { from { stroke-dashoffset: 1; } }
 #tags button {
   position: absolute; left: 0; top: 0; padding: 0; min-height: 44px; border: 0; background: none; cursor: pointer; white-space: nowrap;
 }
 #tags span { display: block; padding: 5px 11px 6px; background: var(--sheet); border: 2px solid var(--ink); font-weight: 600; font-size: 1rem; line-height: 1.2; }
 #tags button:hover span, #tags button:focus-visible span { background: var(--ink); color: #fff; }
-#lines { stroke: var(--ink); fill: var(--ink); }
+.list { display: flex; flex-wrap: wrap; gap: 8px; }
+.list button { position: static !important; transform: none !important; }
+.list span { padding: 10px 13px 11px !important; }
 #back { display: block; min-height: 44px; margin: -12px 0 2px; padding: 0; border: 0; background: none; color: var(--brick); font-weight: 600; cursor: pointer; }
 #back::before { content: "←"; margin-right: 8px; }
 #back:hover { text-decoration: underline; text-underline-offset: 3px; }
@@ -84,7 +93,8 @@ footer p { margin: 0; max-width: 110ch; }
 .whole #back { display: none; }
 
 /* With a question: the answer, the part of the house, and the page of the guide. */
-.asked #tags, .asked #lines { display: none; }
+.asked #tags, .flat #house { display: none !important; }
+.whole.flat #tags { grid-row: 2; padding: 28px 40px 60px; max-width: 900px; }
 .asked #panel { background: var(--sheet); }
 .asked h1 { font-size: 1.5rem; }
 .asked header p { display: none; }
@@ -96,6 +106,8 @@ footer p { margin: 0; max-width: 110ch; }
   #desk.asked { grid-template-columns: minmax(350px, 400px) minmax(0, 1fr) minmax(0, 560px); grid-template-rows: auto; min-height: calc(100svh - 62px); }
   .asked #panel { grid-row: 1; }
   .asked #house { position: sticky; top: 0; height: 100svh; max-height: 900px; }
+  #desk.asked.flat { grid-template-columns: minmax(350px, 480px) minmax(0, 1fr); }
+  .flat figure { max-width: 700px; }
   .asked:not(:has(#guide:not([hidden]))) #house { grid-column: 2 / 4; }
 }
 @media (max-width: 899px) {
@@ -108,15 +120,12 @@ footer p { margin: 0; max-width: 110ch; }
 @media (max-width: 1199px) {
   .whole #panel { width: auto; padding: 26px 18px 0; }
   .whole #house { grid-area: 2 / 1; height: min(96vw, 640px); min-height: 0; }
-  #lines { display: none; }
   .whole #house { overflow: visible; margin-bottom: 0; }
   .whole { background: var(--earth); }
   .whole #panel { background: var(--sky); }
-  #tags { grid-row: 3; position: static; display: flex; flex-wrap: wrap; gap: 8px; padding: 4px 18px 22px; background: var(--earth); }
-  #tags button { position: static; transform: none !important; }
-  #tags span { padding: 10px 13px 11px; border-color: #fff; }
+  #tags { grid-row: 3; padding: 4px 18px 22px; background: var(--earth); }
 }
-@media (prefers-reduced-motion: reduce) { #dims .run { animation: none; } #steps li.now::before { animation-duration: 4s; } }
+@media (prefers-reduced-motion: reduce) { #marks .run { animation: none; } #steps li.now::before { animation-duration: 4s; } }
 </style>
 </head>
 <body>
@@ -140,8 +149,9 @@ footer p { margin: 0; max-width: 110ch; }
       <ol id="steps"></ol>
     </div>
   </section>
-  <section id="house" aria-label="A house cut through to show its parts, drawn to scale">
-    <svg aria-hidden="true"><g id="drawing"></g><g id="lines"></g><g id="dims"></g></svg>
+  <section id="house" aria-label="A 3D house, cut open to show its parts and built to scale">
+    <svg id="marks" aria-hidden="true"></svg>
+    <p id="hint" aria-hidden="true">Drag to turn the house</p>
   </section>
   <div id="tags" role="group" aria-label="Questions about parts of the house"></div>
   <figure id="guide" hidden>
@@ -151,12 +161,19 @@ footer p { margin: 0; max-width: 110ch; }
 </main>
 <footer><p>This isn't legal or building advice. Check the guide, and ask your building control body. The house is an example, not a design to build from. The guides are Crown copyright, used under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>.</p></footer>
 
-<script src="/files/house.js"></script>
-<script>
+<script type="module">
+import { House, PARTS, PLACE } from "/files/house.js";
+
 const $ = (id) => document.getElementById(id);
 const image = $("frame").firstElementChild;
 let guides = {};
 let saved = false;
+let house = null;
+
+// Labels on the drawing where there is room for them, or else a list below it.
+const small = matchMedia("(max-width: 1199px)");
+const arrange = () => $("tags").classList.toggle("list", small.matches || !house);
+small.addEventListener("change", arrange);
 
 // The guides' text comes out of the PDF without raised figures.
 const tidy = (text) => text.replaceAll(" | ", " ").replace(/m([23])\b/g, (_, n) => (n === "2" ? "m²" : "m³")).replace(/ ([.,;])/g, "$1");
@@ -169,58 +186,9 @@ function make(tag, text, parent, className) {
   return made;
 }
 
-// The camera: the part of the drawing in view, fitted to whatever space the page gives it.
-const WHOLE = [-770, -1040, 2250, 1330], WHOLE_SMALL = [-190, -1040, 1600, 1330];
-const svg = document.querySelector("#house svg");
-const small = matchMedia("(max-width: 1199px)");
-let part = null, view = null, moving = 0, drawn = [];
-
-function fit([x, y, w, h]) {
-  const wide = svg.clientWidth / svg.clientHeight;
-  if (w / h > wide) {
-    const tall = w / wide;  // spare room goes to the sky for the whole house, and to both sides for a part
-    return [x, y - (tall - h) * (part ? 0.5 : 1), w, tall];
-  }
-  const full = h * wide;
-  return [x - (full - w) * (part || small.matches ? 0.5 : 1), y, full, h];  // or to the left, where the question box is
-}
-function look(next) {
-  view = next;
-  svg.setAttribute("viewBox", next.join(" "));
-  const unit = next[2] / svg.clientWidth;
-  $("drawing").style.setProperty("--thin", Math.min(1.2, (unit / 1.5) ** 0.7).toFixed(2));  // lines thicken less than the house
-  $("dims").innerHTML = drawn.map((dim) => measure(dim, unit)).join("");
-  if (part || small.matches) return;
-  let lines = "";
-  for (const button of $("tags").children) {
-    const { at, tag } = PARTS[button.dataset.part];
-    const [x, y] = [(tag[0] - next[0]) / unit, (tag[1] - next[1]) / unit];
-    button.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%)`;
-    lines += line(`M${tag}L${at}`, C.ink, 2 * unit) + `<circle cx="${at[0]}" cy="${at[1]}" r="${5 * unit}"/>`;
-  }
-  $("lines").innerHTML = lines;
-}
-const aim = () => fit(part ? PARTS[part].view : small.matches ? WHOLE_SMALL : WHOLE);
-function go(next) {
-  part = next;
-  drawn = [];
-  cancelAnimationFrame(moving);
-  const from = view, to = aim(), began = performance.now();
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return look(to);
-  const frame = (time) => {
-    const t = Math.min(1, Math.max(0, (time - began) / 1100)), ease = t < .5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2;
-    look(from.map((n, i) => n + (to[i] - n) * ease));
-    if (t < 1) moving = requestAnimationFrame(frame); else moving = 0;
-  };
-  moving = requestAnimationFrame(frame);
-}
-new ResizeObserver(() => { if (!moving && svg.clientWidth) look(aim()); }).observe(svg);
-
 const example = (question) => Object.keys(PARTS).find((name) => PARTS[name].ask === question);
 
 async function begin() {
-  $("drawing").innerHTML = house()
-    .replace(/stroke-width="([0-3](?:\.\d+)?)"/g, 'style="stroke-width:calc(var(--thin) * $1px)"');
   for (const [name, { label, ask: question }] of Object.entries(PARTS)) {
     if (!question) continue;
     const button = make("button", "", $("tags"));
@@ -233,18 +201,23 @@ async function begin() {
       ask(question);
     });
   }
-  look(aim());
+  try {
+    house = new House($("house"), $("marks"), $("tags"));
+  } catch {
+    $("desk").classList.add("flat");  // no 3D here, so the page works from its list of questions
+  }
+  arrange();
   ({ guides, saved } = await (await fetch("/start")).json());
   $("lead").hidden = !saved;
 }
 
 $("back").addEventListener("click", () => {
   if ($("go").disabled) return;
-  $("desk").className = "whole";
+  $("desk").classList.replace("asked", "whole");
   $("result").hidden = $("guide").hidden = true;
   $("lead").hidden = !saved;
   $("question").value = "";
-  go(null);
+  house?.go(null);
   scrollTo(0, 0);
   $("question").focus({ preventScroll: true });
 });
@@ -262,8 +235,8 @@ async function ask(question) {
   $("back").disabled = true;
   $("lead").hidden = true;
   $("result").hidden = false;
-  $("desk").className = "asked";
-  go(example(question) ?? null);
+  $("desk").classList.replace("whole", "asked");
+  house?.go(example(question) ?? null);
   scrollTo(0, 0);
   $("steps").replaceChildren();
   $("points").replaceChildren();
@@ -324,9 +297,7 @@ const SHOW = {
     }
     if (result.missing) note("Part of this isn't answered", result.missing);
     list(result.points);
-    const said = result.points.map((point) => point.text).join(" ");
-    drawn = part ? (PARTS[part].dims ?? []).filter((dim) => dim.say.test(said)) : [];
-    if (!moving) look(view);
+    house?.measure(result.points.map((point) => point.text).join(" "));
   },
   found({ pages }) {
     finished(`Found ${pages.length} pages`);
@@ -369,7 +340,8 @@ function open(point, button) {
     other.setAttribute("aria-pressed", other === button);
   }
   const asked = example($("question").value.trim());
-  if (!asked && part !== (PLACE[point.document] ?? null)) go(PLACE[point.document] ?? null);
+  const place = PLACE[point.document] ?? null;
+  if (!asked && house && house.part !== place) house.go(place);
   const { title, url } = guides[point.document];
   const query = new URLSearchParams({ quote: point.quote ?? "" });
   image.className = "old";
