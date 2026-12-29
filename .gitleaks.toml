@@ -1,0 +1,7 @@
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "The name of a secret, not its value"
+regexTarget = "line"
+regexes = ['''password_secret_name\s*=\s*"registry"''']
