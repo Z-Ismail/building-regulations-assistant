@@ -1,0 +1,48 @@
+# Running it on Azure
+
+The page is designed to cost nothing. It sleeps when nobody is using it, and is paused before the month's free hours run out.
+
+| Folder | What it holds | Who applies it |
+| --- | --- | --- |
+| `base` | Spending limits, logs, and the identities that GitHub and the hours check use | The owner, once, by hand |
+| `app` | The page, its alerts and the hours check | GitHub, with every release |
+
+## What keeps it free
+
+| Free each month | What stops it going over |
+| --- | --- |
+| 180,000 processor-seconds and 360,000 GB-seconds, which is 50 hours for one processor and 2 GB | One copy at most. A check every six hours pauses the page after 36 hours awake, and wakes it the next month |
+| 5 GB of logs | A daily cap of 0.15 GB |
+| 10 measurements watched for alerts | Four are used |
+
+The gap between 36 and 50 hours covers what could run between two checks, even while a new release is being tried beside the old one. A budget of $1 sends an email as a last warning. The file where Terraform keeps its records is the one thing with no free allowance. It is a few kilobytes, so it should cost less than a penny a month.
+
+The allowance belongs to the whole subscription. Anything else in it that uses Container Apps would share the same 50 hours.
+
+## Setting it up
+
+You need the [Azure command line](https://learn.microsoft.com/cli/azure/install-azure-cli), Terraform, and the Owner role on the subscription.
+
+```sh
+az login
+cd infra/base
+terraform init
+terraform plan     # read this first; nothing is created yet
+terraform apply
+```
+
+Then, in the GitHub repository's settings:
+
+1. Create an environment called `production`, and allow only the `main` branch to use it.
+2. Add the four values that `terraform output github` prints as variables of that environment.
+3. Add a secret there called `READ_IMAGES`: a GitHub token that can read packages and nothing else. Azure needs it each time it wakes the page, because the images are private.
+4. Set a repository variable `AZURE_READY` to `true`. The next change to `main` is released.
+
+## A release
+
+1. The app, its search models and a freshly built index are packed into two images.
+2. The images are started together with the same processor and memory limits as on Azure. The 63 open questions must be answered at least as well as `evals/least.toml` says.
+3. The release starts on Azure at an address of its own, where it is asked a question.
+4. Visitors are moved to it. The old release is kept.
+
+To undo a release, run the `deploy` workflow with the older one's name. Nothing is built, so it only has to move visitors back.

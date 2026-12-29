@@ -1,5 +1,6 @@
 """Keeps passages in Postgres and finds them again, by words, by meaning, or by both."""
 
+import atexit
 import datetime as dt
 import logging
 import os
@@ -95,6 +96,7 @@ def connect(size: int = 4, wait: float = 30, **options) -> ConnectionPool:
     except psycopg.OperationalError:
         pool.close()
         raise
+    atexit.register(pool.close)
     return pool
 
 
@@ -129,7 +131,7 @@ class Search:
         pool: ConnectionPool,
         embedder: Embedder | None = None,
         reranker=None,
-        at_once: int = 2,  # re-rankings that may run together; each keeps a processor busy
+        at_once: int = 1,  # re-rankings that may run together; each keeps a processor busy
         patience: float = 2.0,  # seconds to wait for a turn before doing without
     ):
         self.pool = pool

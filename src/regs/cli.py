@@ -6,7 +6,7 @@ from collections import Counter
 from pathlib import Path
 
 from regs import corpus, sources, store
-from regs.models import Embedder
+from regs.models import Embedder, Reranker
 
 DATA = Path("data")
 
@@ -16,6 +16,7 @@ def main() -> None:
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("fetch", help="download the 24 guides and check they are the right edition")
     commands.add_parser("passages", help="turn the PDFs into data/passages.jsonl")
+    commands.add_parser("models", help="download the two search models")
     commands.add_parser("load", help="put the passages into Postgres")
     search = commands.add_parser("search", help="show the passages found for a question")
     search.add_argument("question")
@@ -48,6 +49,10 @@ def main() -> None:
         made = corpus.make(DATA / "pdf", DATA / "passages.jsonl")
         kinds = Counter(p.kind for p in made)
         print(f"{len(made)} passages ({kinds['table']} of them tables) from {_docs(made)} guides")
+    elif args.command == "models":
+        for model in (Embedder(), Reranker()):
+            model.download()
+            print(f"{model.name} is in {model.folder}")
     elif args.command == "load":
         passages = corpus.read(DATA / "passages.jsonl")
         store.prepare()

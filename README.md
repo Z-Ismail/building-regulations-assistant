@@ -87,6 +87,28 @@ The first two have since been changed: passages now carry their section's title,
 
 **What the score doesn't show.** Code does the marking. It checks figures, key words and pages, not whether a sentence is fair. Reading the answers turned up one, from the second version, that was marked right but was misleading. It said you can build over a drain only if the drain is on the sewer map. The guide says its rules apply to those drains, which isn't the same thing.
 
+## Running it for other people
+
+The page is ready to run on Azure at no cost, but isn't online yet.
+
+- **One release.** The app, its search models and a read-only database with the index inside are built and tested together, so undoing a release undoes all of them.
+- **A worse search is refused.** Each release has to match the last one on the 63 open questions before it can go out.
+- **It keeps working when part of it fails.** If the re-ranking model breaks or is too busy, people get the simpler search in the table above.
+- **It can't run up a bill.** The page sleeps when nobody is using it, and is paused before the month's free hours run out.
+
+One copy was tested with one processor and 2 GB of memory, the size that is free, on the open questions:
+
+| Visitors asking at once | Typical wait | Longest wait | Turned away |
+| --- | --- | --- | --- |
+| 1 | 2.5 s | 3.1 s | 0 of 12 |
+| 4 | 3.6 s | 4.6 s | 0 of 12 |
+| 8 | 4.1 s | 9.2 s | 0 of 24 |
+| 16 | 8.2 s | 13.0 s | 0 of 48 |
+
+Re-ranking takes most of the time, and only one runs at once. When it is busy, others get the simpler search, so the wait grows slowly. Past about 16 at once, some would be asked to try again. A second copy would double what it can serve, and use the free hours twice as fast. These figures come from a development machine, not from Azure.
+
+[infra/README.md](infra/README.md) explains how it is set up and what keeps it free.
+
 ## The test questions
 
 There are 120, in [`evals/questions.toml`](evals/questions.toml):
@@ -109,7 +131,7 @@ Every answer lists the page that supports it. A third of each kind is locked: th
 
 ## Run it
 
-You need Python 3.12 or later and Postgres 16 with the pgvector extension.
+You need Python 3.12 or later and Postgres 16 or 17 with the pgvector extension.
 
 ```sh
 pip install -e ".[dev]"
@@ -123,6 +145,7 @@ regs search "How high should the railing on my balcony be?"
 regs serve       # the web page, at http://localhost:8000
 
 python evals/search.py    # compare the four searches
+python evals/load.py http://localhost:8000    # how many visitors it can serve
 python evals/answers.py --save answers.jsonl    # mark the written answers; paid, stops at $1
 pytest
 ```
