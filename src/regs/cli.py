@@ -33,6 +33,13 @@ def main() -> None:
         help="write new answers with this model (calls a paid API); saved examples if left out",
     )
     serve.add_argument("--budget", type=float, default=1.0, help="dollars; stops when reached")
+    serve.add_argument(
+        "--public",
+        metavar="ADDRESS",
+        nargs="+",
+        default=[],
+        help="let anyone in, at these addresses",
+    )
     args = parser.parse_args()
     if args.command == "fetch":
         sources.fetch(DATA / "pdf")
@@ -43,6 +50,7 @@ def main() -> None:
         print(f"{len(made)} passages ({kinds['table']} of them tables) from {_docs(made)} guides")
     elif args.command == "load":
         passages = corpus.read(DATA / "passages.jsonl")
+        store.prepare()
         store.load(store.connect(), passages, Embedder())
         print(f"{len(passages)} passages loaded")
     elif args.command == "search":
@@ -68,14 +76,20 @@ def main() -> None:
     elif args.command == "serve":
         import uvicorn
 
-        from regs import web
+        from regs import watch, web
         from regs.assistant import Tools
         from regs.language import Claude
 
+        if args.public and args.model:
+            parser.error("--public can't be used with --model, or strangers could spend money")
+        watch.start()
+        search = store.Search(store.connect())
+        search("warm up")  # read the models now, so that the first visitor doesn't wait for them
         language = Claude(args.model, budget=args.budget) if args.model else web.Saved()
-        app = web.create(Tools(store.Search(store.connect()), language), DATA / "pdf")
+        app = web.create(Tools(search, language), DATA / "pdf", public=args.public)
         print(f"Open http://localhost:{args.port}")
-        uvicorn.run(app, host="127.0.0.1", port=args.port, log_level="warning")
+        host = "0.0.0.0" if args.public else "127.0.0.1"
+        uvicorn.run(app, host=host, port=args.port, log_level="warning")
 
 
 def _docs(passages) -> int:

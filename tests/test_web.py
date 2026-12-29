@@ -2,6 +2,8 @@
 
 import json
 import re
+from concurrent.futures import ThreadPoolExecutor
+from threading import Event
 
 import pytest
 from fastapi.testclient import TestClient
@@ -62,6 +64,58 @@ def test_only_this_computer_and_known_pages_are_served(client):
     assert page.get("/guide/..%2Fsecret/1").status_code == 404
     form = {"Content-Type": "text/plain"}  # what another website could send without asking
     assert page.post("/ask", content='{"question": "hello"}', headers=form).status_code == 422
+
+
+def test_the_public_page_answers_only_at_its_own_address_and_for_free(tmp_path):
+    tools = Tools(Pages(guarding=BALCONY), Saved())
+    page = TestClient(web.create(tools, tmp_path, public=["*.example.com"]))
+    assert page.get("/", headers={"Host": "regs.example.com"}).status_code == 200
+    assert page.get("/", headers={"Host": "example.org"}).status_code == 400
+    with pytest.raises(ValueError, match="spend money"):
+        web.create(Tools(Pages(), Script()), tmp_path, public=["example.com"])
+
+
+class Stuck(Pages):
+    """A search that waits until it is let go."""
+
+    def __init__(self):
+        super().__init__(guarding=BALCONY)
+        self.begun, self.go = Event(), Event()
+
+    def __call__(self, *given, **options):
+        self.begun.set()
+        self.go.wait(5)
+        return super().__call__(*given, **options)
+
+
+def test_a_full_page_says_so_instead_of_hanging(tmp_path):
+    pages = Stuck()
+    page = TestClient(web.create(Tools(pages, Saved()), tmp_path, at_once=1, patience=0.05))
+    with ThreadPoolExecutor(1) as other:
+        first = other.submit(ask, page, "What is guarding?")
+        pages.begun.wait(5)
+        assert ask(page, "What is guarding?") == [{"step": "error", "why": web.BUSY}]
+        pages.go.set()
+        assert first.result()[0]["step"] == "found"
+    assert ask(page, "What is guarding?")[0]["step"] == "found"  # its turn was given back
+
+
+def test_a_failure_is_explained_and_gives_its_turn_back(tmp_path):
+    class Failing(Pages):
+        def __call__(self, *given, **options):
+            raise RuntimeError("the database went away")
+
+    page = TestClient(web.create(Tools(Failing(), Saved()), tmp_path, at_once=1, patience=0.05))
+    for _ in range(2):
+        assert ask(page, "What is guarding?") == [{"step": "error", "why": web.BROKEN}]
+
+
+@pytest.mark.parametrize(("ready", "status"), [(True, 200), (False, 503)])
+def test_health_follows_the_database(tmp_path, ready, status):
+    pages = Pages()
+    pages.ready = lambda: ready
+    page = TestClient(web.create(Tools(pages, Saved()), tmp_path))
+    assert page.get("/health").status_code == status
 
 
 def test_the_house_asks_exactly_the_questions_with_saved_replies(client):

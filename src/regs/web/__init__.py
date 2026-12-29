@@ -2,12 +2,13 @@
 
 import datetime as dt
 import json
+import logging
 import time
-from collections.abc import Iterator
+from collections.abc import Iterator, Sequence
 from functools import lru_cache
 from importlib.resources import files
 from pathlib import Path
-from threading import Lock
+from threading import BoundedSemaphore
 
 import anthropic
 from fastapi import FastAPI, HTTPException
@@ -19,21 +20,38 @@ from pydantic import BaseModel, Field
 from regs.assistant import Tools, steps
 from regs.picture import draw
 from regs.sources import documents
+from regs.watch import count, step
 from regs.web.saved import Saved
 
-HOSTS = ["localhost", "127.0.0.1", "testserver"]  # only this computer may use the page
+log = logging.getLogger(__name__)
+
+HOSTS = ["localhost", "127.0.0.1", "testserver"]  # only this computer, unless named
+AT_ONCE = 6  # questions answered together; the rest wait their turn
+PATIENCE = 10  # seconds that a question waits before the visitor is asked to try again
+BROKEN = "The search isn't working at the moment. Try again in a few minutes."
+BUSY = "Many people are asking at the moment. Try again in a minute."
 
 
 class Ask(BaseModel):
     question: str = Field(min_length=3, max_length=400)
 
 
-def create(tools: Tools, pdfs: Path) -> FastAPI:
+def create(
+    tools: Tools,
+    pdfs: Path,
+    public: Sequence[str] = (),
+    at_once: int = AT_ONCE,
+    patience: float = PATIENCE,
+) -> FastAPI:
+    """`public` lists the web addresses that anyone may use. Without it, only this computer can."""
     app = FastAPI(title="Building Regulations Assistant", docs_url=None, redoc_url=None)
-    app.add_middleware(TrustedHostMiddleware, allowed_hosts=HOSTS)
+    app.add_middleware(TrustedHostMiddleware, allowed_hosts=[*HOSTS, *public])
     guides = {d.code: d for d in documents()}
     saved = tools.language if isinstance(tools.language, Saved) else None
-    one_at_a_time = Lock()  # so that the cost and time shown belong to one question
+    if public and not saved:
+        raise ValueError("a public page may only use saved answers, or strangers could spend money")
+    # With a paid model, one at a time, so that the cost and time shown belong to one question.
+    turns = BoundedSemaphore(at_once if saved else 1)
 
     @lru_cache(maxsize=64)
     def picture(document: str, number: int, quote: str) -> bytes:
@@ -44,6 +62,13 @@ def create(tools: Tools, pdfs: Path) -> FastAPI:
     @app.get("/", response_class=HTMLResponse)
     def home() -> str:
         return files("regs.web").joinpath("page.html").read_text(encoding="utf-8")
+
+    @app.get("/health")
+    def health() -> dict:
+        """Azure asks this before sending visitors here."""
+        if not tools.search.ready():
+            raise HTTPException(503, "the database isn't answering")
+        return {"ready": True}
 
     @app.get("/start")
     def start() -> dict:
@@ -64,9 +89,20 @@ def create(tools: Tools, pdfs: Path) -> FastAPI:
     @app.post("/ask")
     def ask(body: Ask) -> StreamingResponse:
         def lines() -> Iterator[str]:
-            with one_at_a_time:
-                for event in events(body.question.strip(), tools):
-                    yield json.dumps(event, ensure_ascii=False) + "\n"
+            if not turns.acquire(timeout=patience if saved else -1):
+                count("ask.busy")
+                yield json.dumps({"step": "error", "why": BUSY}) + "\n"
+                return
+            try:
+                with step("ask", trace_it=False):
+                    for event in events(body.question.strip(), tools):
+                        yield json.dumps(event, ensure_ascii=False) + "\n"
+            except Exception:
+                log.exception("a question could not be answered")
+                count("ask.failed")
+                yield json.dumps({"step": "error", "why": BROKEN}) + "\n"
+            finally:
+                turns.release()
 
         return StreamingResponse(lines(), media_type="application/x-ndjson")
 
@@ -82,17 +118,17 @@ def events(question: str, tools: Tools) -> Iterator[dict]:
         yield {"step": "found", "pages": [_page(h) for h in hits if h in pages.values()][:5]}
         return
     try:
-        for step, state in steps(question, tools):
-            if step == "plan":
-                yield {"step": step, "searches": state["searches"]}
-            elif step == "search":
-                yield {"step": step, "passages": len(state["passages"])}
-            elif step == "write":
-                yield {"step": step, "round": state["round"]}
+        for name, state in steps(question, tools):
+            if name == "plan":
+                yield {"step": name, "searches": state["searches"]}
+            elif name == "search":
+                yield {"step": name, "passages": len(state["passages"])}
+            elif name == "write":
+                yield {"step": name, "round": state["round"]}
             elif state["outcome"] != "answered":
-                yield {"step": step, "outcome": state["outcome"], "problem": state["problem"]}
+                yield {"step": name, "outcome": state["outcome"], "problem": state["problem"]}
             else:
-                yield {"step": step, "outcome": "answered"}
+                yield {"step": name, "outcome": "answered"}
     except (anthropic.APIError, RuntimeError) as error:
         spent = isinstance(error, RuntimeError)
         yield {"step": "error", "why": str(error) if spent else "the language model can't be used"}

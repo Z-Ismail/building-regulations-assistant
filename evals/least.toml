@@ -1,0 +1,10 @@
+# The search results of the last release, out of 63 open questions. A release that does worse is
+# refused. Raise these when a change does better, and never lower them to let one through.
+
+[both]
+found = 52
+first = 36
+
+[reranked]
+found = 54
+first = 43
