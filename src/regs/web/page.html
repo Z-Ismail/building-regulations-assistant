@@ -262,7 +262,7 @@ async function ask(question) {
     if ($("steps").querySelector(".now")) throw new Error();
   } catch {
     finished("Stopped", "stop");
-    note("Something went wrong", "Check that the server is still running, then ask again.");
+    note("Something went wrong", "Wait a moment, then ask again. If it keeps happening, the page may not be running.");
   }
   $("go").disabled = false;
   $("back").disabled = false;
