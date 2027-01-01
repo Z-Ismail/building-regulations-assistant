@@ -17,6 +17,7 @@ concurrency:
 
 env:
   IMAGES: ghcr.io/z-ismail/building-regulations-assistant
+  SOURCE: org.opencontainers.image.source=https://github.com/Z-Ismail/building-regulations-assistant
 
 jobs:
   code:
@@ -69,8 +70,8 @@ jobs:
       - name: Name the release after its commit
         id: name
         run: echo "release=r${GITHUB_SHA::12}" | tee -a "$GITHUB_OUTPUT" | sed 's/^release/RELEASE/' >> "$GITHUB_ENV"
-      - run: docker build --target database --tag "$IMAGES:database-$RELEASE" .
-      - run: docker build --target app --tag "$IMAGES:app-$RELEASE" .
+      - run: docker build --target database --label "$SOURCE" --tag "$IMAGES:database-$RELEASE" .
+      - run: docker build --target app --label "$SOURCE" --tag "$IMAGES:app-$RELEASE" .
       - name: Known holes in what the images contain
         run: |
           for part in app database; do
@@ -94,8 +95,13 @@ jobs:
           TOKEN: ${{ github.token }}
         run: |
           echo "$TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
-          docker push "$IMAGES:database-$RELEASE"
-          docker push "$IMAGES:app-$RELEASE"
+          # GitHub can refuse the first push to a new package, then accept the same one a moment later.
+          for part in database app; do
+            for wait in 15 30 60 stop; do
+              docker push --quiet "$IMAGES:$part-$RELEASE" && break
+              [ "$wait" != stop ] && sleep "$wait" || exit 1
+            done
+          done
 
   deploy:
     needs: [code, azure, build]
