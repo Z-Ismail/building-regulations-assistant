@@ -1,0 +1,50 @@
+# Shows what Azure says about the app: its releases, and the last messages from it and about it.
+# Run it by hand when the page is down. The app never logs a question, so these are safe to show.
+
+name: logs
+
+on:
+  workflow_dispatch:
+  workflow_call:
+  push:
+    branches: [main]
+    paths: [.github/workflows/logs.yml]
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  logs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      - run: az config set extension.use_dynamic_install=yes_without_prompt
+      - name: Releases
+        run: |
+          az containerapp revision list --all --name building-regs --resource-group building-regs --output table --query \
+            "[].{release: name, made: properties.createdTime, copies: properties.replicas, visitors: properties.trafficWeight, health: properties.healthState, state: properties.runningState, why: properties.runningStateDetails}"
+      - name: What Azure says about the app
+        if: always()
+        env:
+          QUERY: >-
+            ContainerAppSystemLogs_CL | where TimeGenerated > ago(3h)
+            | summarize times=count(), last=max(TimeGenerated) by Reason_s, Log_s
+            | top 60 by last | sort by last asc
+        run: &ask |
+          logs=$(az monitor log-analytics workspace show --name building-regs-logs --resource-group building-regs --query customerId --output tsv)
+          echo "::add-mask::$logs"
+          az monitor log-analytics query --workspace "$logs" --analytics-query "$QUERY" --output jsonc
+      - name: What the app says
+        if: always()
+        env:
+          QUERY: >-
+            ContainerAppConsoleLogs_CL | where TimeGenerated > ago(3h)
+            | top 150 by TimeGenerated | sort by TimeGenerated asc
+            | project TimeGenerated, ContainerName_s, Log_s
+        run: *ask
