@@ -16,7 +16,7 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
-  IMAGES: ghcr.io/${{ github.repository_owner }}/building-regulations-assistant
+  IMAGES: ghcr.io/z-ismail/building-regulations-assistant
 
 jobs:
   code:

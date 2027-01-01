@@ -32,7 +32,7 @@ jobs:
       ARM_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
       TF_IN_AUTOMATION: "true"
       TF_INPUT: "false"
-      TF_VAR_images: ghcr.io/${{ github.repository_owner }}/building-regulations-assistant
+      TF_VAR_images: ghcr.io/z-ismail/building-regulations-assistant
       TF_VAR_registry_user: ${{ github.repository_owner }}
       TF_VAR_registry_token: ${{ secrets.READ_IMAGES }}
       TF_VAR_release: ${{ inputs.release }}
