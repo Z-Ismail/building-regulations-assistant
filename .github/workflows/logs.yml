@@ -5,10 +5,7 @@ name: logs
 
 on:
   workflow_dispatch:
-  workflow_call:
-  push:
-    branches: [main]
-    paths: [.github/workflows/logs.yml]
+  push: {branches: [main], paths: [.github/workflows/logs.yml]}
 
 permissions:
   contents: read
@@ -34,8 +31,8 @@ jobs:
         env:
           QUERY: >-
             ContainerAppSystemLogs_CL | where TimeGenerated > ago(3h)
-            | summarize times=count(), last=max(TimeGenerated) by Reason_s, Log_s
-            | top 60 by last | sort by last asc
+            | summarize times=count(), latest=max(TimeGenerated) by Reason_s, Log_s
+            | top 60 by latest | sort by latest asc
         run: &ask |
           logs=$(az monitor log-analytics workspace show --name building-regs-logs --resource-group building-regs --query customerId --output tsv)
           echo "::add-mask::$logs"
