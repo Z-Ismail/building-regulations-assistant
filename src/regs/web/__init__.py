@@ -44,7 +44,7 @@ def create(
     patience: float = PATIENCE,
 ) -> FastAPI:
     """`public` lists the web addresses that anyone may use. Without it, only this computer can."""
-    app = FastAPI(title="Building Regulations Assistant", docs_url=None, redoc_url=None)
+    app = FastAPI(title="AI Building Regulations Assistant", docs_url=None, redoc_url=None)
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=[*HOSTS, *public])
     guides = {d.code: d for d in documents()}
     saved = tools.language if isinstance(tools.language, Saved) else None

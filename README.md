@@ -1,4 +1,4 @@
-# Building Regulations Assistant
+# AI Building Regulations Assistant
 
 Ask a question about England's building regulations and get the official pages that answer it.
 
