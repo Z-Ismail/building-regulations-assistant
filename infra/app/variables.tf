@@ -18,16 +18,6 @@ variable "images" {
   description = "Where the images are kept, such as ghcr.io/owner/repository."
 }
 
-variable "registry_user" {
-  type = string
-}
-
-variable "registry_token" {
-  type        = string
-  sensitive   = true
-  description = "A GitHub token that can only read packages. Azure fetches the images each time it wakes the app."
-}
-
 variable "free_hours" {
   type        = number
   default     = 36

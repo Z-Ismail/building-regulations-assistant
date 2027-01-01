@@ -36,4 +36,5 @@
 - **Small batches:** the re-ranker reads four passages at a time instead of 16, because larger batches ran a 1.5 GB container out of memory in a load test, and were slower.
 - **Smaller re-ranking file:** a compressed version of the model was tried and left out. It was no faster here, and put the right page first for 42 questions instead of 43.
 - **Azure Container Apps, not Kubernetes:** it is one small app, and it can switch off completely when nobody is using it. The price is a slow first visit.
+- **Public images:** the code is public, so the images are too. Azure fetches them without a password, which leaves no token to store, renew or leak.
 - **Monitoring:** times and counts go to Azure, but never the questions, because people sometimes type private things.

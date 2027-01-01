@@ -38,11 +38,11 @@ Keep the `terraform.tfstate` file that this leaves in the folder. It is Terrafor
 
 Then, in the GitHub repository's settings:
 
-1. Add the four values that `terraform output github` prints as repository variables.
-2. Add a repository secret called `READ_IMAGES`: a GitHub token that can read packages and nothing else. Azure needs it each time it wakes the page, because the images are private.
-3. Set a repository variable `AZURE_READY` to `true`. The next change to `main` is released.
+1. Save `AZURE_CLIENT_ID`, `AZURE_TENANT_ID` and `AZURE_SUBSCRIPTION_ID` from `terraform output github` as repository secrets, and `STATE_ACCOUNT` as a repository variable. None of them is a password, but the logs of a public repository can be read by anyone.
+2. After the first images are stored, open the package's settings on GitHub and make it public. Azure then fetches them without a password, so there is no token to keep or renew.
+3. Set a repository variable `AZURE_READY` to `true`, and run the `release` workflow on `main` again.
 
-Azure accepts a sign-in from GitHub only when the job runs on `main`. A GitHub environment could add a person's approval before each release, but GitHub's free plan has those only for public repositories.
+Azure accepts a sign-in from GitHub only when the job runs on `main`. A pull request can't, whoever opens it.
 
 ## A release
 

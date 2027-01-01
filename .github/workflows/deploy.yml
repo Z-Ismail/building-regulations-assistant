@@ -27,20 +27,22 @@ jobs:
     timeout-minutes: 20
     env:
       ARM_USE_OIDC: "true"
-      ARM_CLIENT_ID: ${{ vars.AZURE_CLIENT_ID }}
-      ARM_TENANT_ID: ${{ vars.AZURE_TENANT_ID }}
-      ARM_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      # These three are names, not passwords. As secrets, they stay out of the public logs.
+      ARM_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+      ARM_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+      ARM_SUBSCRIPTION_ID: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
       TF_IN_AUTOMATION: "true"
       TF_INPUT: "false"
       TF_VAR_images: ghcr.io/z-ismail/building-regulations-assistant
-      TF_VAR_registry_user: ${{ github.repository_owner }}
-      TF_VAR_registry_token: ${{ secrets.READ_IMAGES }}
       TF_VAR_release: ${{ inputs.release }}
     steps:
       - uses: actions/checkout@v4
         with: {persist-credentials: false}
       - uses: hashicorp/setup-terraform@v3
         with: {terraform_wrapper: false}
+      - name: Azure can fetch the images without a password
+        run: |
+          for part in app database; do docker manifest inspect "$TF_VAR_images:$part-$TF_VAR_release" > /dev/null; done
       - run: terraform -chdir=infra/app init -backend-config="storage_account_name=${{ vars.STATE_ACCOUNT }}"
       - name: Undo, by sending visitors back
         if: github.event_name == 'workflow_dispatch'

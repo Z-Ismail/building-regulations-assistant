@@ -69,23 +69,23 @@ jobs:
       - name: Name the release after its commit
         id: name
         run: echo "release=r${GITHUB_SHA::12}" | tee -a "$GITHUB_OUTPUT" | sed 's/^release/RELEASE/' >> "$GITHUB_ENV"
-      - run: docker build --target database --tag "$IMAGES/database:$RELEASE" .
-      - run: docker build --target app --tag "$IMAGES/app:$RELEASE" .
+      - run: docker build --target database --tag "$IMAGES:database-$RELEASE" .
+      - run: docker build --target app --tag "$IMAGES:app-$RELEASE" .
       - name: Known holes in what the images contain
         run: |
           for part in app database; do
             docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:0.77.0 image \
-              --exit-code 1 --severity CRITICAL --ignore-unfixed --scanners vuln "$IMAGES/$part:$RELEASE"
+              --exit-code 1 --severity CRITICAL --ignore-unfixed --scanners vuln "$IMAGES:$part-$RELEASE"
           done
       - name: Start the release, as Azure would
         run: |
-          docker run -d --name database --cpus 0.25 --memory 512m -p 8000:8000 "$IMAGES/database:$RELEASE"
-          docker run -d --name app --cpus 0.75 --memory 1536m --network container:database "$IMAGES/app:$RELEASE" localhost
+          docker run -d --name database --cpus 0.25 --memory 512m -p 8000:8000 "$IMAGES:database-$RELEASE"
+          docker run -d --name app --cpus 0.75 --memory 1536m --network container:database "$IMAGES:app-$RELEASE" localhost
           timeout 90 sh -c 'until curl -sf localhost:8000/health; do sleep 1; done'
       - name: The 63 questions, at least as well as the last release
         run: |
           docker run --rm --network container:database -v "$PWD/evals:/app/evals:ro" --entrypoint python \
-            "$IMAGES/app:$RELEASE" evals/search.py --mode both reranked --least evals/least.toml
+            "$IMAGES:app-$RELEASE" evals/search.py --mode both reranked --least evals/least.toml
       - if: failure()
         run: docker logs database; docker logs app
       - name: Keep the release
@@ -94,8 +94,8 @@ jobs:
           TOKEN: ${{ github.token }}
         run: |
           echo "$TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
-          docker push "$IMAGES/database:$RELEASE"
-          docker push "$IMAGES/app:$RELEASE"
+          docker push "$IMAGES:database-$RELEASE"
+          docker push "$IMAGES:app-$RELEASE"
 
   deploy:
     needs: [code, azure, build]

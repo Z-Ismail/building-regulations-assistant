@@ -70,17 +70,6 @@ resource "azurerm_container_app" "regs" {
   max_inactive_revisions       = 5
   tags                         = local.tags
 
-  registry {
-    server               = "ghcr.io"
-    username             = var.registry_user
-    password_secret_name = "registry"
-  }
-
-  secret {
-    name  = "registry"
-    value = var.registry_token
-  }
-
   secret {
     name  = "traces"
     value = data.azurerm_application_insights.traces.connection_string
@@ -114,7 +103,7 @@ resource "azurerm_container_app" "regs" {
     # Together these use one processor and 2 GB, which is what the free hours are worked out on.
     container {
       name   = "app"
-      image  = "${var.images}/app:${var.release}"
+      image  = "${var.images}:app-${var.release}"
       cpu    = 0.75
       memory = "1.5Gi"
       args   = ["*.${azurerm_container_app_environment.regs.default_domain}"]
@@ -154,7 +143,7 @@ resource "azurerm_container_app" "regs" {
 
     container {
       name   = "database"
-      image  = "${var.images}/database:${var.release}"
+      image  = "${var.images}:database-${var.release}"
       cpu    = 0.25
       memory = "0.5Gi"
     }
@@ -180,21 +169,10 @@ resource "azurerm_container_app_job" "keeper" {
     identity_ids = [data.azurerm_user_assigned_identity.keeper.id]
   }
 
-  registry {
-    server               = "ghcr.io"
-    username             = var.registry_user
-    password_secret_name = "registry"
-  }
-
-  secret {
-    name  = "registry"
-    value = var.registry_token
-  }
-
   template {
     container {
       name    = "keeper"
-      image   = "${var.images}/app:${var.live}"
+      image   = "${var.images}:app-${var.live}"
       cpu     = 0.25
       memory  = "0.5Gi"
       command = ["python", "-m", "regs.allowance"]

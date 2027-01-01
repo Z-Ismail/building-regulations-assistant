@@ -1,4 +1,4 @@
-# None of these are secret. Set them as variables of the GitHub repository.
+# None of these are secret. infra/README.md says where each one goes.
 output "github" {
   value = {
     AZURE_CLIENT_ID       = azurerm_user_assigned_identity.github.client_id
