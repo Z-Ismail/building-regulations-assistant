@@ -1,0 +1,109 @@
+# Every change is checked. A change on main then becomes a release, if its search is as good as the
+# last one's. Until Azure is set up, it stops after the checks.
+
+name: release
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  IMAGES: ghcr.io/z-ismail/building-regulations-assistant
+
+jobs:
+  code:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: pgvector/pgvector:pg17-trixie
+        env: {POSTGRES_USER: regs, POSTGRES_PASSWORD: regs, POSTGRES_DB: regs}
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 2s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0, persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13", cache: pip}
+      - run: pip install -r requirements.lock --require-hashes && pip install -e ".[dev]"
+      - run: ruff check . && ruff format --check .
+      - run: pytest -q
+      - name: No passwords or keys, now or in the past
+        run: docker run --rm -v "$PWD:/code" zricethezav/gitleaks:v8.30.1 git /code --redact --no-banner
+
+  azure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: hashicorp/setup-terraform@v3
+      - run: terraform fmt -check -recursive infra
+      - run: |
+          for part in base app; do
+            terraform -chdir="infra/$part" init -backend=false -input=false
+            terraform -chdir="infra/$part" validate
+          done
+      - name: Unsafe settings
+        run: docker run --rm -v "$PWD:/code:ro" aquasec/trivy:0.77.0 config --exit-code 1 --severity HIGH,CRITICAL /code
+
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      release: ${{ steps.name.outputs.release }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - name: Name the release after its commit
+        id: name
+        run: echo "release=r${GITHUB_SHA::12}" | tee -a "$GITHUB_OUTPUT" | sed 's/^release/RELEASE/' >> "$GITHUB_ENV"
+      - run: docker build --target database --tag "$IMAGES:database-$RELEASE" .
+      - run: docker build --target app --tag "$IMAGES:app-$RELEASE" .
+      - name: Known holes in what the images contain
+        run: |
+          for part in app database; do
+            docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:0.77.0 image \
+              --exit-code 1 --severity CRITICAL --ignore-unfixed --scanners vuln "$IMAGES:$part-$RELEASE"
+          done
+      - name: Start the release, as Azure would
+        run: |
+          docker run -d --name database --cpus 0.25 --memory 512m -p 8000:8000 "$IMAGES:database-$RELEASE"
+          docker run -d --name app --cpus 0.75 --memory 1536m --network container:database "$IMAGES:app-$RELEASE" localhost
+          timeout 90 sh -c 'until curl -sf localhost:8000/health; do sleep 1; done'
+      - name: The 63 questions, at least as well as the last release
+        run: |
+          docker run --rm --network container:database -v "$PWD/evals:/app/evals:ro" --entrypoint python \
+            "$IMAGES:app-$RELEASE" evals/search.py --mode both reranked --least evals/least.toml
+      - if: failure()
+        run: docker logs database; docker logs app
+      - name: Keep the release
+        if: github.ref == 'refs/heads/main'
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          echo "$TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+          docker push "$IMAGES:database-$RELEASE"
+          docker push "$IMAGES:app-$RELEASE"
+
+  deploy:
+    needs: [code, azure, build]
+    if: github.ref == 'refs/heads/main' && vars.AZURE_READY == 'true'
+    uses: ./.github/workflows/deploy.yml
+    permissions:
+      contents: read
+      id-token: write
+    with:
+      release: ${{ needs.build.outputs.release }}
+    secrets: inherit

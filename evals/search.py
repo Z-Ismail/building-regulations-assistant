@@ -6,6 +6,7 @@ Run with: python evals/search.py [--locked] [--save results.json]
 import argparse
 import json
 import time
+import tomllib
 from collections import defaultdict
 from pathlib import Path
 from statistics import mean, median
@@ -19,9 +20,10 @@ def main() -> None:
     parser.add_argument("--locked", action="store_true", help="only to check a finished version")
     parser.add_argument("--save", type=Path)
     parser.add_argument("--mode", nargs="+", default=MODES, choices=MODES)
+    parser.add_argument("--least", type=Path, help="fail if any result is worse than in this file")
     args = parser.parse_args()
     questions = [q for q in read(locked=args.locked) if q.evidence]
-    search = Search(connect())
+    search = Search(connect(), patience=60)
     search("warm up")
     rows = []
     for mode in args.mode:
@@ -29,12 +31,29 @@ def main() -> None:
             start = time.perf_counter()
             hits = search(q.question, mode=mode)
             seconds = time.perf_counter() - start
+            if not hits.full:  # otherwise the simpler search would be scored in its place
+                raise SystemExit("the re-ranker failed, so this can't be measured")
             pages = [f"{h.document} {h.page}" for h in hits]
             row = {"id": q.id, "kind": q.kind, "mode": mode, "pages": pages, "seconds": seconds}
             rows.append(row | marks(q, pages))
     report(rows)
     if args.save:
         args.save.write_text(json.dumps(rows, indent=1))
+    if args.least and (worse := shortfalls(rows, tomllib.loads(args.least.read_text()))):
+        raise SystemExit("\n".join(["", "Worse than the last release:", *worse]))
+
+
+def shortfalls(rows: list[dict], least: dict) -> list[str]:
+    """Which counts fell below the least allowed, with the questions that missed."""
+    worse = []
+    for mode, wanted in least.items():
+        its = [row for row in rows if row["mode"] == mode]
+        for mark, number in wanted.items():
+            got = sum(row[mark] for row in its)
+            if got < number:
+                missed = ", ".join(row["id"] for row in its if not row[mark])
+                worse.append(f"- {mode}, {mark}: {got:.0f}, and it was {number}. Missed: {missed}")
+    return worse
 
 
 def report(rows: list[dict]) -> None:

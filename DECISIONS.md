@@ -25,7 +25,16 @@
 - **Web page:** each step is shown as it finishes, because an answer takes about nine seconds and an unexplained wait looks broken.
 - **Showing the source:** the page of the guide is drawn with the quoted words marked, because a page number alone leaves the reader to find the sentence.
 - **Trying it for free:** the page starts with saved replies unless a model is named, because nobody should spend money by opening it.
-- **Who can open it:** only the computer it runs on, because anyone who can ask a question can spend the budget.
+- **Who can open it:** only the computer it runs on, unless it is started with `--public`. That refuses to run with a paid model, because anyone who can ask a question could spend the budget.
 - **The house:** the page opens on a house built to scale, because people know which part they mean but not which of 24 guides covers it.
 - **3D:** the house is cut open and modelled in three.js, so that every room is in view and a part can be seen from its best side. Without 3D, the page still works from a list.
 - **Measurements on the house:** drawn only when the answer states that figure, so the picture can't say something the answer doesn't.
+- **Database in the release:** the index is packed into a read-only Postgres that ships beside the app, because it changes only when a guide or the code does. A hosted database would cost about $14 a month, or need a stored password, to hold 38 MB that visitors never change. The price is that updating a guide means making a release.
+- **Same tables, same tests:** the packed database is searched with the 63 open questions before each release, because a new index can be worse without anything failing.
+- **Re-ranker fails or is busy:** the simpler search is used, because it finds 52 of 63 instead of 54, which is far better than an error.
+- **One re-ranking at a time:** because each keeps a whole processor busy, so two together would only share it.
+- **Small batches:** the re-ranker reads four passages at a time instead of 16, because larger batches ran a 1.5 GB container out of memory in a load test, and were slower.
+- **Smaller re-ranking file:** a compressed version of the model was tried and left out. It was no faster here, and put the right page first for 42 questions instead of 43.
+- **Azure Container Apps, not Kubernetes:** it is one small app, and it can switch off completely when nobody is using it. The price is a slow first visit.
+- **Public images:** the code is public, so the images are too. Azure fetches them without a password, which leaves no token to store, renew or leak.
+- **Monitoring:** times and counts go to Azure, but never the questions, because people sometimes type private things.

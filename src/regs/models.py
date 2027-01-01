@@ -12,11 +12,14 @@ import onnxruntime
 from tokenizers import CompiledTokenizer, Padding, Tokenizer, Truncation
 
 QUESTION_PREFIX = "Represent this sentence for searching relevant passages: "  # from the model card
+# A container may use less than one processor and still see all of its host's. Threads for every one
+# of them would only get in each other's way, so a release sets this to 1. 0 means use them all.
+THREADS = int(os.environ.get("REGS_THREADS", "0"))
 FOLDER = Path(os.environ.get("REGS_MODELS", "data/models"))
 
 
 class _Model:
-    def __init__(self, role: str, folder: Path = FOLDER, batch: int = 16):
+    def __init__(self, role: str, folder: Path = FOLDER, batch: int = 4):
         spec = tomllib.loads(files("regs").joinpath("models.toml").read_text())[role]
         self.name, self.batch, self.max_tokens = spec["name"], batch, spec["max_tokens"]
         self.folder = folder / spec["name"].replace("/", "--") / spec["revision"][:8]
@@ -25,8 +28,10 @@ class _Model:
 
     @cached_property
     def _session(self) -> onnxruntime.InferenceSession:
+        options = onnxruntime.SessionOptions()
+        options.intra_op_num_threads = THREADS
         return onnxruntime.InferenceSession(
-            str(self._download(self.file)), providers=["CPUExecutionProvider"]
+            str(self._download(self.file)), options, providers=["CPUExecutionProvider"]
         )
 
     @cached_property
@@ -39,6 +44,8 @@ class _Model:
     def _download(self, file: str) -> Path:
         path = self.folder / Path(file).name
         if not path.exists():
+            if os.environ.get("REGS_OFFLINE"):  # a release carries its models with it
+                raise FileNotFoundError(path)
             path.parent.mkdir(parents=True, exist_ok=True)
             partial = path.with_suffix(".part")
             with httpx.stream("GET", self.base + file, follow_redirects=True, timeout=300) as reply:
@@ -49,8 +56,15 @@ class _Model:
             partial.rename(path)
         return path
 
+    def download(self) -> None:
+        self._download(self.file)
+        self._download("tokenizer.json")
+
     def _run(self, inputs: list) -> np.ndarray:
-        """Run in batches of similar length, which wastes less work on padding."""
+        """Run in small batches of similar length, which wastes less work on padding.
+
+        Larger ones were slower here, and used enough memory to stop a small container.
+        """
         if not inputs:
             return np.empty(0)
         order = sorted(range(len(inputs)), key=lambda i: len(str(inputs[i])))
