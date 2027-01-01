@@ -29,7 +29,21 @@ Each passage is searched together with the title of the section it comes from, s
 
 The nine misses follow a pattern. Four questions need two pages and only one comes back. Most of the others use everyday words for something the guide names differently, such as "echo" for "reverberation", or have their answer in a table.
 
-## How it works
+## Architecture
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/architecture-dark.png">
+  <img src="docs/architecture-light.png" alt="The 24 guides are cut into passages and loaded into Postgres. A question goes through FastAPI to LangGraph, which searches Postgres and re-orders the results with a small local model. The Claude API drafts an answer from those passages, and code checks every quote and figure before it is shown. Test questions are asked the same way and marked by code.">
+</picture>
+
+1. The 24 guides are read, cut into passages and loaded into Postgres.
+2. A question comes in through the web page.
+3. Postgres searches by words and by meaning, and a small local model re-orders the best 30.
+4. A language model drafts an answer from those passages only.
+5. Code checks every quote and figure against the passages before the answer is shown.
+6. The test questions go through the same steps, and code marks the replies.
+
+## How the search works
 
 1. **Read the guides.** Each PDF is read page by page. Tables stay in rows and columns, two-column pages are read in the right order, and the page number printed on the page is kept.
 2. **Cut them into passages.** There are 4,122, and none runs over a page, so every result points at one page you can open.
@@ -154,6 +168,12 @@ pytest
 
 The reasons behind the main choices are in [DECISIONS.md](DECISIONS.md).
 
-## Licence of the guides
+## Licence
+
+The code is under the [MIT licence](LICENSE). These parts keep their own:
+
+- **The search models:** [bge-small-en-v1.5](https://huggingface.co/BAAI/bge-small-en-v1.5) (MIT) and [ms-marco-MiniLM-L6-v2](https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2) (Apache 2.0).
+- **The web page:** three.js (MIT) and the National Park typeface (SIL Open Font License), with their licences beside them.
+- **The guides,** as below.
 
 The Approved Documents are Crown copyright and used under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). They are downloaded from GOV.UK and are not stored here.
