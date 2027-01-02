@@ -28,6 +28,19 @@ def draw(path: Path, number: int, quote: str = "") -> bytes:
     return out.getvalue()
 
 
+def places(path: Path, number: int, quote: str) -> list[Box]:
+    """Where the quote is, as shares of the page, so that it fits a picture of any size."""
+    with pdfplumber.open(path) as pdf:
+        if not 1 <= number <= len(pdf.pages):
+            raise IndexError(f"{path.name} has no page {number}")
+        page = pdf.pages[number - 1]
+        wide, high = float(page.width), float(page.height)
+        return [
+            (left / wide, top / high, right / wide, bottom / high)
+            for left, top, right, bottom in boxes(page, quote)
+        ]
+
+
 def boxes(page, quote: str) -> list[Box]:
     """Where the quote is on the page, one box for each line of it. Empty if it can't be placed.
 

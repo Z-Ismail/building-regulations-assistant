@@ -1,3 +1,7 @@
+from contextlib import nullcontext
+from pathlib import Path
+
+from regs import picture
 from regs.picture import boxes
 
 
@@ -28,3 +32,12 @@ def test_a_quote_down_one_column_is_found():
 
 def test_a_quote_that_is_not_there_gets_no_box():
     assert boxes(Page(("Ramps", 0, 0)), "handrail") == boxes(Page(("Ramps", 0, 0)), "") == []
+
+
+def test_boxes_are_given_as_shares_of_the_page(monkeypatch):
+    page = Page(("handrail.", 100, 5))
+    page.height = 100
+    pdf = type("Pdf", (), {"pages": [page]})()
+    monkeypatch.setattr(picture.pdfplumber, "open", lambda path: nullcontext(pdf))
+    [box] = picture.places(Path("K.pdf"), 1, "handrail")
+    assert box == (99 / 200, 59 / 100, 121 / 200, 71 / 100)

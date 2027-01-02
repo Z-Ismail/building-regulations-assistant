@@ -26,9 +26,9 @@
 - **Showing the source:** the page of the guide is drawn with the quoted words marked, because a page number alone leaves the reader to find the sentence.
 - **Trying it for free:** the page starts with saved replies unless a model is named, because nobody should spend money by opening it.
 - **Who can open it:** only the computer it runs on, unless it is started with `--public`. That refuses to run with a paid model, because anyone who can ask a question could spend the budget.
-- **The house:** the page opens on a house built to scale, because people know which part they mean but not which of 24 guides covers it.
-- **3D:** the house is cut open and modelled in three.js, so that every room is in view and a part can be seen from its best side. Without 3D, the page still works from a list.
-- **Measurements on the house:** drawn only when the answer states that figure, so the picture can't say something the answer doesn't.
+- **The house:** it is built of every page of the guides, because the hard part is finding one page among 1,625. Lighting the pages that came close, then the ones that were read, shows the search instead of describing it.
+- **3D:** three.js draws every page as one shape repeated 1,625 times, from a single 1.5 MB picture, so that a phone can turn the house. Without 3D, the page still works, with the guide's page shown flat.
+- **Picture of every page:** made when a release is built, like the index, because it changes only when a guide does and the guides stay out of the repository.
 - **Database in the release:** the index is packed into a read-only Postgres that ships beside the app, because it changes only when a guide or the code does. A hosted database would cost about $14 a month, or need a stored password, to hold 38 MB that visitors never change. The price is that updating a guide means making a release.
 - **Same tables, same tests:** the packed database is searched with the 63 open questions before each release, because a new index can be worse without anything failing.
 - **Re-ranker fails or is busy:** the simpler search is used, because it finds 52 of 63 instead of 54, which is far better than an error.

@@ -6,11 +6,11 @@ The rules for building work in England are spread over 24 guides called Approved
 
 **Status:** the search and the written answers both work, and both have been measured. The answers have been measured over nine full runs. The latest changes haven't been measured with the language model yet.
 
-![A 3D house, cut open to show its rooms, foundations and drains, with nine parts labelled.](docs/house.png)
+![A house at night, built out of every page of the official guides, under a box that asks what you want to build.](docs/house.png)
 
-Pick a part of the house, or type a question. The house is a 3D model, built to scale. The view flies to that part and marks the measurement, beside the answer and the page of the guide it came from.
+The house is built of all 1,625 pages of the 24 guides, one rectangle for each. Ask a question and the pages that came close stay lit, then the ones that were read. The page with the answer comes off the house, with the words marked.
 
-![A question about how close a socket can be to a bath. The model shows 3m or more between them, and the page of the guide has the same words marked in yellow.](docs/page.png)
+![A question about how close a socket can be to a bath. The answer, 3m, is beside the page of the guide it came from, with the same words marked in yellow.](docs/page.png)
 
 ## How well it finds the right page
 
@@ -153,6 +153,7 @@ export DATABASE_URL=postgresql://user:password@localhost/regs
 
 regs fetch       # download the 24 guides and check they are the right edition
 regs passages    # cut them into passages
+regs wall        # draw every page small, for the house
 regs load        # put them in Postgres, about four minutes
 regs search "How high should the railing on my balcony be?"
 
@@ -164,7 +165,7 @@ python evals/answers.py --save answers.jsonl    # mark the written answers; paid
 pytest
 ```
 
-`regs serve` is free. It answers the nine questions labelled on the house from saved replies, and shows the pages the search finds for any other. The search, the check and the marked pages are real. To have new answers written, sign in to the Claude API and run `regs serve --model haiku --budget 1`. It stops when it has spent that many dollars.
+`regs serve` is free. It answers the nine questions listed on the page from saved replies, and shows the pages the search finds for any other. The search, the check and the marked pages are real. To have new answers written, sign in to the Claude API and run `regs serve --model haiku --budget 1`. It stops when it has spent that many dollars.
 
 The reasons behind the main choices are in [DECISIONS.md](DECISIONS.md).
 
@@ -173,7 +174,7 @@ The reasons behind the main choices are in [DECISIONS.md](DECISIONS.md).
 The code is under the [MIT licence](LICENSE). These parts keep their own:
 
 - **The search models:** [bge-small-en-v1.5](https://huggingface.co/BAAI/bge-small-en-v1.5) (MIT) and [ms-marco-MiniLM-L6-v2](https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2) (Apache 2.0).
-- **The web page:** three.js (MIT) and the National Park typeface (SIL Open Font License), with their licences beside them.
+- **The web page:** three.js (MIT) and the Inter typeface (SIL Open Font License), with their licences beside them.
 - **The guides,** as below.
 
 The Approved Documents are Crown copyright and used under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). They are downloaded from GOV.UK and are not stored here.

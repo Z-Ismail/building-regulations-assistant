@@ -112,6 +112,7 @@ class State(TypedDict, total=False):
     round: int
     searches: list[str]
     passages: list[Hit]
+    close: set[tuple[str, int]]  # the pages that came close, as (guide, place in its PDF)
     draft: Draft
     problem: str  # why the last draft couldn't be used
     outcome: Literal["answered", "not covered", "withheld"]
@@ -151,7 +152,8 @@ def search(state: State, runtime: Runtime[Tools]) -> State:
             break
         hit = runtime.context.search.whole(hit)
         chosen.setdefault(hit.id, hit)
-    return {"passages": list(chosen.values())}
+    close = state.get("close", set()).union(*(getattr(hits, "close", ()) for hits in found))
+    return {"passages": list(chosen.values()), "close": close}
 
 
 def write(state: State, runtime: Runtime[Tools]) -> State:

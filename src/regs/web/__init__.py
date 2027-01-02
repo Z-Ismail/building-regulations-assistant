@@ -7,19 +7,21 @@ import time
 from collections.abc import Iterator, Sequence
 from functools import lru_cache
 from importlib.resources import files
+from itertools import accumulate
 from pathlib import Path
 from threading import BoundedSemaphore
 
 import anthropic
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.trustedhost import TrustedHostMiddleware
-from fastapi.responses import HTMLResponse, Response, StreamingResponse
+from fastapi.responses import FileResponse, HTMLResponse, Response, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from regs.assistant import Tools, steps
-from regs.picture import draw
+from regs.picture import draw, places
 from regs.sources import documents
+from regs.wall import ACROSS
 from regs.watch import count, step
 from regs.web.saved import Saved
 
@@ -57,6 +59,10 @@ def create(
     def picture(document: str, number: int, quote: str) -> bytes:
         return draw(guides[document].path(pdfs), number, quote)
 
+    @lru_cache(maxsize=256)
+    def marks(document: str, number: int, quote: str) -> list:
+        return places(guides[document].path(pdfs), number, quote)
+
     app.mount("/files", StaticFiles(directory=str(files("regs.web").joinpath("files"))))
 
     @app.get("/", response_class=HTMLResponse)
@@ -73,8 +79,26 @@ def create(
     @app.get("/start")
     def start() -> dict:
         """What the page needs before a question is asked."""
-        names = {code: {"title": d.title, "url": d.url} for code, d in guides.items()}
-        return {"saved": bool(saved), "guides": names}
+        before = accumulate((d.pages for d in guides.values()), initial=0)
+        return {
+            "saved": bool(saved),
+            "across": ACROSS,
+            "guides": {
+                code: {"title": d.title, "url": d.url, "first": first, "pages": d.pages}
+                for (code, d), first in zip(guides.items(), before, strict=False)
+            },
+            "examples": [
+                {"label": label, "question": question} for question, label in Saved().labels.items()
+            ],
+        }
+
+    @app.get("/wall.webp")
+    def wall() -> Response:
+        """Every page of every guide, small, in one picture."""
+        path = pdfs.parent / "wall.webp"
+        if not path.exists():
+            raise HTTPException(404)
+        return FileResponse(path, headers={"Cache-Control": "max-age=86400"})
 
     @app.get("/guide/{document}/{number}")
     def guide(document: str, number: int, quote: str = "") -> Response:
@@ -85,6 +109,16 @@ def create(
         except (IndexError, FileNotFoundError) as error:
             raise HTTPException(404) from error
         return Response(image, media_type="image/png", headers={"Cache-Control": "max-age=3600"})
+
+    @app.get("/marks/{document}/{number}")
+    def marked(document: str, number: int, quote: str = "") -> list:
+        """Where a quote is on its page, one box for each line."""
+        if document not in guides or len(quote) > 2000:
+            raise HTTPException(404)
+        try:
+            return marks(document, number, quote)
+        except (IndexError, FileNotFoundError) as error:
+            raise HTTPException(404) from error
 
     @app.post("/ask")
     def ask(body: Ask) -> StreamingResponse:
@@ -115,6 +149,7 @@ def events(question: str, tools: Tools) -> Iterator[dict]:
     if isinstance(tools.language, Saved) and question not in tools.language.questions:
         hits = tools.search(question, limit=10, day=dt.date.today())
         pages = {(hit.document, hit.page): hit for hit in reversed(hits)}  # keep each page's best
+        yield _searched("search", hits, getattr(hits, "close", ()))
         yield {"step": "found", "pages": [_page(h) for h in hits if h in pages.values()][:5]}
         return
     try:
@@ -122,7 +157,7 @@ def events(question: str, tools: Tools) -> Iterator[dict]:
             if name == "plan":
                 yield {"step": name, "searches": state["searches"]}
             elif name == "search":
-                yield {"step": name, "passages": len(state["passages"])}
+                yield _searched(name, state["passages"], state["close"])
             elif name == "write":
                 yield {"step": name, "round": state["round"]}
             elif state["outcome"] != "answered":
@@ -140,6 +175,17 @@ def events(question: str, tools: Tools) -> Iterator[dict]:
         "missing": state.get("missing", ""),
         "seconds": round(time.perf_counter() - began, 1),
         "dollars": round(tools.language.usage.dollars - before, 5),
+    }
+
+
+def _searched(name: str, hits: Sequence, close) -> dict:
+    """How many passages will be read, the pages they are on, and the pages that came close."""
+    read = {(hit.document, hit.pdf_page) for hit in hits}
+    return {
+        "step": name,
+        "passages": len(hits),
+        "read": sorted(read),
+        "close": sorted(read.union(close)),
     }
 
 

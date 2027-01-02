@@ -4,371 +4,116 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI Building Regulations Assistant</title>
+<link rel="preload" href="/files/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="/files/house.js">
+<link rel="modulepreload" href="/files/three/three.module.min.js">
+<link rel="modulepreload" href="/files/three/three.core.min.js">
 <style>
-@font-face { font-family: "National Park"; src: url("/files/national-park.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
-:root {
-  --ink: #2b1a1c; --soft: #6b5250; --line: #e2cfc6; --sky: #f6bfae; --sheet: #fff; --earth: #4b2a2a;
-  --brick: #b23320; --blue: #1a34c4; --marker: #ffe45c;
-  color-scheme: light;
-}
+@font-face { font-family: Inter; src: url("/files/inter.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 * { box-sizing: border-box; min-width: 0; }
 [hidden] { display: none !important; }
-body { margin: 0; background: var(--sky); color: var(--ink); font: 17px/1.45 "National Park", "Gill Sans", "Trebuchet MS", sans-serif; }
-h1 { margin: 0; font-size: clamp(2.1rem, min(3vw, 5.6svh), 2.7rem); line-height: 1; font-weight: 700; letter-spacing: -.02em; text-wrap: balance; }
+html, body { height: 100%; }
+body { margin: 0; background: #050506; color: #f5f4f2; font: 16px/1.5 Inter, "Helvetica Neue", Arial, sans-serif; overflow: hidden; color-scheme: dark; -webkit-font-smoothing: antialiased; }
+button, input { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; }
+button { cursor: pointer; text-align: left; }
 a { color: inherit; text-underline-offset: 3px; }
-button, textarea { font: inherit; color: inherit; }
-:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
-
-#desk { display: grid; grid-template-columns: minmax(0, 1fr); }
-#house { position: relative; overflow: hidden; background: var(--sky); }
-#house canvas { display: block; cursor: grab; touch-action: pan-y; }
-#house canvas:active { cursor: grabbing; }
-#hint { position: absolute; right: 24px; bottom: 14px; margin: 0; pointer-events: none; }
-.asked #hint { display: none; }
-@media (max-width: 1199px) { #hint { display: none; } }
-#marks { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-#marks text { font-weight: 700; font-size: 21px; fill: var(--blue); stroke: #fff; stroke-width: 6px; paint-order: stroke; stroke-linejoin: round; }
-#marks path { fill: none; stroke: var(--blue); stroke-width: 3px; stroke-linecap: round; }
-#marks .lead { stroke: var(--ink); stroke-width: 2px; }
-#marks circle { fill: var(--ink); }
-#marks .run { stroke-dasharray: 1; animation: draw .7s ease-out; }
-@keyframes draw { from { stroke-dashoffset: 1; } }
-#tags button {
-  position: absolute; left: 0; top: 0; padding: 0; min-height: 44px; border: 0; background: none; cursor: pointer; white-space: nowrap;
+:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+h1, form, #asks { position: relative; }
+canvas { position: fixed; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: none; }
+canvas:active { cursor: grabbing; }
+#shade { position: fixed; inset: 0; pointer-events: none; background: linear-gradient(90deg, #050506 34%, #050506d0 42%, #05050600 47%); opacity: 0; transition: opacity .9s; }
+.deep #shade { opacity: 1; }
+#home { position: fixed; inset: 0 0 auto; padding: 26px 40px 22px; transition: opacity .35s, transform .5s; }
+body:not(.home) #home { opacity: 0; transform: translateY(-16px); pointer-events: none; visibility: hidden; }
+h1 { margin: 0; font-size: 17px; font-weight: 500; color: #a9a8a6; }
+form { display: flex; align-items: center; gap: 24px; margin: 10px 0 12px; }
+input { flex: 1; font-size: clamp(28px, 4.1vw, 60px); letter-spacing: -.045em; font-weight: 500; line-height: 1.1; height: 1.5em; outline: 0; text-overflow: ellipsis; }
+input::placeholder { color: #77767a; opacity: 1; }
+form button { flex: none; background: #fff; color: #000; font-weight: 600; font-size: 17px; height: 52px; padding: 0 28px; border-radius: 26px; }
+#asks { display: flex; flex-wrap: wrap; gap: 0 24px; }
+#asks button { min-height: 40px; color: #c9c8c5; }
+#asks button:hover { color: #fff; text-decoration: underline; text-underline-offset: 5px; }
+#run { position: fixed; left: 40px; top: 0; bottom: 0; width: min(560px, 40vw); padding: 26px 0 30px; display: flex; flex-direction: column; pointer-events: none; }
+.home #run { display: none; }
+#run > * { pointer-events: auto; }
+#back { align-self: flex-start; min-height: 44px; color: #c9c8c5; font-weight: 500; }
+#back:hover { color: #fff; }
+#q { margin: auto 0 14px; color: #a9a8a6; font-size: 18px; max-width: 30em; }
+#q:focus { outline: 0; }
+#count { margin: 0; font-size: clamp(44px, 5.4vw, 84px); line-height: 1; letter-spacing: -.055em; font-weight: 500; font-variant-numeric: tabular-nums; }
+#count small { display: block; font-size: 22px; letter-spacing: -.02em; line-height: 1.35; color: #c9c8c5; font-weight: 400; margin-top: 12px; }
+body:not(.deep) #q, body:not(.deep) #count { text-shadow: 0 0 30px #000, 0 0 12px #000; }
+#points { list-style: none; margin: 0; padding: 0; }
+#points li + li { margin-top: 16px; }
+#points button { display: block; color: #8f8e8c; font-size: 19px; line-height: 1.4; transition: color .2s; }
+#points button:hover { color: #fff; }
+#points:not(.pages) li:first-child button, #points .main { font-size: clamp(28px, 2.9vw, 42px); line-height: 1.12; letter-spacing: -.035em; font-weight: 500; }
+#points [aria-pressed=true] { color: #fff; }
+#points button small { display: block; font-size: 16px; letter-spacing: 0; line-height: 1.5; font-weight: 400; color: #a9a8a6; }
+#points .aside { color: #c9c8c5; font-size: 19px; line-height: 1.4; }
+#points.pages li + li { margin-top: 12px; }
+#cite { margin: 22px 0 auto; color: #c9c8c5; }
+#log span { min-height: 44px; display: flex; align-items: center; }
+#log { display: flex; flex-wrap: wrap; gap: 0 26px; margin: 20px 0 0; color: #8f8e8c; font-size: 14px; }
+#log button { min-height: 44px; display: flex; flex-direction: column; justify-content: center; line-height: 1.3; }
+#log b { color: #fff; font-weight: 500; font-size: 17px; font-variant-numeric: tabular-nums; }
+#log button:hover { color: #fff; }
+#log [aria-current] b { text-decoration: underline; text-underline-offset: 5px; }
+#tip { position: fixed; pointer-events: none; background: #fff; color: #000; padding: 5px 10px; font-size: 14px; max-width: 300px; line-height: 1.35; }
+#picture { position: fixed; right: 40px; top: 0; bottom: 0; margin: auto; max-width: 50vw; max-height: 94vh; background: #fff; }
+.flat canvas, .flat #shade { display: none; }
+#foot { position: fixed; right: 0; bottom: 0; margin: 0; padding: 8px 20px 10px; max-width: 350px; text-align: right; font-size: 13px; color: #b5b4b1; text-shadow: 0 0 6px #000, 0 0 3px #000; }
+.deep #foot { display: none; }
+#foot a { pointer-events: auto; }
+.in { animation: in .5s both; }
+@keyframes in { from { opacity: 0; transform: translateY(10px); } }
+@media (max-width: 800px) {
+  #home { padding: 18px 18px 14px; }
+  form { gap: 10px; margin: 6px 0; }
+  input { font-size: 25px; }
+  form button { height: 46px; padding: 0 20px; }
+  #asks { gap: 0 18px; }
+  #asks button { min-height: 36px; }
+  #run { left: 0; right: 0; top: 48svh; width: auto; padding: 16px 18px; background: rgba(5, 5, 6, .985); overflow: auto; }
+  #back { position: fixed; top: 10px; left: 12px; background: #050506; padding: 0 16px; border-radius: 22px; }
+  #q { margin: 0 0 10px; font-size: 16px; }
+  #cite { margin: 16px 0; }
+  #shade { display: none; }
+  #log { gap: 0 18px; margin: auto 0 0; }
+  body:not(.home) #foot { display: none; }
+  #foot { left: 0; max-width: none; text-align: left; padding: 8px 18px 12px; font-size: 12px; }
+  #picture { position: static; order: 9; max-width: 100%; margin: 16px 0; }
+  .flat #run { top: 0; background: #050506; padding-top: 60px; }
 }
-#tags span { display: block; padding: 5px 11px 6px; background: var(--sheet); border: 2px solid var(--ink); font-weight: 600; font-size: 1rem; line-height: 1.2; }
-#tags button:hover span, #tags button:focus-visible span { background: var(--ink); color: #fff; }
-.list { display: flex; flex-wrap: wrap; gap: 8px; }
-.list button { position: static !important; transform: none !important; }
-.list span { padding: 10px 13px 11px !important; }
-#back { display: block; min-height: 44px; margin: -12px 0 2px; padding: 0; border: 0; background: none; color: var(--brick); font-weight: 600; cursor: pointer; }
-#back::before { content: "←"; margin-right: 8px; }
-#back:hover { text-decoration: underline; text-underline-offset: 3px; }
-#panel { padding: 28px 28px 32px; }
-#panel header p { margin: 12px 0 0; max-width: 46ch; font-size: 1.1rem; }
-form { display: flex; margin-top: 20px; border: 2.5px solid var(--ink); background: var(--sheet); }
-form:focus-within { outline: 3px solid var(--blue); outline-offset: 2px; }
-textarea { flex: 1; min-height: 56px; max-height: 190px; padding: 14px 16px; resize: none; background: none; border: 0; outline: 0; field-sizing: content; }
-textarea:focus-visible { outline: 0; }
-textarea::placeholder { color: var(--soft); opacity: 1; }
-form button { padding: 0 24px; border: 0; background: var(--brick); color: #fff; font-weight: 700; cursor: pointer; }
-form button:hover { background: var(--ink); }
-form button:disabled { background: var(--soft); cursor: default; }
-#lead { margin: 12px 0 0; max-width: 23rem; }
-
-#result { margin-top: 24px; }
-#note { margin: 0 0 18px; }
-#note strong { display: block; font-size: 1.35rem; line-height: 1.2; margin-bottom: 4px; }
-#points { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
-#points li { border-bottom: 1px solid var(--line); }
-#points button { display: block; width: 100%; padding: 14px 0 15px; border: 0; background: none; text-align: left; cursor: pointer; font-size: 1.12rem; line-height: 1.35; }
-#points button[aria-pressed="true"] { font-weight: 600; font-size: 1.3rem; line-height: 1.28; }
-#points button:hover .where { text-decoration: underline; }
-#points .where { display: block; margin-top: 6px; font-size: 1rem; font-weight: 400; color: var(--brick); }
-#points q { display: none; margin-top: 10px; font-size: 1rem; font-weight: 400; line-height: 1.65; quotes: none; }
-#points q span { background: var(--marker); padding: 2px 0; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
-#points button[aria-pressed="true"] q { display: block; }
-#steps { list-style: none; margin: 18px 0 0; padding: 0; color: var(--soft); font-size: .95rem; }
-#steps li { padding: 3px 0 3px 26px; position: relative; overflow-wrap: anywhere; }
-#steps li::before { content: "✓"; position: absolute; left: 2px; color: var(--ink); font-weight: 700; }
-#steps li.now { color: var(--ink); }
-#steps li.now::before {
-  content: ""; top: 8px; width: 13px; height: 13px; border-radius: 50%;
-  border: 2px solid var(--line); border-top-color: var(--brick); animation: turn .8s linear infinite;
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
 }
-#steps li.stop::before { content: "✕"; color: var(--brick); }
-@keyframes turn { to { transform: rotate(1turn); } }
-
-figure { margin: 0; background: #d9cdc7; padding: 24px; }
-#frame { background: var(--sheet); aspect-ratio: 595 / 842; box-shadow: 0 2px 0 #0002, 0 10px 30px #2b1a1c33; }
-#frame img { display: block; width: 100%; height: 100%; object-fit: contain; }
-#frame img.old { opacity: .35; }
-figcaption { margin-top: 12px; font-size: .95rem; }
-footer { padding: 18px 28px 22px; background: var(--earth); color: #fbe9de; font-size: .95rem; }
-footer p { margin: 0; max-width: 110ch; }
-
-/* Before a question: the whole house, with the question box in its sky. */
-.whole #house { height: calc(100svh - 86px); min-height: 600px; grid-area: 1 / 1; }
-.whole #panel { grid-area: 1 / 1; align-self: start; z-index: 1; width: min(470px, 36vw); padding: 32px 0 0 40px; }
-.whole #back { display: none; }
-
-/* With a question: the answer, the part of the house, and the page of the guide. */
-.asked #tags, .flat #house { display: none !important; }
-.whole.flat #tags { grid-row: 2; padding: 28px 40px 60px; max-width: 900px; }
-.asked #panel { background: var(--sheet); }
-.asked h1 { font-size: 1.5rem; }
-.asked header p { display: none; }
-@media (min-width: 900px) {
-  #desk.asked { grid-template-columns: minmax(330px, 5fr) minmax(0, 7fr); grid-template-rows: 340px auto; }
-  .asked #panel { grid-row: 1 / 3; }
-}
-@media (min-width: 1240px) {
-  #desk.asked { grid-template-columns: minmax(350px, 400px) minmax(0, 1fr) minmax(0, 560px); grid-template-rows: auto; min-height: calc(100svh - 62px); }
-  .asked #panel { grid-row: 1; }
-  .asked #house { position: sticky; top: 0; height: 100svh; max-height: 900px; }
-  #desk.asked.flat { grid-template-columns: minmax(350px, 480px) minmax(0, 1fr); }
-  .flat figure { max-width: 700px; }
-  .asked:not(:has(#guide:not([hidden]))) #house { grid-column: 2 / 4; }
-}
-@media (max-width: 899px) {
-  .asked #house { grid-row: 1; height: 62vw; }
-  .asked #panel { padding: 20px 18px 24px; }
-  figure { padding: 16px; }
-  footer { padding: 16px 18px 22px; }
-}
-/* A phone has no room for labels on the drawing, so they become a list below it. */
-@media (max-width: 1199px) {
-  .whole #panel { width: auto; padding: 26px 18px 0; }
-  .whole #house { grid-area: 2 / 1; height: min(96vw, 640px); min-height: 0; }
-  .whole #house { overflow: visible; margin-bottom: 0; }
-  .whole { background: var(--earth); }
-  .whole #panel { background: var(--sky); }
-  #tags { grid-row: 3; padding: 4px 18px 22px; background: var(--earth); }
-}
-@media (prefers-reduced-motion: reduce) { #marks .run { animation: none; } #steps li.now::before { animation-duration: 4s; } }
 </style>
 </head>
-<body>
-<main id="desk" class="whole">
-  <section id="panel">
-    <button id="back" type="button">Back to the whole house</button>
-    <header>
-      <h1>AI Building Regulations Assistant</h1>
-      <p>Ask what the rules in England say. You get the answer, and the page of the official guide it came from.</p>
-    </header>
-    <form id="form">
-      <textarea id="question" rows="1" maxlength="400" required aria-label="Your question" placeholder="Ask a question, or pick a part"></textarea>
-      <button id="go">Ask</button>
-    </form>
-    <p id="lead" hidden>The labelled parts have saved answers. Ask anything else and you'll get the pages to read.</p>
-    <div id="result" hidden>
-      <div aria-live="polite">
-        <div id="note" hidden><strong></strong><span></span></div>
-        <ol id="points" hidden></ol>
-      </div>
-      <ol id="steps"></ol>
-    </div>
-  </section>
-  <section id="house" aria-label="A 3D house, cut open to show its parts and built to scale">
-    <svg id="marks" aria-hidden="true"></svg>
-    <p id="hint" aria-hidden="true">Drag to turn the house</p>
-  </section>
-  <div id="tags" role="group" aria-label="Questions about parts of the house"></div>
-  <figure id="guide" hidden>
-    <div id="frame"><img alt=""></div>
-    <figcaption></figcaption>
-  </figure>
-</main>
-<footer><p>This isn't legal or building advice. Check the guide, and ask your building control body. The house is an example, not a design to build from. The guides are Crown copyright, used under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>.</p></footer>
-
-<script type="module">
-import { House, PARTS, PLACE } from "/files/house.js";
-
-const $ = (id) => document.getElementById(id);
-const image = $("frame").firstElementChild;
-let guides = {};
-let saved = false;
-let house = null;
-
-// Labels on the drawing where there is room for them, or else a list below it.
-const small = matchMedia("(max-width: 1199px)");
-const arrange = () => $("tags").classList.toggle("list", small.matches || !house);
-small.addEventListener("change", arrange);
-
-// The guides' text comes out of the PDF without raised figures.
-const tidy = (text) => text.replaceAll(" | ", " ").replace(/m([23])\b/g, (_, n) => (n === "2" ? "m²" : "m³")).replace(/ ([.,;])/g, "$1");
-
-function make(tag, text, parent, className) {
-  const made = document.createElement(tag);
-  if (text) made.textContent = text;
-  if (className) made.className = className;
-  parent?.append(made);
-  return made;
-}
-
-const example = (question) => Object.keys(PARTS).find((name) => PARTS[name].ask === question);
-
-async function begin() {
-  for (const [name, { label, ask: question }] of Object.entries(PARTS)) {
-    if (!question) continue;
-    const button = make("button", "", $("tags"));
-    make("span", label, button);
-    button.type = "button";
-    button.title = question;
-    button.dataset.part = name;
-    button.addEventListener("click", () => {
-      $("question").value = question;
-      ask(question);
-    });
-  }
-  try {
-    house = new House($("house"), $("marks"), $("tags"));
-  } catch {
-    $("desk").classList.add("flat");  // no 3D here, so the page works from its list of questions
-  }
-  arrange();
-  ({ guides, saved } = await (await fetch("/start")).json());
-  $("lead").hidden = !saved;
-}
-
-$("back").addEventListener("click", () => {
-  if ($("go").disabled) return;
-  $("desk").classList.replace("asked", "whole");
-  $("result").hidden = $("guide").hidden = true;
-  $("lead").hidden = !saved;
-  $("question").value = "";
-  house?.go(null);
-  scrollTo(0, 0);
-  $("question").focus({ preventScroll: true });
-});
-
-// The step that is running stays at the end of the list until its result replaces it.
-function now(text) { make("li", text, $("steps"), "now"); }
-function finished(text, className = "") {
-  const item = $("steps").querySelector(".now") ?? make("li", "", $("steps"));
-  item.textContent = text;
-  item.className = className;
-}
-
-async function ask(question) {
-  $("go").disabled = true;
-  $("back").disabled = true;
-  $("lead").hidden = true;
-  $("result").hidden = false;
-  $("desk").classList.replace("whole", "asked");
-  house?.go(example(question) ?? null);
-  scrollTo(0, 0);
-  $("steps").replaceChildren();
-  $("points").replaceChildren();
-  for (const id of ["points", "note", "guide"]) $(id).hidden = true;
-  image.removeAttribute("src");
-  now(saved && !example(question) ? "Searching the guides" : "Choosing what to search for");
-  try {
-    const reply = await fetch("/ask", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ question }),
-    });
-    if (!reply.ok) throw new Error();
-    const reader = reply.body.pipeThrough(new TextDecoderStream()).getReader();
-    let rest = "";
-    for (;;) {
-      const { value, done } = await reader.read();
-      if (done) break;
-      const lines = (rest + value).split("\n");
-      rest = lines.pop();
-      for (const line of lines) show(JSON.parse(line));
-    }
-    if ($("steps").querySelector(".now")) throw new Error();
-  } catch {
-    finished("Stopped", "stop");
-    note("Something went wrong", "Wait a moment, then ask again. If it keeps happening, the page may not be running.");
-  }
-  $("go").disabled = false;
-  $("back").disabled = false;
-}
-
-const SHOW = {
-  plan({ searches }) {
-    finished(searches.length ? `Searched for “${searches.join("”, “")}”` : "Searched for your question");
-    now("Reading the best matches");
-  },
-  search({ passages }) {
-    finished(`Found ${passages} passages`);
-    now("Reading them and drafting an answer");
-  },
-  write({ round }) {
-    finished(round > 1 ? "Read them and drafted again" : "Read them and drafted a reply");
-    now("Checking it against the pages");
-  },
-  check({ outcome }) {
-    if (outcome === "answered") return finished("Every quote and figure is in the pages it cites");
-    finished(outcome === "withheld" ? "The check failed" : "The passages don't answer it", "stop");
-    now("Trying once more");
-  },
-  done(result) {
-    const waiting = $("steps").querySelector(".now");
-    waiting?.remove();
-    const cost = saved ? "saved answer, no cost" : `$${result.dollars.toFixed(4)}`;
-    finished(`${result.seconds} seconds, ${cost}`);
-    if (result.outcome !== "answered") {
-      return note("I can't answer that from the Approved Documents.",
-        "They may not cover it. Your local council's building control or planning team can tell you more.");
-    }
-    if (result.missing) note("Part of this isn't answered", result.missing);
-    list(result.points);
-    house?.measure(result.points.map((point) => point.text).join(" "));
-  },
-  found({ pages }) {
-    finished(`Found ${pages.length} pages`);
-    note("There's no saved answer to that", "These are the pages the search found, best first.");
-    list(pages);
-  },
-  error({ why }) {
-    finished("Stopped", "stop");
-    note("I couldn't finish", why);
-  },
-};
-const show = (event) => SHOW[event.step](event);
-
-function note(title, text) {
-  const [strong, span] = $("note").children;
-  strong.textContent = title;
-  span.textContent = text;
-  $("note").hidden = false;
-}
-
-function list(points) {
-  for (const point of points) {
-    const button = make("button", "", make("li", "", $("points")));
-    const title = guides[point.document].title;
-    button.type = "button";
-    make("span", point.text ? tidy(point.text) : (point.heading.split(" > ").pop() || title), button);
-    make("span", `Approved Document ${point.document}, page ${point.page}`, button, "where");
-    if (point.quote) make("span", tidy(point.quote), make("q", "", button));
-    button.addEventListener("click", () => {
-      open(point, button);
-      if (matchMedia("(max-width: 1239px)").matches) $("guide").scrollIntoView({ block: "start" });
-    });
-  }
-  $("points").hidden = false;
-  open(points[0], $("points").querySelector("button"));
-}
-
-function open(point, button) {
-  for (const other of $("points").querySelectorAll("button")) {
-    other.setAttribute("aria-pressed", other === button);
-  }
-  const asked = example($("question").value.trim());
-  const place = PLACE[point.document] ?? null;
-  if (!asked && house && house.part !== place) house.go(place);
-  const { title, url } = guides[point.document];
-  const query = new URLSearchParams({ quote: point.quote ?? "" });
-  image.className = "old";
-  image.onload = () => { image.className = ""; };
-  image.src = `/guide/${point.document}/${point.pdf_page}?${query}`;
-  image.alt = `Page ${point.page} of Approved Document ${point.document}`;
-  const caption = $("guide").querySelector("figcaption");
-  caption.textContent = `Page ${point.page} of Approved Document ${point.document}: ${title}. `;
-  const link = make("a", "Open the guide on GOV.UK", caption);
-  link.href = `${url}#page=${point.pdf_page}`;
-  link.target = "_blank";
-  link.rel = "noopener";
-  $("guide").hidden = false;
-}
-
-$("form").addEventListener("submit", (event) => {
-  event.preventDefault();
-  const question = $("question").value.trim();
-  if (question && !$("go").disabled) ask(question);
-});
-$("question").addEventListener("keydown", (event) => {
-  if (event.key === "Enter" && !event.shiftKey && !event.isComposing) {
-    event.preventDefault();
-    $("form").requestSubmit();
-  }
-});
-begin();
-</script>
+<body class="home">
+<canvas id="house" role="img" aria-label="A house built of every page of the official guides. Drag to turn it."></canvas>
+<div id="shade"></div>
+<section id="home">
+  <h1>AI Building Regulations Assistant</h1>
+  <form id="form">
+    <input id="question" maxlength="400" placeholder="What do you want to build?" aria-label="Your question" autocomplete="off">
+    <button>Ask</button>
+  </form>
+  <div id="asks" role="group" aria-label="Questions with saved answers"></div>
+</section>
+<section id="run">
+  <button id="back" type="button">← Ask something else</button>
+  <p id="q" tabindex="-1"></p>
+  <div aria-live="polite">
+    <p id="count"></p>
+    <ul id="points"></ul>
+  </div>
+  <p id="cite"></p>
+  <div id="log" role="group" aria-label="How it got there"></div>
+  <img id="picture" alt="" hidden>
+</section>
+<p id="foot">All the guides to England’s building rules. This isn’t legal or building advice. Crown copyright, used under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>.</p>
+<div id="tip" hidden></div>
+<script type="module" src="/files/page.js"></script>
 </body>
 </html>

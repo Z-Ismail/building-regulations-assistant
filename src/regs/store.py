@@ -65,9 +65,13 @@ class Hit(Passage):
 
 
 class Hits(list):
-    """The passages found, best first. `full` is False if the re-ranker had to be left out."""
+    """The passages found, best first. `full` is False if the re-ranker had to be left out.
+
+    `close` holds the pages of every passage that was considered, as (guide, place in its PDF).
+    """
 
     full = True
+    close: frozenset[tuple[str, int]] = frozenset()
 
 
 def address() -> str:
@@ -157,13 +161,13 @@ class Search:
             return self._hits(dict(list(scores.items())[:limit]))
         hits = self._hits(dict(list(scores.items())[:CANDIDATES]))
         marks = self._marks(question, hits)
-        if marks is None:
-            found = Hits(hits[:limit])
-            found.full = False
-            return found
-        for hit, mark in zip(hits, marks, strict=True):
-            hit.score = float(mark)
-        return Hits(sorted(hits, key=lambda h: -h.score)[:limit])
+        if marks is not None:
+            for hit, mark in zip(hits, marks, strict=True):
+                hit.score = float(mark)
+        found = Hits(sorted(hits, key=lambda h: -h.score)[:limit])
+        found.full = marks is not None
+        found.close = frozenset((h.document, h.pdf_page) for h in hits)
+        return found
 
     def ready(self) -> bool:
         try:

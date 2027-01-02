@@ -2,6 +2,7 @@
 # copyright, used under the Open Government Licence v3.0.
 
 [[reply]]
+label = "Balcony railing"
 question = "How high should the railing on my balcony be?"
 searches = ["guarding height external balcony dwelling"]
 
@@ -11,6 +12,7 @@ text = "The railing on an external balcony of a home, including a Juliette balco
 quote = "External balconies, including Juliette | 1100mm"
 
 [[reply]]
+label = "Escape window"
 question = "How big does a bedroom window have to be to climb out of in a fire?"
 searches = ["escape window minimum opening dimensions bedroom", "emergency egress window size habitable room fire"]
 
@@ -30,6 +32,7 @@ text = "The bottom of the opening must be no more than 1100mm above the floor."
 quote = "The bottom of the openable area is a maximum of 1100mm above the floor."
 
 [[reply]]
+label = "Upstairs window in summer"
 question = "A big upstairs window in my new house has to open wide to let heat out in summer. How high should the guarding be, and is that the same as the ordinary rule for windows?"
 searches = ["overheating openings guarding heights change in floor level", "guarding design height glazing at opening windows"]
 
@@ -49,6 +52,7 @@ text = "Where both rules apply, follow the higher one."
 quote = "Where applicable, the higher standard applies."
 
 [[reply]]
+label = "Socket near a bath"
 question = "How close to the bath can I put a normal socket?"
 searches = ["socket-outlets location relative to bath or shower dwelling"]
 
@@ -58,11 +62,13 @@ text = "A normal socket should be at least 3m from a bath or shower tray."
 quote = "Socket-outlets should not be located within 3m of a bath tub or shower tray"
 
 [[reply]]
+label = "Garden fence"
 question = "How high can I build my garden fence without permission?"
 searches = ["garden fence height boundary dwelling"]
 missing = "the passages don't give a height limit for garden fences, which is a planning matter"
 
 [[reply]]
+label = "Steep stairs"
 question = "How steep can the stairs in my house be?"
 searches = ["maximum pitch private stair", "rise and going private stair"]
 
@@ -77,6 +83,7 @@ text = "Each step should rise 150mm to 220mm, and be 220mm to 300mm from front t
 quote = "Private stair1,2 | 150 | 220 | 220 | 300"
 
 [[reply]]
+label = "Bathroom fan"
 question = "How strong should the extractor fan in my bathroom be?"
 searches = ["minimum extract ventilation rates bathroom intermittent"]
 
@@ -86,6 +93,7 @@ text = "A bathroom fan that comes on when it's needed should move at least 15 li
 quote = "Bathroom | 15"
 
 [[reply]]
+label = "Foundations on clay"
 question = "How deep should the foundations be on clay soil?"
 searches = ["strip foundations minimum depth clay soils shrinkage"]
 
@@ -100,6 +108,7 @@ text = "They may need to go deeper than that, for example where there are trees 
 quote = "these depths may need to be increased in order to transfer the loading onto satisfactory ground, or where there are trees nearby."
 
 [[reply]]
+label = "Soakaway"
 question = "How far from the house should a soakaway be?"
 searches = ["soakaway distance from building infiltration drainage"]
 

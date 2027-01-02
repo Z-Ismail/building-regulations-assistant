@@ -2,7 +2,7 @@ from regs.extract import Line, Page
 from regs.passages import MAX_WORDS, build
 from regs.sources import Document, documents
 
-DOC = Document("X", "Test", "2020", 1, "", "")
+DOC = Document("X", "Test", "2020", 1, 1, "", "")
 FILLER = "and enough other words to be worth keeping as a passage of its own here"
 
 

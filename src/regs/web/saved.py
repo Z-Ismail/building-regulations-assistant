@@ -24,6 +24,7 @@ class Saved:
     def __init__(self):
         text = files("regs.web").joinpath("saved.toml").read_text(encoding="utf-8")
         self.replies = {entry["question"]: entry for entry in tomllib.loads(text)["reply"]}
+        self.labels = {question: reply["label"] for question, reply in self.replies.items()}
         self.questions, self.usage = list(self.replies), Usage()
 
     def ask(self, instructions: str, message: str, shape: type[BaseModel]) -> BaseModel:

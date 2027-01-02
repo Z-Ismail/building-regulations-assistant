@@ -7,6 +7,7 @@ code = "A"
 title = "Structure"
 edition = "2004 edition with 2004, 2010 and 2013 amendments"
 columns = 2
+pages = 54
 url = "https://assets.publishing.service.gov.uk/media/5a80437640f0b623026927b2/BR_PDF_AD_A_2013.pdf"
 sha256 = "96a5a374adbb1832b8c84338ac923976490806646c05e078d9c946d4c9921040"
 
@@ -15,6 +16,7 @@ code = "B1"
 title = "Fire safety, volume 1: dwellings"
 edition = "2019 edition with amendments to 2026"
 columns = 1
+pages = 200
 url = "https://assets.publishing.service.gov.uk/media/6aa3bb335f6e942efe37f150/AD_B1_2026.pdf"
 sha256 = "fabdc362fd7ceadb3adddb300e766aec5eec9eede412debd281d4f4df0514a69"
 
@@ -23,6 +25,7 @@ code = "B2"
 title = "Fire safety, volume 2: buildings other than dwellings"
 edition = "2019 edition with amendments to 2026"
 columns = 1
+pages = 224
 url = "https://assets.publishing.service.gov.uk/media/6aa3bb7492e72b8ac437f145/AD_B2_2026.pdf"
 sha256 = "106cfbd5d5cafdae8f38f12b93fc6f43ff08ef74533d9159f4981375b55ef927"
 
@@ -31,6 +34,7 @@ code = "C"
 title = "Site preparation and resistance to contaminants and moisture"
 edition = "2004 edition with 2010 and 2013 amendments"
 columns = 2
+pages = 52
 url = "https://assets.publishing.service.gov.uk/media/5a8192a0e5274a2e8ab54b5f/BR_PDF_AD_C_2013.pdf"
 sha256 = "70e17ada2c78c14db814886572702a39ba037c3f40b80def5bf16d85bf1e3ac0"
 
@@ -39,6 +43,7 @@ code = "D"
 title = "Toxic substances"
 edition = "1992 edition with 2002, 2010 and 2013 amendments"
 columns = 2
+pages = 10
 url = "https://assets.publishing.service.gov.uk/media/5a80eaa440f0b623026963ae/ADD_LOCKED.pdf"
 sha256 = "ccf8b30ec3897c4dc9d598aa0d400d4b9beb18230da3aed05906bf77339659e0"
 
@@ -47,6 +52,7 @@ code = "E"
 title = "Resistance to the passage of sound"
 edition = "2003 edition with amendments to 2015"
 columns = 2
+pages = 86
 url = "https://assets.publishing.service.gov.uk/media/5a809c4fe5274a2e87dbacb9/ADE_LOCKED.pdf"
 sha256 = "e6a8feb6d62ee922f4fcd014577b8df71b0485aa5c5f90b2c5c8a847134d7bfe"
 
@@ -55,6 +61,7 @@ code = "F1"
 title = "Ventilation, volume 1: dwellings"
 edition = "2021 edition"
 columns = 1
+pages = 62
 url = "https://assets.publishing.service.gov.uk/media/61deba42d3bf7f054fcc243d/ADF1.pdf"
 sha256 = "5d3ebc08f54eab7537076dcce179a298dc6c4cd13c2eee78ca4ca388b9678605"
 
@@ -63,6 +70,7 @@ code = "F2"
 title = "Ventilation, volume 2: buildings other than dwellings"
 edition = "2021 edition"
 columns = 1
+pages = 48
 url = "https://assets.publishing.service.gov.uk/media/62a761edd3bf7f03667c667e/ADF2_revised.pdf"
 sha256 = "e039b3b06d0123e671dc439a9ce9358412c95316cf8c41e5a5c10cac4dd3982a"
 
@@ -71,6 +79,7 @@ code = "G"
 title = "Sanitation, hot water safety and water efficiency"
 edition = "2015 edition with 2016 and 2024 amendments"
 columns = 2
+pages = 56
 url = "https://assets.publishing.service.gov.uk/media/66f6c6ce3b919067bb4828cc/ADG_with_2024_amendments.pdf"
 sha256 = "cc02cbfc66cc610098c3c878d23ecfe1b13d63a33303d1bde85a39abdba322fa"
 
@@ -79,6 +88,7 @@ code = "H"
 title = "Drainage and waste disposal"
 edition = "2015 edition"
 columns = 2
+pages = 64
 url = "https://assets.publishing.service.gov.uk/media/5a80cf9ded915d74e33fc8ae/BR_PDF_AD_H_2015.pdf"
 sha256 = "46d6a268d746983a208b2dc6ea44f8141b2fd6b77af339029844583bf96a8824"
 
@@ -87,6 +97,7 @@ code = "J"
 title = "Combustion appliances and fuel storage systems"
 edition = "2010 edition with 2010, 2013 and 2022 amendments"
 columns = 2
+pages = 89
 url = "https://assets.publishing.service.gov.uk/media/6336e58be90e0772dc9651a2/ADJ_2022.pdf"
 sha256 = "ac8f5915d3fe388a1512bb3119f64ab209a012e12800554dd3b81723871897c0"
 
@@ -95,6 +106,7 @@ code = "K"
 title = "Protection from falling, collision and impact"
 edition = "2013 edition"
 columns = 1
+pages = 68
 url = "https://assets.publishing.service.gov.uk/media/60d5bdcde90e07716f516cfd/Approved_Document_K.pdf"
 sha256 = "134e7b07b0730474efd6b5b65ce0bc7a9cf5db05bfa8491588b7884d42c10e51"
 
@@ -103,6 +115,7 @@ code = "L1"
 title = "Conservation of fuel and power, volume 1: dwellings"
 edition = "2021 edition with 2023 amendments"
 columns = 1
+pages = 104
 url = "https://assets.publishing.service.gov.uk/media/662a2e3e55e1582b6ca7e592/Approved_Document_L__Conservation_of_fuel_and_power__Volume_1_Dwellings__2021_edition_incorporating_2023_amendments.pdf"
 sha256 = "1ab93e597d9ba43531f26b3a94323383f011548ac536d6a036e20d107ecceaa3"
 
@@ -111,6 +124,7 @@ code = "L2"
 title = "Conservation of fuel and power, volume 2: buildings other than dwellings"
 edition = "2021 edition with 2023 amendments"
 columns = 1
+pages = 116
 url = "https://assets.publishing.service.gov.uk/media/63d8edbde90e0773d8af2c98/Approved_Document_L__Conservation_of_fuel_and_power__Volume_2_Buildings_other_than_dwellings__2021_edition_incorporating_2023_amendments.pdf"
 sha256 = "951ba0b9874c74c8d6e27c1f78cb80d4c60c78fdc95a09a81286f743ea86227e"
 
@@ -119,6 +133,7 @@ code = "M1"
 title = "Access to and use of buildings, volume 1: dwellings"
 edition = "2015 edition with 2016 amendments"
 columns = 1
+pages = 69
 url = "https://assets.publishing.service.gov.uk/media/5a7f8a82ed915d74e622b17b/BR_PDF_AD_M1_2015_with_2016_amendments_V3.pdf"
 sha256 = "fb66dd25e48500ad86e0ab034c94a5a1efdb2219c9eab98d9d4468a931133fd2"
 
@@ -127,6 +142,7 @@ code = "M2"
 title = "Access to and use of buildings, volume 2: buildings other than dwellings"
 edition = "2015 edition with 2020 and 2024 amendments"
 columns = 2
+pages = 74
 url = "https://assets.publishing.service.gov.uk/media/66f6c5eec71e42688b65ee11/ADM__V2_with_2024_amendments.pdf"
 sha256 = "0e5d4dee25b341f4e80a99a40a6b36bb1a0251926867aa17e9f71e5b12a1046c"
 
@@ -135,6 +151,7 @@ code = "O"
 title = "Overheating"
 edition = "2021 edition"
 columns = 1
+pages = 44
 url = "https://assets.publishing.service.gov.uk/media/6218c5aad3bf7f4f0b29b624/ADO.pdf"
 sha256 = "36abadd39347d5d8a1c5fe0c021758efd8ecc09dc8f129393e47bcfa5edefab6"
 
@@ -143,6 +160,7 @@ code = "P"
 title = "Electrical safety, dwellings"
 edition = "2013 edition"
 columns = 1
+pages = 22
 url = "https://assets.publishing.service.gov.uk/media/5a802da7ed915d74e622ceed/BR_PDF_AD_P_2013.pdf"
 sha256 = "c7128889ff469b0cdaa746988b96033ab5757bc624f1d3774b826dffb355c6de"
 
@@ -151,6 +169,7 @@ code = "Q"
 title = "Security, dwellings"
 edition = "2015 edition"
 columns = 1
+pages = 20
 url = "https://assets.publishing.service.gov.uk/media/5a8016a8ed915d74e622c659/BR_PDF_AD_Q_2015.pdf"
 sha256 = "481635d8004b08191390cc3b7c70168c614fa298de73624f6ad82f1d6d13baf5"
 
@@ -159,6 +178,7 @@ code = "R1"
 title = "Electronic communications, volume 1: new dwellings"
 edition = "2022 edition"
 columns = 1
+pages = 36
 url = "https://assets.publishing.service.gov.uk/media/637f356ee90e072342b82d4e/ADR1.pdf"
 sha256 = "570cd3ef44536aece26a22bbdd4163d9b44cb36882778d450fe28d8d72eee064"
 
@@ -167,6 +187,7 @@ code = "R2"
 title = "Electronic communications, volume 2: other buildings"
 edition = "2022 edition"
 columns = 1
+pages = 20
 url = "https://assets.publishing.service.gov.uk/media/637f357ad3bf7f154043fe68/ADR2.pdf"
 sha256 = "5fc888fec90229ebd5011e086ae1c6f4d38065480a7484e21893fbe00b520bbe"
 
@@ -175,6 +196,7 @@ code = "S"
 title = "Charging electric vehicles"
 edition = "2021 edition"
 columns = 1
+pages = 47
 url = "https://assets.publishing.service.gov.uk/media/6218c5d38fa8f54911e22263/AD_S.pdf"
 sha256 = "71f7892684c1bb1ec30aea4d5c546afc85f0e3783c4a2cb940303feb2a2eb0b5"
 
@@ -183,6 +205,7 @@ code = "T"
 title = "Toilet accommodation"
 edition = "2024 edition"
 columns = 1
+pages = 36
 url = "https://assets.publishing.service.gov.uk/media/6901feb971b575684c3cf7c4/ADT_2024_rev16Jun25.pdf"
 sha256 = "c8303bc7441dbbee1800077890cd28b6911395d6b2dbd8877036e069bf3de168"
 
@@ -191,5 +214,6 @@ code = "7"
 title = "Materials and workmanship"
 edition = "2013 edition with 2018 amendments"
 columns = 1
+pages = 24
 url = "https://assets.publishing.service.gov.uk/media/5cf8d74fe5274a5f115e8778/AD_Regulation_7.pdf"
 sha256 = "ed10d1c553483595fce422f230873e97140ca92660d2a3999274b308328aab4b"

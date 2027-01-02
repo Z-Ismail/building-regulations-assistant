@@ -5,7 +5,7 @@ import datetime as dt
 from collections import Counter
 from pathlib import Path
 
-from regs import corpus, sources, store
+from regs import corpus, sources, store, wall
 from regs.models import Embedder, Reranker
 
 DATA = Path("data")
@@ -16,6 +16,7 @@ def main() -> None:
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("fetch", help="download the 24 guides and check they are the right edition")
     commands.add_parser("passages", help="turn the PDFs into data/passages.jsonl")
+    commands.add_parser("wall", help="draw every page small, for the house on the web page")
     commands.add_parser("models", help="download the two search models")
     commands.add_parser("load", help="put the passages into Postgres")
     search = commands.add_parser("search", help="show the passages found for a question")
@@ -49,6 +50,8 @@ def main() -> None:
         made = corpus.make(DATA / "pdf", DATA / "passages.jsonl")
         kinds = Counter(p.kind for p in made)
         print(f"{len(made)} passages ({kinds['table']} of them tables) from {_docs(made)} guides")
+    elif args.command == "wall":
+        print(f"{wall.draw(DATA / 'pdf', DATA / 'wall.webp')} pages are in {DATA / 'wall.webp'}")
     elif args.command == "models":
         for model in (Embedder(), Reranker()):
             model.download()

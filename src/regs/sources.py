@@ -15,6 +15,7 @@ class Document:
     title: str
     edition: str
     columns: int
+    pages: int
     url: str
     sha256: str
 

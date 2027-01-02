@@ -16,9 +16,9 @@ COPY pyproject.toml README.md ./
 COPY src ./src
 RUN pip install --no-deps .
 
-# The guides, the passages cut from them, and the two search models.
+# The guides, the passages cut from them, a small picture of every page, and the two search models.
 FROM python AS data
-RUN regs fetch && regs passages && regs models
+RUN regs fetch && regs passages && regs wall && regs models
 
 # Load the passages into Postgres, then keep the files it wrote.
 FROM ${POSTGRES} AS index
@@ -48,6 +48,7 @@ ENTRYPOINT ["postgres", "-D", "/index", "-c", "listen_addresses=localhost", \
 
 FROM python AS app
 COPY --from=data /app/data/pdf ./data/pdf
+COPY --from=data /app/data/wall.webp ./data/wall.webp
 COPY --from=data /app/data/models ./data/models
 RUN useradd --system --no-create-home regs
 USER regs
