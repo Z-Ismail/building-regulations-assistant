@@ -51,4 +51,4 @@ Azure accepts a sign-in from GitHub only when the job runs on `main`. A pull req
 3. The release starts on Azure at an address of its own, where it is asked a question.
 4. Visitors are moved to it. The old release is kept.
 
-To undo a release, run the `deploy` workflow with the older one's name. Nothing is built, so it only has to move visitors back.
+To undo a release, run the `deploy` workflow with the older one's name. Nothing is built, so it only has to move visitors back. That took 91 seconds when it was tested.

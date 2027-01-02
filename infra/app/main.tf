@@ -159,7 +159,7 @@ resource "azurerm_container_app" "regs" {
   }
 }
 
-# Every six hours: pause the page if the free hours are nearly used up, otherwise ask it a question.
+# Every six hours: pause the page if the free hours are nearly used up. Once a day, ask it a question.
 resource "azurerm_container_app_job" "keeper" {
   name                         = "${local.name}-keeper"
   location                     = data.azurerm_resource_group.regs.location

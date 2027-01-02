@@ -46,6 +46,13 @@ def test_the_page_is_paused_at_the_limit_and_woken_next_month(hours, status, sai
     assert azure.told == told
 
 
+def test_it_asks_once_a_day_and_after_waking_the_page():
+    runs = [NOW.replace(hour=hour) for hour in (0, 6, 12, 18)]
+    assert [allowance.due(run, "running") for run in runs] == [False, True, False, False]
+    assert allowance.due(runs[0], "woken")
+    assert not allowance.due(runs[1], "paused")
+
+
 def test_hours_that_cannot_be_read_are_an_error_and_not_nought():
     broken = httpx.MockTransport(lambda _: httpx.Response(403))
     app = allowance.App(httpx.Client(transport=broken), APP, "pass")

@@ -1,7 +1,8 @@
 """Keeps the page free: pauses it before the month's free hours on Azure run out.
 
-Azure's own budget only sends a warning, hours late. This runs every six hours beside the app. While
-there are hours left, it also asks the page one question, so that a fault is noticed on a quiet day.
+Azure's own budget only sends a warning, hours late. This runs every six hours beside the app.
+Once a day it also asks the page one question, so that a fault is noticed on a quiet day. Asking
+wakes the page for several minutes, so asking every time would use about a third of the hours.
 
 Run with: python -m regs.allowance
 """
@@ -23,7 +24,7 @@ def main() -> None:
         app = App(web, os.environ["REGS_APP_ID"], _token(web))
         did = keep_free(app, now, float(os.environ["REGS_FREE_HOURS"]))
         print(did)
-        if did != "paused":
+        if due(now, did):
             print(f"answered in {ask(web, os.environ['REGS_APP_URL']):.1f} s")
 
 
@@ -78,6 +79,11 @@ def keep_free(app: App, now: dt.datetime, limit: float) -> str:
         app.wake()
         return "woken"
     return "running"
+
+
+def due(now: dt.datetime, did: str) -> bool:
+    """Ask in the morning, and whenever the page has just been woken."""
+    return did == "woken" or (did == "running" and 6 <= now.hour < 12)
 
 
 def minutes(metrics: dict) -> float:
