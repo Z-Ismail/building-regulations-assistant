@@ -60,12 +60,19 @@ resource "azurerm_container_app_environment" "regs" {
   logs_destination           = "log-analytics"
   log_analytics_workspace_id = data.azurerm_log_analytics_workspace.logs.id
   tags                       = local.tags
+
+  # Azure adds this by itself. Saying so stops every release from "changing" it back.
+  workload_profile {
+    name                  = "Consumption"
+    workload_profile_type = "Consumption"
+  }
 }
 
 resource "azurerm_container_app" "regs" {
   name                         = local.name
   resource_group_name          = data.azurerm_resource_group.regs.name
   container_app_environment_id = azurerm_container_app_environment.regs.id
+  workload_profile_name        = "Consumption"
   revision_mode                = "Multiple" # so that the last release is there to go back to
   max_inactive_revisions       = 5
   tags                         = local.tags
@@ -158,6 +165,7 @@ resource "azurerm_container_app_job" "keeper" {
   location                     = data.azurerm_resource_group.regs.location
   resource_group_name          = data.azurerm_resource_group.regs.name
   container_app_environment_id = azurerm_container_app_environment.regs.id
+  workload_profile_name        = "Consumption"
   replica_timeout_in_seconds   = 300
   replica_retry_limit          = 1
   tags                         = local.tags
