@@ -111,7 +111,7 @@ function windowLight() {
 }
 
 export class House {
-  // Throws if the browser can't draw in 3D. `room` says how much height the question box takes.
+  // Throws if the browser can't draw in 3D. `room` gives the height of the words above and below.
   constructor(canvas, { total, across, room }) {
     Object.assign(this, { canvas, total, room, view: "home", turn: [0, 0], lamp: 1, lampGoal: 1, began: 0, glide: null });
     this.renderer = new WebGLRenderer({ canvas, antialias: true });
@@ -270,8 +270,8 @@ export class House {
 
   // How large the house is on the screen, and how far from the middle.
   aim() {
-    const { w, h } = this, top = this.room(), phone = small.matches;
-    let space = { x: 0, y: top, w, h: h - top, zoom: 1 };
+    const { w, h } = this, [top, foot] = this.room(), phone = small.matches;
+    let space = { x: 0, y: top, w, h: h - top - (phone ? foot : 0), zoom: 1 };
     if (this.view !== "home") space = phone ? { x: 0, y: 40, w, h: h * 0.48 - 40, zoom: 1 } : { x: w * 0.3, y: 10, w: w * 0.7, h: h - 30, zoom: 1 };
     if (this.view === "page" && !phone) space = { x: w * 0.28, y: -h * 0.1, w: w * 0.8, h: h * 1.2, zoom: 1.15 };
     return {

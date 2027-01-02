@@ -123,7 +123,7 @@ function log(run, now) {
   const { search, end } = run, answered = end.outcome === "answered";
   if (!search) return $("log").replaceChildren();
   const steps = [[count(total), "pages"], [search.close.length, "came close"], [search.passages, "passages read"]];
-  if (end.step === "done") steps.push(answered ? ["Checked", "words are on the page"] : ["None", "answer it"]);
+  if (end.step === "done") steps.push(answered ? ["Checked", "on the page"] : ["None", "answer it"]);
   if (end.step === "found") steps.push([end.pages.length, "best pages"]);
   const buttons = steps.map(([title, text], n) => {
     const button = make("button");
@@ -224,7 +224,7 @@ async function begin() {
     $("asks").append(button);
   }
   try {
-    house = new House($("house"), { total, across: start.across, room: () => $("home").offsetHeight });
+    house = new House($("house"), { total, across: start.across, room: () => [$("home").offsetHeight, $("foot").offsetHeight] });
     $("house").addEventListener("pointermove", tip);
     $("house").addEventListener("pointerleave", () => { $("tip").hidden = true; });
     document.fonts.ready.then(() => house.resize());

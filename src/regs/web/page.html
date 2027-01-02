@@ -28,6 +28,7 @@ body:not(.home) #home { opacity: 0; transform: translateY(-16px); pointer-events
 h1 { margin: 0; font-size: 17px; font-weight: 500; color: #a9a8a6; }
 form { display: flex; align-items: center; gap: 24px; margin: 10px 0 12px; }
 input { flex: 1; font-size: clamp(28px, 4.1vw, 60px); letter-spacing: -.045em; font-weight: 500; line-height: 1.1; height: 1.5em; outline: 0; text-overflow: ellipsis; }
+input:focus { outline: 0; }
 input::placeholder { color: #77767a; opacity: 1; }
 form button { flex: none; background: #fff; color: #000; font-weight: 600; font-size: 17px; height: 52px; padding: 0 28px; border-radius: 26px; }
 #asks { display: flex; flex-wrap: wrap; gap: 0 24px; }
@@ -70,7 +71,7 @@ body:not(.deep) #q, body:not(.deep) #count { text-shadow: 0 0 30px #000, 0 0 12p
 @media (max-width: 800px) {
   #home { padding: 18px 18px 14px; }
   form { gap: 10px; margin: 6px 0; }
-  input { font-size: 25px; }
+  input { font-size: 22px; letter-spacing: -.03em; }
   form button { height: 46px; padding: 0 20px; }
   #asks { gap: 0 18px; }
   #asks button { min-height: 36px; }
@@ -79,7 +80,7 @@ body:not(.deep) #q, body:not(.deep) #count { text-shadow: 0 0 30px #000, 0 0 12p
   #q { margin: 0 0 10px; font-size: 16px; }
   #cite { margin: 16px 0; }
   #shade { display: none; }
-  #log { gap: 0 18px; margin: auto 0 0; }
+  #log { gap: 0 16px; margin: auto 0 0; }
   body:not(.home) #foot { display: none; }
   #foot { left: 0; max-width: none; text-align: left; padding: 8px 18px 12px; font-size: 12px; }
   #picture { position: static; order: 9; max-width: 100%; margin: 16px 0; }
