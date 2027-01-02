@@ -103,7 +103,7 @@ The first two have since been changed: passages now carry their section's title,
 
 ## Running it for other people
 
-The page is ready to run on Azure at no cost, but isn't online yet.
+**[Open the page](https://building-regs.orangeforest-d14189d6.uksouth.azurecontainerapps.io)**. It runs on Azure and is designed to stay within the free allowance. It sleeps when nobody is using it, so the first visit takes a while to load.
 
 - **One release.** The app, its search models and a read-only database with the index inside are built and tested together, so undoing a release undoes all of them.
 - **A worse search is refused.** Each release has to match the last one on the 63 open questions before it can go out.

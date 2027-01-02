@@ -127,12 +127,14 @@ resource "azurerm_container_app" "regs" {
         }
       }
 
+      # One pass is enough. The usual three, 30 seconds apart, added a minute to every first visit.
       readiness_probe {
-        transport        = "HTTP"
-        path             = "/health"
-        port             = 8000
-        interval_seconds = 30
-        timeout          = 5
+        transport               = "HTTP"
+        path                    = "/health"
+        port                    = 8000
+        interval_seconds        = 5
+        timeout                 = 5
+        success_count_threshold = 1
 
         header {
           name  = "Host"
