@@ -105,6 +105,20 @@ The first two have since been changed: passages now carry their section's title,
 
 **[Open the page](https://building-regs.orangeforest-d14189d6.uksouth.azurecontainerapps.io)**. It runs on Azure and is designed to stay within the free allowance. It sleeps when nobody is using it, so the first visit takes about 25 seconds to load.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/release-dark.png">
+  <img src="docs/release-light.png" alt="A push to main starts GitHub Actions, which builds the app and its database, scans and starts them, and asks the 63 questions. A release that passes goes to the image store. Terraform starts it on Azure, tries it and then sends visitors to it. Visitors reach the live release, which searches the Postgres packed with it. The last release is kept to go back to, Azure Monitor records times and counts, and a check every six hours can pause the page.">
+</picture>
+
+1. A push to main starts a release. The code's own tests run alongside.
+2. The app and its database are built, scanned for known security holes, started, and asked the 63 questions.
+3. If search is at least as good as in the last release, both are stored.
+4. Terraform starts the new release beside the old one and tries it. Only then does it send visitors over.
+5. A visitor wakes the page if it is asleep. The app and its Postgres run together as one copy.
+6. To undo a release, visitors are sent back to the last one. Nothing is rebuilt. It took 91 seconds when tested.
+7. Times and counts are logged, never the questions people type.
+8. Every six hours a check adds up the time awake, and pauses the page before the free hours run out.
+
 - **One release.** The app, its search models and a read-only database with the index inside are built and tested together, so undoing a release undoes all of them.
 - **A worse search is refused.** Each release has to match the last one on the 63 open questions before it can go out.
 - **It keeps working when part of it fails.** If the re-ranking model breaks or is too busy, people get the simpler search in the table above.
